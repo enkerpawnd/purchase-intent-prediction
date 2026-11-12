@@ -9,11 +9,11 @@ import pandas as pd
 
 from src.split_data import (
     DEFAULT_DATA_PATH,
+    _load_bundle,
     freeze_splits,
     generate_assignments,
     iter_training_cv,
     load_development_splits,
-    load_frozen_splits,
     predictor_groups,
     validate_assignments,
 )
@@ -25,7 +25,7 @@ class FrozenSplitTests(unittest.TestCase):
         cls.temp = tempfile.TemporaryDirectory()
         cls.directory = Path(cls.temp.name) / "splits"
         freeze_splits(split_dir=cls.directory)
-        cls.data, cls.assignments, cls.metadata = load_frozen_splits(
+        cls.data, cls.assignments, cls.metadata = _load_bundle(
             split_dir=cls.directory
         )
 
@@ -152,7 +152,7 @@ class FrozenSplitTests(unittest.TestCase):
             changed_source = Path(temp) / "changed.csv"
             changed_source.write_bytes(before + b"\n")
             with self.assertRaisesRegex(ValueError, "Source checksum"):
-                load_frozen_splits(changed_source, self.directory)
+                _load_bundle(changed_source, self.directory)
         self.assertEqual(DEFAULT_DATA_PATH.read_bytes(), before)
 
     def test_rejects_duplicate_rows_in_saved_manifest_without_overwriting(self):
@@ -168,7 +168,7 @@ class FrozenSplitTests(unittest.TestCase):
             )
             before = manifest.read_bytes()
             with self.assertRaisesRegex(ValueError, "exactly once"):
-                load_frozen_splits(split_dir=directory)
+                _load_bundle(split_dir=directory)
             with self.assertRaisesRegex(ValueError, "exactly once"):
                 freeze_splits(split_dir=directory)
             self.assertEqual(manifest.read_bytes(), before)
@@ -182,7 +182,7 @@ class FrozenSplitTests(unittest.TestCase):
             self.assertNotEqual(
                 metadata["source"]["sha256"], self.metadata["source"]["sha256"]
             )
-            _, assignments, _ = load_frozen_splits(source, directory)
+            _, assignments, _ = _load_bundle(source, directory)
             pd.testing.assert_frame_equal(assignments, self.assignments)
 
 
@@ -192,7 +192,7 @@ class DevelopmentSplitTests(unittest.TestCase):
         cls.temp = tempfile.TemporaryDirectory()
         cls.directory = Path(cls.temp.name) / "splits"
         freeze_splits(split_dir=cls.directory)
-        cls.full, cls.assignments, _ = load_frozen_splits(split_dir=cls.directory)
+        cls.full, cls.assignments, _ = _load_bundle(split_dir=cls.directory)
 
     @classmethod
     def tearDownClass(cls):

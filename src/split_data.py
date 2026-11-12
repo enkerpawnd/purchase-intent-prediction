@@ -267,11 +267,15 @@ def load_development_splits(
     return source.iloc[assignments["row_index"]].copy(), assignments, metadata
 
 
-def load_frozen_splits(
+def _load_bundle(
     data_path: str | Path = DEFAULT_DATA_PATH,
     split_dir: str | Path = DEFAULT_SPLIT_DIR,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
-    """Read and validate saved manifests before selecting rows with data.iloc."""
+    """Read and validate all three manifests, test included.
+
+    Private: only the split integrity check and src.holdout may call this.
+    Development code uses load_development_splits.
+    """
     data, source_checksum = _read_source(data_path)
     directory = Path(split_dir).expanduser()
     metadata = _read_metadata(directory, data, source_checksum)
@@ -281,6 +285,18 @@ def load_frozen_splits(
     return data, assignments, metadata
 
 
+def split_id(split_dir: str | Path) -> str:
+    """Content ID of a frozen split bundle (metadata plus the three manifests).
+
+    Test bytes are only hashed here, never parsed into rows.
+    """
+    directory = Path(split_dir)
+    digest = hashlib.sha256()
+    for name in ("metadata.json", "train.csv", "validation.csv", "test.csv"):
+        digest.update(name.encode() + b"\0" + (directory / name).read_bytes() + b"\0")
+    return "split-" + digest.hexdigest()[:16]
+
+
 def freeze_splits(
     data_path: str | Path = DEFAULT_DATA_PATH,
     split_dir: str | Path = DEFAULT_SPLIT_DIR,
@@ -288,7 +304,7 @@ def freeze_splits(
     """Create a complete bundle, or check an existing one without overwriting it."""
     directory = Path(split_dir).expanduser()
     if directory.exists():
-        return load_frozen_splits(data_path, directory)[2]
+        return _load_bundle(data_path, directory)[2]
     data, source_checksum = _read_source(data_path)
     assignments = generate_assignments(data)
     payloads = {
@@ -325,7 +341,7 @@ def freeze_splits(
     with TemporaryDirectory(prefix=".split-", dir=directory.parent) as staging:
         for filename, payload in payloads.items():
             (Path(staging) / filename).write_bytes(payload)
-        load_frozen_splits(data_path, staging)
+        _load_bundle(data_path, staging)
         if directory.exists():
             raise FileExistsError(
                 "Split directory appeared during generation; refusing replacement."
@@ -346,7 +362,7 @@ def main() -> None:
     args = parser.parse_args()
     try:
         metadata = (
-            load_frozen_splits(args.data_path, args.split_dir)[2]
+            _load_bundle(args.data_path, args.split_dir)[2]
             if args.check
             else freeze_splits(args.data_path, args.split_dir)
         )

@@ -25,7 +25,6 @@ from src.evaluation import (
     file_sha256,
     predict_from_scores,
     select_f1_threshold,
-    split_id,
     write_outputs,
 )
 from src.split_data import (
@@ -34,6 +33,7 @@ from src.split_data import (
     ROOT,
     SEED,
     load_development_splits,
+    split_id,
 )
 
 DEFAULT_OUTPUT_DIR = ROOT / "results/baselines"

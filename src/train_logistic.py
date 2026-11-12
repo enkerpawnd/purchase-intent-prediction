@@ -48,7 +48,6 @@ from src.evaluation import (
     file_sha256,
     predict_from_scores,
     select_f1_threshold,
-    split_id,
     write_outputs,
 )
 from src.preprocessing import make_model_pipeline, split_features_target
@@ -59,6 +58,7 @@ from src.split_data import (
     SEED,
     iter_training_cv,
     load_development_splits,
+    split_id,
 )
 
 MODEL_NAME = "logistic_regression"

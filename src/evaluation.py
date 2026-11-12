@@ -133,15 +133,6 @@ def confusion_long(metrics: dict) -> list[dict]:
     ]
 
 
-def split_id(split_dir: str | Path) -> str:
-    """Content ID of a frozen split bundle (metadata plus the three manifests)."""
-    directory = Path(split_dir)
-    digest = hashlib.sha256()
-    for name in ("metadata.json", "train.csv", "validation.csv", "test.csv"):
-        digest.update(name.encode() + b"\0" + (directory / name).read_bytes() + b"\0")
-    return "split-" + digest.hexdigest()[:16]
-
-
 def file_sha256(path: str | Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
