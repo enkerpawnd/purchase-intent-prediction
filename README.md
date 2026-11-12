@@ -164,13 +164,24 @@ validates an existing bundle. Other generated processed data remains ignored.
 
 The frozen sizes are **8,632 train / 1,849 validation / 1,849 test**. Five
 training-only CV folds are saved in `train.csv`; validation/test never enter CV.
-Use `load_frozen_splits` and `iter_training_cv` from `src.split_data` instead of
-making new splits. The [evaluation protocol](reports/evaluation_protocol.md)
+Use `load_development_splits` and `iter_training_cv` from `src.split_data` instead
+of making new splits. The loader returns train and validation sessions only; select
+them with `data.loc[row_index]`. The [evaluation protocol](reports/evaluation_protocol.md)
 explains the split and CV choices, records actual class/fold counts, and defines
 the metrics, validation F1 threshold rule and one-time final-test boundary.
 Development EDA uses training rows only. Only the PIP-06 dummies and PIP-07
 logistic regression have been evaluated, on validation; no test performance has
 been evaluated.
+
+### Locked test partition (PIP-24)
+
+Test sessions load only through `src/holdout.py`, which refuses until PIP-23
+commits `reports/freeze_manifest.json`. Only PIP-19 may unlock it. See
+[test access is locked](reports/evaluation_protocol.md#test-access-is-locked).
+
+```bash
+python -m unittest tests.test_holdout tests.test_holdout_isolation
+```
 
 ### Training exploration and feature availability (PIP-04)
 
@@ -264,6 +275,7 @@ curve, reliability bins, confusion matrices and runtimes to
 | --------------------- | ----------------------------------------------------------------------------- |
 | Load source CSV       | Available: `python src/load_data.py`                                          |
 | Freeze/check split    | Available: `python src/split_data.py` / `python src/split_data.py --check`    |
+| Load test data        | Locked until PIP-23 freezes the final choices; PIP-19 only (`src/holdout.py`) |
 | Explore training data | Available: `python -m src.explore_training_data`                            |
 | Preprocess/save/reload | Available: `python -m src.check_preprocessing`; reusable factories in `src/preprocessing.py` |
 | Train models          | Logistic regression: `python -m src.train_logistic`; PIP-12/13 pending         |

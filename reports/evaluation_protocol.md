@@ -90,6 +90,45 @@ and threshold, code version and split. Predeclare the selected model, dummy
 baselines and required feature-study counterparts. Do not reselect after test
 results or refit on validation/test. Disclose evaluation bugs and corrections.
 
+## Test access is locked
+
+The code enforces the rule above (PIP-24). **Only PIP-19, the final test
+evaluation, may unlock the test partition**, and only after PIP-23 has frozen
+every choice and all three members have signed off in that issue.
+
+| Work | What it can load |
+| --- | --- |
+| Exploration, training, CV, tuning, calibration, thresholds | Train and validation, through `load_development_splits` in `src/split_data.py` |
+| PIP-19 final evaluation | Test, through `load_test_partition("PIP-19")` in `src/holdout.py` |
+
+`load_development_splits` never opens `test.csv` and returns no test session. It
+also rejects a changed `train.csv` or `validation.csv`, so a test row cannot be
+moved into either one.
+
+`load_test_partition` raises `HoldoutLockedError` before reading any test row
+unless `reports/freeze_manifest.json` exists and all of these are true:
+
+- its checksum matches the frozen configuration inside it;
+- it names the frozen commit, the selected model, and a threshold for each model;
+- the source CSV, split, and core data/preprocessing/metric code are unchanged;
+- every saved model file it lists is present and unchanged.
+
+PIP-23 creates that file from the output of `build_freeze_manifest` in
+`src/holdout.py`. List every model that will be scored on test, including the
+baselines, each saved as a file. The file does not exist yet, so test is locked.
+
+PIP-19 checks two things by hand, because the code cannot: the manifest is
+committed, and the sign-offs are in the PIP-23 issue.
+
+Two steps still touch `test.csv` without scoring it. `python src/split_data.py
+--check` reads it to confirm the split is intact, and `split_id` hashes its bytes
+so every result can name its split. `tests/test_holdout.py` checks the refusals.
+`tests/test_holdout_isolation.py` fails if other source code tries to reach test
+rows.
+
+The lock prevents accidents. It cannot stop someone from opening the raw CSV on
+purpose, so the team rule still applies.
+
 ## Evidence and limits
 
 Versioned manifests in `data/processed/splits/` record partition, predictor group

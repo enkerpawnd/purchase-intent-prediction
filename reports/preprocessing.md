@@ -95,13 +95,13 @@ fold's fit rows. For example, from the repository root:
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV
 from src.preprocessing import make_model_pipeline, split_features_target
-from src.split_data import load_frozen_splits, iter_training_cv
+from src.split_data import load_development_splits, iter_training_cv
 
-data, assignments, _ = load_frozen_splits()
+data, assignments, _ = load_development_splits()
 rows = assignments.loc[
     assignments["partition"].eq("train"), "row_index"
 ].sort_values()
-train = data.iloc[rows.to_numpy()]
+train = data.loc[rows.to_numpy()]
 X_train, y_train = split_features_target(train, "without_pagevalues_16")
 pipeline = make_model_pipeline(
     LogisticRegression(max_iter=2000, random_state=42),
