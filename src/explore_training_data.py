@@ -1,8 +1,8 @@
 """PIP-04: describe frozen training sessions and save figures; fit no models.
 
 Run from the repository root: python -m src.explore_training_data
-The split loader validates the complete bundle for integrity, after which all
-statistics and plots receive only training rows. No split is created here.
+The development loader never opens the test manifest, and all statistics and
+plots receive only training rows. No split is created here.
 """
 
 import argparse
@@ -32,7 +32,7 @@ from src.split_data import (
     DEFAULT_DATA_PATH,
     DEFAULT_SPLIT_DIR,
     ROOT,
-    load_frozen_splits,
+    load_development_splits,
 )
 
 MONTHS = [
@@ -53,9 +53,9 @@ BLUE, ORANGE = "#246a8d", "#c06428"
 
 
 def load_training_data() -> tuple[pd.DataFrame, dict[str, object]]:
-    data, assignments, metadata = load_frozen_splits()
+    data, assignments, metadata = load_development_splits()
     rows = assignments.loc[assignments["partition"].eq("train"), "row_index"]
-    train = data.iloc[rows.sort_values().to_numpy()].copy()
+    train = data.loc[rows.sort_values().to_numpy()].copy()
     if list(train.columns) != [*ALL_17, "Revenue"]:
         raise ValueError("Source columns differ from the feature-set contract.")
     provenance: dict[str, object] = {
@@ -65,7 +65,7 @@ def load_training_data() -> tuple[pd.DataFrame, dict[str, object]]:
         ).hexdigest(),
         "rows": len(train),
         "purchases": int(train["Revenue"].sum()),
-        "scope": "Frozen training rows only; held-out rows used only by split integrity checks.",
+        "scope": "Frozen training rows only; the test manifest is not opened.",
     }
     return train, provenance
 

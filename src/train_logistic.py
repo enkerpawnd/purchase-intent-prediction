@@ -58,7 +58,7 @@ from src.split_data import (
     ROOT,
     SEED,
     iter_training_cv,
-    load_frozen_splits,
+    load_development_splits,
 )
 
 MODEL_NAME = "logistic_regression"
@@ -260,7 +260,7 @@ def train_and_evaluate(
     baseline_metrics: str | Path = DEFAULT_BASELINE_METRICS,
 ) -> dict:
     total_start = time.perf_counter()
-    data, assignments, metadata = load_frozen_splits(data_path, split_dir)
+    data, assignments, metadata = load_development_splits(data_path, split_dir)
     the_split = split_id(split_dir)
     baselines = _baseline_rows(Path(baseline_metrics), the_split)
 
@@ -269,8 +269,8 @@ def train_and_evaluate(
         return np.sort(idx.to_numpy())
 
     train_rows, val_rows = rows("train"), rows("validation")
-    X_train, y_train = split_features_target(data.iloc[train_rows], FEATURE_SET)
-    X_val, y_val_int = split_features_target(data.iloc[val_rows], FEATURE_SET)
+    X_train, y_train = split_features_target(data.loc[train_rows], FEATURE_SET)
+    X_val, y_val_int = split_features_target(data.loc[val_rows], FEATURE_SET)
     y_val = y_val_int.to_numpy().astype(bool)
 
     # 1. Bounded comparison on training CV folds only.
@@ -318,7 +318,7 @@ def train_and_evaluate(
     # 4. Reload and reproduce predictions exactly.
     restored = joblib.load(model_path)
     restored_scores = _purchase_scores(restored, X_val)
-    raw_session = data.iloc[val_rows[:1]].drop(columns="Revenue")
+    raw_session = data.loc[val_rows[:1]].drop(columns="Revenue")
     example = {
         "source_row_index": int(val_rows[0]),
         "purchase_probability": float(_purchase_scores(restored, raw_session)[0]),
@@ -359,7 +359,6 @@ def train_and_evaluate(
     }
     run = {"run_id": config_id("logreg", config), **config}
 
-    test_rows = set(rows("test"))
     checks = {
         "fit_rows_are_training_only": len(X_train)
         == metadata["evidence"]["partitions"]["train"]["rows"],
@@ -372,7 +371,11 @@ def train_and_evaluate(
             )
             and np.array_equal(X_train.index.to_numpy(), train_rows)
         ),
-        "test_partition_not_scored": not (set(val_rows) & test_rows),
+        # The development loader holds no test rows, so scored rows must come from it.
+        "test_partition_not_scored": bool(
+            set(assignments["partition"]) == {"train", "validation"}
+            and set(val_rows) <= set(data.index)
+        ),
         "all_cv_fits_converged": bool(cv_folds["converged"].all()),
         "final_fit_converged": final_fit["converged"],
         "reloaded_predictions_identical": bool(np.array_equal(restored_scores, scores)),

@@ -33,7 +33,7 @@ from src.split_data import (
     DEFAULT_SPLIT_DIR,
     ROOT,
     SEED,
-    load_frozen_splits,
+    load_development_splits,
 )
 
 DEFAULT_OUTPUT_DIR = ROOT / "results/baselines"
@@ -50,20 +50,25 @@ CHECK_TOLERANCE = 1e-12
 
 def _partition(data: pd.DataFrame, assignments: pd.DataFrame, name: str):
     rows = assignments.loc[assignments["partition"].eq(name), "row_index"].to_numpy()
-    frame = data.iloc[rows]
+    frame = data.loc[rows]
     return rows, frame.drop(columns="Revenue"), frame["Revenue"].to_numpy(dtype=bool)
 
 
-def full_csv_always_no_purchase(data: pd.DataFrame) -> dict:
-    """Label-count arithmetic for the proposal's 84.5% figure (no model scoring)."""
-    revenue = data["Revenue"].to_numpy(dtype=bool)
+def full_csv_always_no_purchase(metadata: dict) -> dict:
+    """Label-count arithmetic for the proposal's 84.5% figure (no model scoring).
+
+    Uses the class counts recorded when the split was frozen, so no test row is read.
+    """
+    partitions = metadata["evidence"]["partitions"].values()
+    sessions = sum(counts["rows"] for counts in partitions)
+    purchases = sum(counts["purchases"] for counts in partitions)
     return {
         "description": "Always predicting no purchase on all 12,330 CSV labels. "
         "Computed from label counts only; this is not a validation or test result.",
-        "sessions": int(len(revenue)),
-        "non_purchases": int((~revenue).sum()),
-        "purchases": int(revenue.sum()),
-        "accuracy": float((~revenue).mean()),
+        "sessions": sessions,
+        "non_purchases": sessions - purchases,
+        "purchases": purchases,
+        "accuracy": (sessions - purchases) / sessions,
         "purchase_recall": 0.0,
     }
 
@@ -73,7 +78,7 @@ def run_baselines(
     split_dir: str | Path = DEFAULT_SPLIT_DIR,
     output_dir: str | Path = DEFAULT_OUTPUT_DIR,
 ) -> dict:
-    data, assignments, metadata = load_frozen_splits(data_path, split_dir)
+    data, assignments, metadata = load_development_splits(data_path, split_dir)
     _, x_fit, y_fit = _partition(data, assignments, FIT_PARTITION)
     eval_rows, x_eval, y_eval = _partition(data, assignments, EVAL_PARTITION)
 
@@ -164,8 +169,11 @@ def run_baselines(
                 )
             ),
         }
-    test_rows = set(assignments.loc[assignments["partition"].eq("test"), "row_index"])
-    checks["test_partition_not_scored"] = not (set(eval_rows) & test_rows)
+    # The development loader holds no test rows, so scored rows must come from it.
+    checks["test_partition_not_scored"] = bool(
+        set(assignments["partition"]) == {FIT_PARTITION, EVAL_PARTITION}
+        and set(eval_rows) <= set(data.index)
+    )
     checks["training_purchase_prior"] = train_prior
     checks["validation_prevalence"] = float(y_eval.mean())
 
@@ -182,7 +190,7 @@ def run_baselines(
         raise ValueError(f"Baseline checks failed: {', '.join(failed)}")
 
     notes = {
-        "full_csv_always_no_purchase": full_csv_always_no_purchase(data),
+        "full_csv_always_no_purchase": full_csv_always_no_purchase(metadata),
         "constant_score_ap": "A constant score ranks every session equally, so AP "
         "equals the evaluation-set purchase prevalence and ROC-AUC is 0.5, "
         "regardless of the constant value. Any useful model must exceed both.",

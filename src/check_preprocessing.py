@@ -15,15 +15,15 @@ from sklearn.linear_model import LogisticRegression
 
 from src.feature_sets import FEATURE_SETS
 from src.preprocessing import make_model_pipeline, split_features_target
-from src.split_data import ROOT, load_frozen_splits
+from src.split_data import ROOT, load_development_splits
 
 
 def verify_pipelines(output_dir: str | Path) -> dict[str, object]:
-    data, assignments, metadata = load_frozen_splits()
+    data, assignments, metadata = load_development_splits()
     rows = assignments.loc[
         assignments["partition"].eq("train"), "row_index"
     ].sort_values()
-    train = data.iloc[rows.to_numpy()]
+    train = data.loc[rows.to_numpy()]
     directory = Path(output_dir)
     directory.mkdir(parents=True, exist_ok=True)
     checks: list[dict[str, object]] = []

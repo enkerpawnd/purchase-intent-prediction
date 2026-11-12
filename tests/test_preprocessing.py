@@ -23,7 +23,7 @@ from src.preprocessing import (
     make_preprocessor,
     split_features_target,
 )
-from src.split_data import ROOT, iter_training_cv, load_frozen_splits
+from src.split_data import ROOT, iter_training_cv, load_development_splits
 
 
 def sessions():
@@ -268,11 +268,11 @@ class PreprocessingTests(unittest.TestCase):
 
 class FoldIsolationTests(unittest.TestCase):
     def test_frozen_cv_learns_scaler_and_categories_only_from_each_fit_fold(self):
-        data, assignments, _ = load_frozen_splits()
+        data, assignments, _ = load_development_splits()
         rows = assignments.loc[
             assignments["partition"].eq("train"), "row_index"
         ].sort_values()
-        X, y = split_features_target(data.iloc[rows.to_numpy()])
+        X, y = split_features_target(data.loc[rows.to_numpy()])
         folds = list(iter_training_cv(assignments))
         X.loc[X.index[folds[0][1]], "VisitorType"] = "Only_in_fold_zero_holdout"
         result = cross_validate(

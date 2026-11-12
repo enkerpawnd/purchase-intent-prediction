@@ -7,13 +7,13 @@ import pandas as pd
 
 from src.explore_training_data import build_tables, load_training_data
 from src.feature_sets import ALL_17, FEATURE_SETS, NUMERIC
-from src.split_data import load_frozen_splits
+from src.split_data import load_development_splits
 
 
 class TrainingExplorationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data, cls.assignments, cls.metadata = load_frozen_splits()
+        cls.data, cls.assignments, cls.metadata = load_development_splits()
 
     def test_only_training_rows_reach_analysis(self):
         # Poison all held-out measurements/labels; integrity validation itself
@@ -25,14 +25,14 @@ class TrainingExplorationTests(unittest.TestCase):
         poisoned.loc[held_out, NUMERIC] = -999
         poisoned.loc[held_out, "Revenue"] = True
         with patch(
-            "src.explore_training_data.load_frozen_splits",
+            "src.explore_training_data.load_development_splits",
             return_value=(poisoned, self.assignments.iloc[::-1], self.metadata),
         ):
             train, provenance = load_training_data()
         rows = self.assignments.loc[
             self.assignments["partition"].eq("train"), "row_index"
         ].sort_values()
-        pd.testing.assert_frame_equal(train, self.data.iloc[rows.to_numpy()])
+        pd.testing.assert_frame_equal(train, self.data.loc[rows.to_numpy()])
         self.assertEqual((provenance["rows"], provenance["purchases"]), (8632, 1336))
         self.assertFalse(train.isna().any().any())
         self.assertTrue((train[NUMERIC].to_numpy() >= 0).all())
