@@ -7,3 +7,7 @@
 
 # Preserve the original CSV bytes (including CRLF) for the recorded SHA-256.
 data/raw/online_shoppers_intention.csv -text
+
+# Keep frozen split bytes identical on every platform; their SHA-256 is checked.
+data/processed/splits/*.csv text eol=lf
+data/processed/splits/*.json text eol=lf

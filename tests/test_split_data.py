@@ -12,6 +12,7 @@ from src.split_data import (
     freeze_splits,
     generate_assignments,
     iter_training_cv,
+    load_development_splits,
     load_frozen_splits,
     predictor_groups,
     validate_assignments,
@@ -183,6 +184,74 @@ class FrozenSplitTests(unittest.TestCase):
             )
             _, assignments, _ = load_frozen_splits(source, directory)
             pd.testing.assert_frame_equal(assignments, self.assignments)
+
+
+class DevelopmentSplitTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.directory = Path(cls.temp.name) / "splits"
+        freeze_splits(split_dir=cls.directory)
+        cls.full, cls.assignments, _ = load_frozen_splits(split_dir=cls.directory)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def copy_bundle(self, name):
+        directory = Path(self.temp.name) / name
+        directory.mkdir()
+        for source in self.directory.iterdir():
+            (directory / source.name).write_bytes(source.read_bytes())
+        return directory
+
+    def test_returns_exactly_the_train_and_validation_rows(self):
+        data, assignments, _ = load_development_splits(split_dir=self.directory)
+        expected = self.assignments.loc[self.assignments["partition"].ne("test")]
+        pd.testing.assert_frame_equal(assignments, expected.reset_index(drop=True))
+        pd.testing.assert_frame_equal(data, self.full.loc[expected["row_index"]])
+        self.assertEqual(len(data), 8632 + 1849)
+
+    def test_works_without_the_test_manifest(self):
+        directory = self.copy_bundle("no-test")
+        (directory / "test.csv").unlink()
+        data, assignments, _ = load_development_splits(split_dir=directory)
+        self.assertEqual(set(assignments["partition"]), {"train", "validation"})
+        self.assertEqual(len(data), 8632 + 1849)
+
+    def test_position_indexing_mistakes_fail_instead_of_misaligning(self):
+        data, assignments, _ = load_development_splits(split_dir=self.directory)
+        for name in ("train", "validation"):
+            rows = assignments.loc[assignments["partition"].eq(name), "row_index"]
+            with self.assertRaises(IndexError):
+                data.iloc[rows.to_numpy()]
+
+    def test_rejects_any_change_to_the_frozen_manifests(self):
+        test = pd.read_csv(self.directory / "test.csv")
+
+        def swap_in_test_rows(rows):
+            return pd.concat([rows.iloc[1:], test.iloc[:1]])
+
+        def repeat_row(rows):
+            return pd.concat([rows, rows.iloc[:1]])
+
+        def drop_row(rows):
+            return rows.iloc[1:]
+
+        for partition in ("train", "validation"):
+            for change in (swap_in_test_rows, repeat_row, drop_row):
+                with self.subTest(partition=partition, change=change.__name__):
+                    directory = self.copy_bundle(f"{partition}-{change.__name__}")
+                    path = directory / f"{partition}.csv"
+                    change(pd.read_csv(path)).to_csv(path, index=False)
+                    with self.assertRaisesRegex(ValueError, "manifest checksum"):
+                        load_development_splits(split_dir=directory)
+
+    def test_rejects_modified_source(self):
+        changed = Path(self.temp.name) / "changed.csv"
+        changed.write_bytes(DEFAULT_DATA_PATH.read_bytes() + b"\n")
+        with self.assertRaisesRegex(ValueError, "Source checksum"):
+            load_development_splits(changed, self.directory)
 
 
 if __name__ == "__main__":

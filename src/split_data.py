@@ -21,6 +21,12 @@ GROUP_CONTRACT = "predictor-json-sha256-v1"
 SEED = 42
 CV_FOLDS = 5
 PARTITIONS = ("train", "validation", "test")
+# The only partitions development code may load, pinned to their frozen bytes. A
+# test row swapped into either file changes its checksum and is rejected.
+DEVELOPMENT_SHA256 = {
+    "train": "b923f54507d24ff86a55db54383a9817f1d39b67c0a07e637a82503a0509e0d2",
+    "validation": "1704e720d845067b64e6973b1721a872e59a33db46a86e6bc55cc14e8bf76520",
+}
 MANIFEST_COLUMNS = ["row_index", "predictor_group", "cv_fold"]
 SETTINGS = {
     "seed": SEED,
@@ -194,7 +200,7 @@ def validate_assignments(data: pd.DataFrame, assignments: pd.DataFrame) -> dict:
 def iter_training_cv(assignments: pd.DataFrame):
     """Yield fit/holdout POSITIONS into training data sorted by source row_index.
 
-    Use validated assignments from load_frozen_splits. These are local indices
+    Use validated assignments from load_development_splits. These are local indices
     for sklearn's cv= argument, not indices into the complete source DataFrame.
     """
     train = assignments.loc[assignments["partition"].eq("train")].sort_values(
@@ -205,13 +211,7 @@ def iter_training_cv(assignments: pd.DataFrame):
         yield np.flatnonzero(folds != fold), np.flatnonzero(folds == fold)
 
 
-def load_frozen_splits(
-    data_path: str | Path = DEFAULT_DATA_PATH,
-    split_dir: str | Path = DEFAULT_SPLIT_DIR,
-) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
-    """Read and validate saved manifests before selecting rows with data.iloc."""
-    data, source_checksum = _read_source(data_path)
-    directory = Path(split_dir).expanduser()
+def _read_metadata(directory: Path, data: pd.DataFrame, source_checksum: str) -> dict:
     metadata = json.loads((directory / "metadata.json").read_text(encoding="utf-8"))
     expected_source = {
         "sha256": source_checksum,
@@ -228,19 +228,54 @@ def load_frozen_splits(
         or metadata["source"] != expected_source
     ):
         raise ValueError("Manifest metadata does not match the frozen source/protocol.")
+    return metadata
+
+
+def _read_assignments(directory: Path, partitions: tuple[str, ...]) -> pd.DataFrame:
+    # Opens only the manifests of the named partitions.
     frames = []
-    for name in PARTITIONS:
+    for name in partitions:
         filename = f"{name}.csv"
         frame = pd.read_csv(directory / filename)
         if list(frame.columns) != MANIFEST_COLUMNS:
             raise ValueError(f"Unexpected columns in {filename}.")
         frame.insert(1, "partition", name)
         frames.append(frame)
-    assignments = (
+    return (
         pd.concat(frames, ignore_index=True)
         .sort_values("row_index")
         .reset_index(drop=True)
     )
+
+
+def load_development_splits(
+    data_path: str | Path = DEFAULT_DATA_PATH,
+    split_dir: str | Path = DEFAULT_SPLIT_DIR,
+) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Return the frozen train and validation sessions; never any test session.
+
+    The frame keeps source row positions as its index, so select sessions with
+    ``data.loc[row_index]``. The test manifest is not opened.
+    """
+    source, source_checksum = _read_source(data_path)
+    directory = Path(split_dir).expanduser()
+    metadata = _read_metadata(directory, source, source_checksum)
+    for name, expected in DEVELOPMENT_SHA256.items():
+        if _sha256((directory / f"{name}.csv").read_bytes()) != expected:
+            raise ValueError(f"{name}.csv does not match the frozen manifest checksum.")
+    assignments = _read_assignments(directory, tuple(DEVELOPMENT_SHA256))
+    return source.iloc[assignments["row_index"]].copy(), assignments, metadata
+
+
+def load_frozen_splits(
+    data_path: str | Path = DEFAULT_DATA_PATH,
+    split_dir: str | Path = DEFAULT_SPLIT_DIR,
+) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Read and validate saved manifests before selecting rows with data.iloc."""
+    data, source_checksum = _read_source(data_path)
+    directory = Path(split_dir).expanduser()
+    metadata = _read_metadata(directory, data, source_checksum)
+    assignments = _read_assignments(directory, PARTITIONS)
     if validate_assignments(data, assignments) != metadata["evidence"]:
         raise ValueError("Recorded split evidence does not match the manifests.")
     return data, assignments, metadata
