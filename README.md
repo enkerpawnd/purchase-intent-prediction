@@ -169,7 +169,7 @@ of making new splits. The loader returns train and validation sessions only; sel
 them with `data.loc[row_index]`. The [evaluation protocol](reports/evaluation_protocol.md)
 explains the split and CV choices, records actual class/fold counts, and defines
 the metrics, validation F1 threshold rule and one-time final-test boundary.
-Development EDA uses training rows only. Only the PIP-06 dummies and PIP-07
+Development EDA uses training rows only. Only the PIP-06 dummies and PIP-07/PIP-09
 logistic regression have been evaluated, on validation; no test performance has
 been evaluated.
 
@@ -269,6 +269,21 @@ curve, reliability bins, confusion matrices and runtimes to
 0.155 for the dummies; class weighting leaves probabilities overestimated. See
 [reports/logistic_regression.md](reports/logistic_regression.md).
 
+### PageValues dependence (PIP-09)
+
+```bash
+python -m src.pagevalues_study
+python -m unittest tests.test_pagevalues_study
+```
+
+Tunes logistic regression separately on all 17 inputs, on 16 inputs without
+PageValues and on PageValues alone (same training CV folds and grid), then scores
+validation overall and split by PageValues = 0 / > 0, with permutation importance
+for the full model. Removing PageValues drops CV AP from 0.647 to 0.332 (paired
+drop 0.315, SD 0.043); PageValues alone reaches 0.617. This measures dependence,
+not leakage. Outputs go to `results/pagevalues/logistic_regression/`; see
+[reports/pagevalues.md](reports/pagevalues.md). The tree models reuse `run_study`.
+
 ### Model and application status
 
 | Task                  | Current status                                                                |
@@ -279,6 +294,7 @@ curve, reliability bins, confusion matrices and runtimes to
 | Explore training data | Available: `python -m src.explore_training_data`                            |
 | Preprocess/save/reload | Available: `python -m src.check_preprocessing`; reusable factories in `src/preprocessing.py` |
 | Train models          | Logistic regression: `python -m src.train_logistic`; PIP-12/13 pending         |
+| PageValues dependence | Logistic regression: `python -m src.pagevalues_study`; tree models pending PIP-12/13 |
 | Evaluate models       | Common evaluation + dummy baselines: `python -m src.baselines`               |
 | Launch prediction app | Pending PIP-18; no Streamlit app yet                                          |
 

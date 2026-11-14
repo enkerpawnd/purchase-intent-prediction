@@ -1,0 +1,68 @@
+{
+  "checks": {
+    "all_fits_converged": true,
+    "fit_rows_are_training_only": true,
+    "no_pv_model_ignores_pagevalues": true,
+    "reloaded_predictions_identical": true,
+    "scored_rows_are_validation_only": true
+  },
+  "paired_cv_ap_full_minus_no_pv": {
+    "max": 0.35863514716071215,
+    "mean": 0.3145763999164206,
+    "min": 0.2616324558072475,
+    "sd": 0.043278852644281385
+  },
+  "run": {
+    "code_sha256": {
+      "evaluation.py": "011771a7a9cf91cd7ecc2256b38ef2ce952c5ae22c3937aeada8aa4048a4bd5f",
+      "feature_sets.py": "8211c03cee6ec14a6a6361ba9c81dc278cf1cc32ec4bbf5a414a479256e9cf08",
+      "pagevalues_study.py": "3ee1266f4767628be730a8901ed5077d400df3f158c33009cdbc4e77f32b52e7",
+      "preprocessing.py": "afa08cab0f1944f71199e9456db4b35570001a7decb967506708ee4bc3bf25fe",
+      "split_data.py": "78bb01bf6eb2b9da5cfad7379487ff4795961afc891d6b2b79af1bec912f196d",
+      "train_logistic.py": "732f452219da082f21d719dfa54ddc30155c0eb0d74d4cfe194269d6ca8e3e53"
+    },
+    "evaluation_partition": "validation",
+    "model": "logistic_regression",
+    "permutation_importance": {
+      "model": "all_17",
+      "n_repeats": 20,
+      "scoring": "average_precision"
+    },
+    "run_id": "pv-logistic_regression-6ca477c3e1a0",
+    "seed": 42,
+    "selection_rule": "per variant, highest mean AP over the five frozen training CV folds; exact ties keep grid order",
+    "settings": [
+      "C=0.01, class_weight=none",
+      "C=0.1, class_weight=none",
+      "C=1.0, class_weight=none",
+      "C=10.0, class_weight=none",
+      "C=0.01, class_weight=balanced",
+      "C=0.1, class_weight=balanced",
+      "C=1.0, class_weight=balanced",
+      "C=10.0, class_weight=balanced"
+    ],
+    "source_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "split_id": "split-8b25e438ab683c89",
+    "task": "PIP-09 PageValues dependence",
+    "threshold": 0.5,
+    "variants": {
+      "all_17": "all_17",
+      "pagevalues_only": [
+        "PageValues"
+      ],
+      "without_pagevalues_16": "without_pagevalues_16"
+    },
+    "versions": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "python": "3.14.8",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "selected": {
+    "all_17": "C=0.1, class_weight=balanced",
+    "pagevalues_only": "C=0.01, class_weight=none",
+    "without_pagevalues_16": "C=0.1, class_weight=none"
+  }
+}

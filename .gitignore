@@ -71,3 +71,6 @@ Thumbs.db
 
 # PIP-07: logistic regression validation evidence (saved model stays in models/, ignored)
 !/results/logistic_regression/
+
+# PIP-09: PageValues dependence evidence (saved models stay in models/, ignored)
+!/results/pagevalues/
