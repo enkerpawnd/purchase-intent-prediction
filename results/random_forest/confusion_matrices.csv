@@ -1,0 +1,17 @@
+run_id,split_id,seed,model,partition,threshold_rule,threshold,actual,predicted,count
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_all_17,validation,reference_0.5,0.5,non_purchase,non_purchase,1521
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_all_17,validation,reference_0.5,0.5,non_purchase,purchase,42
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_all_17,validation,reference_0.5,0.5,purchase,non_purchase,143
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_all_17,validation,reference_0.5,0.5,purchase,purchase,143
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_all_17,validation,validation_max_f1,0.2927184737880332,non_purchase,non_purchase,1439
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_all_17,validation,validation_max_f1,0.2927184737880332,non_purchase,purchase,124
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_all_17,validation,validation_max_f1,0.2927184737880332,purchase,non_purchase,63
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_all_17,validation,validation_max_f1,0.2927184737880332,purchase,purchase,223
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_without_pagevalues_16,validation,reference_0.5,0.5,non_purchase,non_purchase,1561
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_without_pagevalues_16,validation,reference_0.5,0.5,non_purchase,purchase,2
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_without_pagevalues_16,validation,reference_0.5,0.5,purchase,non_purchase,285
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_without_pagevalues_16,validation,reference_0.5,0.5,purchase,purchase,1
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_without_pagevalues_16,validation,validation_max_f1,0.21407528079871502,non_purchase,non_purchase,1230
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_without_pagevalues_16,validation,validation_max_f1,0.21407528079871502,non_purchase,purchase,333
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_without_pagevalues_16,validation,validation_max_f1,0.21407528079871502,purchase,non_purchase,115
+rf-0d8a6add728d,split-8b25e438ab683c89,42,random_forest_without_pagevalues_16,validation,validation_max_f1,0.21407528079871502,purchase,purchase,171

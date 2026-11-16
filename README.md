@@ -169,8 +169,8 @@ of making new splits. The loader returns train and validation sessions only; sel
 them with `data.loc[row_index]`. The [evaluation protocol](reports/evaluation_protocol.md)
 explains the split and CV choices, records actual class/fold counts, and defines
 the metrics, validation F1 threshold rule and one-time final-test boundary.
-Development EDA uses training rows only. Only the PIP-06 dummies and PIP-07/PIP-09
-logistic regression have been evaluated, on validation; no test performance has
+Development EDA uses training rows only. Only the PIP-06 dummies, PIP-07/PIP-09
+logistic regression and the PIP-12 random forest have been evaluated, on validation; no test performance has
 been evaluated.
 
 ### Locked test partition (PIP-24)
@@ -284,6 +284,23 @@ drop 0.315, SD 0.043); PageValues alone reaches 0.617. This measures dependence,
 not leakage. Outputs go to `results/pagevalues/logistic_regression/`; see
 [reports/pagevalues.md](reports/pagevalues.md). The tree models reuse `run_study`.
 
+### Random forest (PIP-12)
+
+```bash
+python -m src.train_random_forest
+python -m unittest tests.test_train_random_forest
+```
+
+Tunes a 300-tree random forest (leaf size x none/balanced/balanced_subsample
+weighting) separately on all 17 inputs and on the 16 without PageValues, using the
+frozen training CV folds. Refits the best setting for each, scores validation and
+compares with logistic regression and the dummies, then runs the PIP-09 PageValues
+study for the forest. Validation AP 0.746 vs 0.664 for logistic regression (paired
+CV gain 0.090, SD 0.017); without PageValues 0.350 vs 0.331. Unweighted won on both
+feature sets. Writes `results/random_forest/` (including OOF training scores for
+PIP-16, git-ignored) and `results/pagevalues/random_forest/`; takes about 3 min. See
+[reports/random_forest.md](reports/random_forest.md).
+
 ### Model and application status
 
 | Task                  | Current status                                                                |
@@ -293,8 +310,8 @@ not leakage. Outputs go to `results/pagevalues/logistic_regression/`; see
 | Load test data        | Locked until PIP-23 freezes the final choices; PIP-19 only (`src/holdout.py`) |
 | Explore training data | Available: `python -m src.explore_training_data`                            |
 | Preprocess/save/reload | Available: `python -m src.check_preprocessing`; reusable factories in `src/preprocessing.py` |
-| Train models          | Logistic regression: `python -m src.train_logistic`; PIP-12/13 pending         |
-| PageValues dependence | Logistic regression: `python -m src.pagevalues_study`; tree models pending PIP-12/13 |
+| Train models          | Logistic regression: `python -m src.train_logistic`; random forest: `python -m src.train_random_forest`; PIP-13 pending |
+| PageValues dependence | Logistic regression: `python -m src.pagevalues_study`; random forest: part of `python -m src.train_random_forest`; PIP-13 pending |
 | Evaluate models       | Common evaluation + dummy baselines: `python -m src.baselines`               |
 | Launch prediction app | Pending PIP-18; no Streamlit app yet                                          |
 

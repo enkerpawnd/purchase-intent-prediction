@@ -1,0 +1,203 @@
+{
+  "checks": {
+    "fit_rows_are_training_only": true,
+    "no_pv_model_ignores_pagevalues": true,
+    "oof_covers_every_training_row": true,
+    "reloaded_predictions_identical": true,
+    "scored_rows_are_validation_only": true
+  },
+  "conventions": {
+    "average_precision": "sklearn average_precision_score (non-interpolated)",
+    "confusion_matrix_layout": "rows actual, columns predicted; [[tn, fp], [fn, tp]] ordered non_purchase, purchase",
+    "hard_class_rule": "purchase when score >= threshold",
+    "id_columns": [
+      "run_id",
+      "split_id",
+      "seed"
+    ],
+    "positive_label": "Revenue=True",
+    "score_metrics": [
+      "average_precision",
+      "roc_auc",
+      "brier"
+    ],
+    "zero_division": 0,
+    "zero_division_meaning": "undefined precision/recall/F1 reported as 0"
+  },
+  "metrics": [
+    {
+      "accuracy": 0.8999459167117361,
+      "average_precision": 0.7455875479378313,
+      "brier": 0.07194000219873588,
+      "f1": 0.6072186836518046,
+      "feature_set": "all_17",
+      "fn": 143,
+      "fp": 42,
+      "model": "random_forest_all_17",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.772972972972973,
+      "predicted_purchases": 185,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.5,
+      "roc_auc": 0.9307074882890621,
+      "setting": "leaf=5, none",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5",
+      "tn": 1521,
+      "tp": 143
+    },
+    {
+      "accuracy": 0.8988642509464575,
+      "average_precision": 0.7455875479378313,
+      "brier": 0.07194000219873588,
+      "f1": 0.7045813586097947,
+      "feature_set": "all_17",
+      "fn": 63,
+      "fp": 124,
+      "model": "random_forest_all_17",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.6426512968299711,
+      "predicted_purchases": 347,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.7797202797202797,
+      "roc_auc": 0.9307074882890621,
+      "setting": "leaf=5, none",
+      "threshold": 0.2927184737880332,
+      "threshold_rule": "validation_max_f1",
+      "tn": 1439,
+      "tp": 223
+    },
+    {
+      "accuracy": 0.8447809626825311,
+      "average_precision": 0.3504958959042601,
+      "brier": 0.11511686784714596,
+      "f1": 0.006920415224913495,
+      "feature_set": "without_pagevalues_16",
+      "fn": 285,
+      "fp": 2,
+      "model": "random_forest_without_pagevalues_16",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.3333333333333333,
+      "predicted_purchases": 3,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.0034965034965034965,
+      "roc_auc": 0.7724543530685566,
+      "setting": "leaf=20, none",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5",
+      "tn": 1561,
+      "tp": 1
+    },
+    {
+      "accuracy": 0.7577068685776095,
+      "average_precision": 0.3504958959042601,
+      "brier": 0.11511686784714596,
+      "f1": 0.43291139240506327,
+      "feature_set": "without_pagevalues_16",
+      "fn": 115,
+      "fp": 333,
+      "model": "random_forest_without_pagevalues_16",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.3392857142857143,
+      "predicted_purchases": 504,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.5979020979020979,
+      "roc_auc": 0.7724543530685566,
+      "setting": "leaf=20, none",
+      "threshold": 0.21407528079871502,
+      "threshold_rule": "validation_max_f1",
+      "tn": 1230,
+      "tp": 171
+    }
+  ],
+  "notes": {
+    "dummy_baseline_run_id": "baselines-7636d7f13ae2",
+    "fitted_forests": {
+      "all_17": {
+        "max_depth": 30,
+        "mean_depth": 22.44333333333333,
+        "mean_leaves": 339.91333333333336,
+        "n_trees": 300
+      },
+      "without_pagevalues_16": {
+        "max_depth": 23,
+        "mean_depth": 16.93,
+        "mean_leaves": 127.64333333333333,
+        "n_trees": 300
+      }
+    },
+    "logistic_regression_run_ids": [
+      "logreg-b34da387f891",
+      "pv-logistic_regression-6ca477c3e1a0"
+    ],
+    "saved_pipelines": {
+      "all_17": "models/random_forest/all_17.joblib",
+      "without_pagevalues_16": "models/random_forest/without_pagevalues_16.joblib"
+    }
+  },
+  "run": {
+    "code_sha256": {
+      "evaluation.py": "011771a7a9cf91cd7ecc2256b38ef2ce952c5ae22c3937aeada8aa4048a4bd5f",
+      "feature_sets.py": "8211c03cee6ec14a6a6361ba9c81dc278cf1cc32ec4bbf5a414a479256e9cf08",
+      "pagevalues_study.py": "3ee1266f4767628be730a8901ed5077d400df3f158c33009cdbc4e77f32b52e7",
+      "preprocessing.py": "afa08cab0f1944f71199e9456db4b35570001a7decb967506708ee4bc3bf25fe",
+      "split_data.py": "78bb01bf6eb2b9da5cfad7379487ff4795961afc891d6b2b79af1bec912f196d",
+      "train_random_forest.py": "d30031c42f3b7549b520b20a4a81a1fc70fd7ab22499d2282670ede310f550db"
+    },
+    "estimator": "sklearn.ensemble.RandomForestClassifier",
+    "evaluation_partition": "validation",
+    "feature_sets": [
+      "all_17",
+      "without_pagevalues_16"
+    ],
+    "fit_partition": "train",
+    "fixed_params": {
+      "bootstrap": true,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "n_estimators": 300,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "grid": {
+      "class_weight": [
+        "none",
+        "balanced",
+        "balanced_subsample"
+      ],
+      "min_samples_leaf": [
+        1,
+        5,
+        20
+      ]
+    },
+    "oof_export": "best setting of each class weighting, per feature set",
+    "preprocessing": "src.preprocessing.make_model_pipeline(scale_numeric=False)",
+    "run_id": "rf-0d8a6add728d",
+    "seed": 42,
+    "selected": {
+      "all_17": "leaf=5, none",
+      "without_pagevalues_16": "leaf=20, none"
+    },
+    "selection_rule": "per feature set, highest mean AP over the five frozen training CV folds; exact ties keep grid order (unweighted first)",
+    "source_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "split_id": "split-8b25e438ab683c89",
+    "task": "PIP-12 random forest",
+    "versions": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "python": "3.14.8",
+      "scikit-learn": "1.9.1"
+    }
+  }
+}

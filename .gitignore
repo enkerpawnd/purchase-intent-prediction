@@ -74,3 +74,7 @@ Thumbs.db
 
 # PIP-09: PageValues dependence evidence (saved models stay in models/, ignored)
 !/results/pagevalues/
+
+# PIP-12: random forest validation evidence; OOF scores are large and rebuilt by the script
+!/results/random_forest/
+/results/random_forest/oof_predictions.csv
