@@ -36,9 +36,9 @@ dataset audit, frozen split, training exploration and preprocessing checks ran
 successfully. Preprocessing checks also fit/save/reload small logistic regression
 and random forest pipelines on training rows; they do not verify XGBoost or the
 application libraries.
-Installation of XGBoost's
-separate OpenMP runtime (`libomp`) was
-deferred. Runtime checks and second-teammate reproduction remain manual. See
+XGBoost's separate OpenMP
+runtime (`libomp`) was installed with Homebrew for PIP-13, which trains and
+reloads XGBoost pipelines. Other runtime checks and second-teammate reproduction remain manual. See
 [reports/reproduction.md](reports/reproduction.md) for the installation record
 and pending checks.
 
@@ -170,7 +170,7 @@ them with `data.loc[row_index]`. The [evaluation protocol](reports/evaluation_pr
 explains the split and CV choices, records actual class/fold counts, and defines
 the metrics, validation F1 threshold rule and one-time final-test boundary.
 Development EDA uses training rows only. Only the PIP-06 dummies, PIP-07/PIP-09
-logistic regression and the PIP-12 random forest have been evaluated, on validation; no test performance has
+logistic regression, the PIP-12 random forest and PIP-13 XGBoost have been evaluated, on validation; no test performance has
 been evaluated.
 
 ### Locked test partition (PIP-24)
@@ -301,6 +301,25 @@ feature sets. Writes `results/random_forest/` (including OOF training scores for
 PIP-16, git-ignored) and `results/pagevalues/random_forest/`; takes about 3 min. See
 [reports/random_forest.md](reports/random_forest.md).
 
+### XGBoost (PIP-13)
+
+```bash
+python -m src.train_xgboost
+python -m unittest tests.test_train_xgboost
+```
+
+Tunes a 300-tree XGBoost model (depth 2/4/6 x `scale_pos_weight` 1 or the
+negative/positive ratio 5.46) separately on all 17 inputs and on the 16 without
+PageValues, using the frozen training CV folds and no early stopping. Refits the
+best setting for each, scores validation and compares with the random forest,
+logistic regression and the dummies, then runs the PIP-09 PageValues study.
+Validation AP 0.756 vs 0.746 for the forest, but the paired CV gain is only 0.005
+(SD 0.010), so the two tree models are tied; without PageValues 0.359 vs 0.350.
+Unweighted won on both feature sets, with the best Brier score so far (0.067).
+Writes `results/xgboost/` (including OOF training scores for PIP-16, git-ignored)
+and `results/pagevalues/xgboost/`; takes about 35 s. Needs `brew install libomp`
+on macOS. See [reports/xgboost.md](reports/xgboost.md).
+
 ### Model and application status
 
 | Task                  | Current status                                                                |
@@ -310,8 +329,8 @@ PIP-16, git-ignored) and `results/pagevalues/random_forest/`; takes about 3 min.
 | Load test data        | Locked until PIP-23 freezes the final choices; PIP-19 only (`src/holdout.py`) |
 | Explore training data | Available: `python -m src.explore_training_data`                            |
 | Preprocess/save/reload | Available: `python -m src.check_preprocessing`; reusable factories in `src/preprocessing.py` |
-| Train models          | Logistic regression: `python -m src.train_logistic`; random forest: `python -m src.train_random_forest`; PIP-13 pending |
-| PageValues dependence | Logistic regression: `python -m src.pagevalues_study`; random forest: part of `python -m src.train_random_forest`; PIP-13 pending |
+| Train models          | Logistic regression: `python -m src.train_logistic`; random forest: `python -m src.train_random_forest`; XGBoost: `python -m src.train_xgboost` |
+| PageValues dependence | Logistic regression: `python -m src.pagevalues_study`; random forest / XGBoost: part of `python -m src.train_random_forest` / `python -m src.train_xgboost` |
 | Evaluate models       | Common evaluation + dummy baselines: `python -m src.baselines`               |
 | Launch prediction app | Pending PIP-18; no Streamlit app yet                                          |
 

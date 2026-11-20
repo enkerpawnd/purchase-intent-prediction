@@ -115,7 +115,9 @@ more than 0.03. This agrees with the paired drop above.
 - One model family. Random forest and XGBoost (PIP-12/13) may recover more of
   the signal from the other 16 inputs; PIP-15 compares them.
   The random forest results are now in `results/pagevalues/random_forest/`
-  (see [PIP-12](random_forest.md#pagevalues-dependence-pip-09-design)).
+  (see [PIP-12](random_forest.md#pagevalues-dependence-pip-09-design)), and the
+  XGBoost results in `results/pagevalues/xgboost/`
+  (see [PIP-13](xgboost.md#pagevalues-dependence-pip-09-design)).
 - Validation results are for comparing candidates, not final performance.
 - Five CV folds give a rough spread, not a confidence interval.
 

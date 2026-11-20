@@ -1,0 +1,8 @@
+{
+  "run_id": "pv-xgboost-d73054bf4da0",
+  "total_seconds": 18.738,
+  "machine": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "processor": "arm64"
+  }
+}

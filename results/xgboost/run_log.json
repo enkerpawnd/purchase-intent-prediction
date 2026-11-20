@@ -1,0 +1,378 @@
+{
+  "run_id": "xgb-074a82a50b74",
+  "cv_seconds": {
+    "all_17": 6.544,
+    "without_pagevalues_16": 6.121
+  },
+  "final_fit_seconds": {
+    "all_17": 0.24,
+    "without_pagevalues_16": 0.225
+  },
+  "total_seconds": 15.287,
+  "cv_fit_seconds": [
+    {
+      "feature_set": "all_17",
+      "setting": "depth=2, spw=1.00",
+      "fold": 0,
+      "fit_seconds": 0.1558
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=2, spw=1.00",
+      "fold": 1,
+      "fit_seconds": 0.1552
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=2, spw=1.00",
+      "fold": 2,
+      "fit_seconds": 0.1504
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=2, spw=1.00",
+      "fold": 3,
+      "fit_seconds": 0.1486
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=2, spw=1.00",
+      "fold": 4,
+      "fit_seconds": 0.1542
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=4, spw=1.00",
+      "fold": 0,
+      "fit_seconds": 0.1957
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=4, spw=1.00",
+      "fold": 1,
+      "fit_seconds": 0.1992
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=4, spw=1.00",
+      "fold": 2,
+      "fit_seconds": 0.194
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=4, spw=1.00",
+      "fold": 3,
+      "fit_seconds": 0.1933
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=4, spw=1.00",
+      "fold": 4,
+      "fit_seconds": 0.1986
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=6, spw=1.00",
+      "fold": 0,
+      "fit_seconds": 0.2689
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=6, spw=1.00",
+      "fold": 1,
+      "fit_seconds": 0.2686
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=6, spw=1.00",
+      "fold": 2,
+      "fit_seconds": 0.2626
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=6, spw=1.00",
+      "fold": 3,
+      "fit_seconds": 0.2584
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=6, spw=1.00",
+      "fold": 4,
+      "fit_seconds": 0.2645
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=2, spw=5.46",
+      "fold": 0,
+      "fit_seconds": 0.1459
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=2, spw=5.46",
+      "fold": 1,
+      "fit_seconds": 0.1524
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=2, spw=5.46",
+      "fold": 2,
+      "fit_seconds": 0.1457
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=2, spw=5.46",
+      "fold": 3,
+      "fit_seconds": 0.146
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=2, spw=5.46",
+      "fold": 4,
+      "fit_seconds": 0.152
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=4, spw=5.46",
+      "fold": 0,
+      "fit_seconds": 0.1948
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=4, spw=5.46",
+      "fold": 1,
+      "fit_seconds": 0.1984
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=4, spw=5.46",
+      "fold": 2,
+      "fit_seconds": 0.1931
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=4, spw=5.46",
+      "fold": 3,
+      "fit_seconds": 0.1906
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=4, spw=5.46",
+      "fold": 4,
+      "fit_seconds": 0.1968
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=6, spw=5.46",
+      "fold": 0,
+      "fit_seconds": 0.272
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=6, spw=5.46",
+      "fold": 1,
+      "fit_seconds": 0.2719
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=6, spw=5.46",
+      "fold": 2,
+      "fit_seconds": 0.2686
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=6, spw=5.46",
+      "fold": 3,
+      "fit_seconds": 0.2635
+    },
+    {
+      "feature_set": "all_17",
+      "setting": "depth=6, spw=5.46",
+      "fold": 4,
+      "fit_seconds": 0.2736
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=2, spw=1.00",
+      "fold": 0,
+      "fit_seconds": 0.1429
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=2, spw=1.00",
+      "fold": 1,
+      "fit_seconds": 0.1444
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=2, spw=1.00",
+      "fold": 2,
+      "fit_seconds": 0.1432
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=2, spw=1.00",
+      "fold": 3,
+      "fit_seconds": 0.1431
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=2, spw=1.00",
+      "fold": 4,
+      "fit_seconds": 0.1436
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=4, spw=1.00",
+      "fold": 0,
+      "fit_seconds": 0.1811
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=4, spw=1.00",
+      "fold": 1,
+      "fit_seconds": 0.185
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=4, spw=1.00",
+      "fold": 2,
+      "fit_seconds": 0.1819
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=4, spw=1.00",
+      "fold": 3,
+      "fit_seconds": 0.1795
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=4, spw=1.00",
+      "fold": 4,
+      "fit_seconds": 0.1849
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=6, spw=1.00",
+      "fold": 0,
+      "fit_seconds": 0.2438
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=6, spw=1.00",
+      "fold": 1,
+      "fit_seconds": 0.247
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=6, spw=1.00",
+      "fold": 2,
+      "fit_seconds": 0.2405
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=6, spw=1.00",
+      "fold": 3,
+      "fit_seconds": 0.2371
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=6, spw=1.00",
+      "fold": 4,
+      "fit_seconds": 0.2452
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=2, spw=5.46",
+      "fold": 0,
+      "fit_seconds": 0.1423
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=2, spw=5.46",
+      "fold": 1,
+      "fit_seconds": 0.1449
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=2, spw=5.46",
+      "fold": 2,
+      "fit_seconds": 0.1422
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=2, spw=5.46",
+      "fold": 3,
+      "fit_seconds": 0.1421
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=2, spw=5.46",
+      "fold": 4,
+      "fit_seconds": 0.143
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=4, spw=5.46",
+      "fold": 0,
+      "fit_seconds": 0.1832
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=4, spw=5.46",
+      "fold": 1,
+      "fit_seconds": 0.1867
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=4, spw=5.46",
+      "fold": 2,
+      "fit_seconds": 0.1821
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=4, spw=5.46",
+      "fold": 3,
+      "fit_seconds": 0.1799
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=4, spw=5.46",
+      "fold": 4,
+      "fit_seconds": 0.1837
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=6, spw=5.46",
+      "fold": 0,
+      "fit_seconds": 0.2506
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=6, spw=5.46",
+      "fold": 1,
+      "fit_seconds": 0.2558
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=6, spw=5.46",
+      "fold": 2,
+      "fit_seconds": 0.2448
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=6, spw=5.46",
+      "fold": 3,
+      "fit_seconds": 0.245
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "setting": "depth=6, spw=5.46",
+      "fold": 4,
+      "fit_seconds": 0.2527
+    }
+  ],
+  "machine": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "processor": "arm64"
+  }
+}

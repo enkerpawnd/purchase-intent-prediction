@@ -1,0 +1,211 @@
+{
+  "checks": {
+    "all_trees_built": true,
+    "fit_rows_are_training_only": true,
+    "no_pv_model_ignores_pagevalues": true,
+    "oof_covers_every_training_row": true,
+    "reloaded_predictions_identical": true,
+    "scored_rows_are_validation_only": true
+  },
+  "conventions": {
+    "average_precision": "sklearn average_precision_score (non-interpolated)",
+    "confusion_matrix_layout": "rows actual, columns predicted; [[tn, fp], [fn, tp]] ordered non_purchase, purchase",
+    "hard_class_rule": "purchase when score >= threshold",
+    "id_columns": [
+      "run_id",
+      "split_id",
+      "seed"
+    ],
+    "positive_label": "Revenue=True",
+    "score_metrics": [
+      "average_precision",
+      "roc_auc",
+      "brier"
+    ],
+    "zero_division": 0,
+    "zero_division_meaning": "undefined precision/recall/F1 reported as 0"
+  },
+  "metrics": [
+    {
+      "accuracy": 0.9053542455381287,
+      "average_precision": 0.7558647471133062,
+      "brier": 0.06697242195645772,
+      "f1": 0.6691871455576559,
+      "feature_set": "all_17",
+      "fn": 109,
+      "fp": 66,
+      "model": "xgboost_all_17",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.7283950617283951,
+      "predicted_purchases": 243,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.6188811188811189,
+      "roc_auc": 0.9375550872671794,
+      "setting": "depth=4, spw=1.00",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5",
+      "tn": 1497,
+      "tp": 177
+    },
+    {
+      "accuracy": 0.9096809085992429,
+      "average_precision": 0.7558647471133062,
+      "brier": 0.06697242195645772,
+      "f1": 0.7095652173913043,
+      "feature_set": "all_17",
+      "fn": 82,
+      "fp": 85,
+      "model": "xgboost_all_17",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.7058823529411765,
+      "predicted_purchases": 289,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.7132867132867133,
+      "roc_auc": 0.9375550872671794,
+      "setting": "depth=4, spw=1.00",
+      "threshold": 0.3768729269504547,
+      "threshold_rule": "validation_max_f1",
+      "tn": 1478,
+      "tp": 204
+    },
+    {
+      "accuracy": 0.8409951325040562,
+      "average_precision": 0.35887269927937354,
+      "brier": 0.1143809478466068,
+      "f1": 0.16,
+      "feature_set": "without_pagevalues_16",
+      "fn": 258,
+      "fp": 36,
+      "model": "xgboost_without_pagevalues_16",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.4375,
+      "predicted_purchases": 64,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.0979020979020979,
+      "roc_auc": 0.7812056785185384,
+      "setting": "depth=4, spw=1.00",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5",
+      "tn": 1527,
+      "tp": 28
+    },
+    {
+      "accuracy": 0.7485127095727421,
+      "average_precision": 0.35887269927937354,
+      "brier": 0.1143809478466068,
+      "f1": 0.4417767106842737,
+      "feature_set": "without_pagevalues_16",
+      "fn": 102,
+      "fp": 363,
+      "model": "xgboost_without_pagevalues_16",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.33638025594149906,
+      "predicted_purchases": 547,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.6433566433566433,
+      "roc_auc": 0.7812056785185384,
+      "setting": "depth=4, spw=1.00",
+      "threshold": 0.20358066260814667,
+      "threshold_rule": "validation_max_f1",
+      "tn": 1200,
+      "tp": 184
+    }
+  ],
+  "notes": {
+    "boosted_rounds": {
+      "all_17": 300,
+      "without_pagevalues_16": 300
+    },
+    "dummy_baseline_run_id": "baselines-7636d7f13ae2",
+    "logistic_regression_run_ids": [
+      "logreg-b34da387f891",
+      "pv-logistic_regression-6ca477c3e1a0"
+    ],
+    "random_forest_run_ids": [
+      "pv-random_forest-4e1259c6d7ed",
+      "rf-0d8a6add728d"
+    ],
+    "saved_pipelines": {
+      "all_17": "models/xgboost/all_17.joblib",
+      "without_pagevalues_16": "models/xgboost/without_pagevalues_16.joblib"
+    }
+  },
+  "run": {
+    "code_sha256": {
+      "evaluation.py": "011771a7a9cf91cd7ecc2256b38ef2ce952c5ae22c3937aeada8aa4048a4bd5f",
+      "feature_sets.py": "8211c03cee6ec14a6a6361ba9c81dc278cf1cc32ec4bbf5a414a479256e9cf08",
+      "pagevalues_study.py": "3ee1266f4767628be730a8901ed5077d400df3f158c33009cdbc4e77f32b52e7",
+      "preprocessing.py": "afa08cab0f1944f71199e9456db4b35570001a7decb967506708ee4bc3bf25fe",
+      "split_data.py": "78bb01bf6eb2b9da5cfad7379487ff4795961afc891d6b2b79af1bec912f196d",
+      "train_random_forest.py": "d30031c42f3b7549b520b20a4a81a1fc70fd7ab22499d2282670ede310f550db",
+      "train_xgboost.py": "560f358209196b839dc585b0cd191f6d1f74c794a8610b2496e2bb69265609ff"
+    },
+    "early_stopping": "none; fixed n_estimators",
+    "estimator": "xgboost.XGBClassifier",
+    "evaluation_partition": "validation",
+    "feature_sets": [
+      "all_17",
+      "without_pagevalues_16"
+    ],
+    "fit_partition": "train",
+    "fixed_params": {
+      "colsample_bytree": 0.8,
+      "gamma": 0.0,
+      "learning_rate": 0.05,
+      "min_child_weight": 1.0,
+      "n_estimators": 300,
+      "n_jobs": 1,
+      "objective": "binary:logistic",
+      "random_state": 42,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "subsample": 0.8,
+      "tree_method": "hist"
+    },
+    "grid": {
+      "max_depth": [
+        2,
+        4,
+        6
+      ],
+      "scale_pos_weight": [
+        1.0,
+        5.461077844311378
+      ]
+    },
+    "neg_pos_ratio": {
+      "non_purchases": 7296,
+      "purchases": 1336,
+      "ratio": 5.461077844311378,
+      "source": "training partition counts in metadata.json"
+    },
+    "oof_export": "best setting of each weighting, per feature set",
+    "preprocessing": "src.preprocessing.make_model_pipeline(scale_numeric=False)",
+    "run_id": "xgb-074a82a50b74",
+    "seed": 42,
+    "selected": {
+      "all_17": "depth=4, spw=1.00",
+      "without_pagevalues_16": "depth=4, spw=1.00"
+    },
+    "selection_rule": "per feature set, highest mean AP over the five frozen training CV folds; exact ties keep grid order (unweighted first)",
+    "source_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "split_id": "split-8b25e438ab683c89",
+    "task": "PIP-13 XGBoost",
+    "versions": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "python": "3.14.8",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1"
+    }
+  }
+}

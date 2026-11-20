@@ -1,0 +1,17 @@
+run_id,split_id,seed,model,partition,threshold_rule,threshold,actual,predicted,count
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_all_17,validation,reference_0.5,0.5,non_purchase,non_purchase,1497
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_all_17,validation,reference_0.5,0.5,non_purchase,purchase,66
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_all_17,validation,reference_0.5,0.5,purchase,non_purchase,109
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_all_17,validation,reference_0.5,0.5,purchase,purchase,177
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_all_17,validation,validation_max_f1,0.3768729269504547,non_purchase,non_purchase,1478
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_all_17,validation,validation_max_f1,0.3768729269504547,non_purchase,purchase,85
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_all_17,validation,validation_max_f1,0.3768729269504547,purchase,non_purchase,82
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_all_17,validation,validation_max_f1,0.3768729269504547,purchase,purchase,204
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_without_pagevalues_16,validation,reference_0.5,0.5,non_purchase,non_purchase,1527
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_without_pagevalues_16,validation,reference_0.5,0.5,non_purchase,purchase,36
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_without_pagevalues_16,validation,reference_0.5,0.5,purchase,non_purchase,258
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_without_pagevalues_16,validation,reference_0.5,0.5,purchase,purchase,28
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_without_pagevalues_16,validation,validation_max_f1,0.20358066260814667,non_purchase,non_purchase,1200
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_without_pagevalues_16,validation,validation_max_f1,0.20358066260814667,non_purchase,purchase,363
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_without_pagevalues_16,validation,validation_max_f1,0.20358066260814667,purchase,non_purchase,102
+xgb-074a82a50b74,split-8b25e438ab683c89,42,xgboost_without_pagevalues_16,validation,validation_max_f1,0.20358066260814667,purchase,purchase,184
