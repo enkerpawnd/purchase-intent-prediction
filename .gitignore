@@ -82,3 +82,7 @@ Thumbs.db
 # PIP-13: XGBoost validation evidence; OOF scores are large and rebuilt by the script
 !/results/xgboost/
 /results/xgboost/oof_predictions.csv
+
+# PIP-14: tuning evidence; OOF scores are large and rebuilt by the script
+!/results/tuning/
+/results/tuning/oof_predictions.csv

@@ -170,7 +170,7 @@ them with `data.loc[row_index]`. The [evaluation protocol](reports/evaluation_pr
 explains the split and CV choices, records actual class/fold counts, and defines
 the metrics, validation F1 threshold rule and one-time final-test boundary.
 Development EDA uses training rows only. Only the PIP-06 dummies, PIP-07/PIP-09
-logistic regression, the PIP-12 random forest and PIP-13 XGBoost have been evaluated, on validation; no test performance has
+logistic regression, the PIP-12 random forest, PIP-13 XGBoost and the PIP-14 tuned models have been evaluated, on validation; no test performance has
 been evaluated.
 
 ### Locked test partition (PIP-24)
@@ -320,6 +320,25 @@ Writes `results/xgboost/` (including OOF training scores for PIP-16, git-ignored
 and `results/pagevalues/xgboost/`; takes about 35 s. Needs `brew install libomp`
 on macOS. See [reports/xgboost.md](reports/xgboost.md).
 
+### Tuning per feature set (PIP-14)
+
+```bash
+python -m src.tune_models
+python -m unittest tests.test_tune_models
+```
+
+Tunes logistic regression (16 settings, including a log1p transform of the
+skewed inputs), the random forest (24) and XGBoost (24) separately on all 17
+inputs and on the 16 without PageValues, using the same grids and the frozen
+training CV folds. Class weighting is searched but kept only if it beats
+unweighted by more than its fold spread; it never did. Builds a shortlist per
+feature set, scores a random baseline over 10 seeds, and refits the six chosen
+models for a validation comparison. The forest and XGBoost are tied (CV AP 0.747
+vs 0.745 with all 17 inputs; 0.376 vs 0.372 without PageValues); the log
+transform lifts logistic regression from 0.643 to 0.678. Writes `results/tuning/`
+(OOF training scores for PIP-16 are git-ignored); takes about 1 min. See
+[reports/tuning.md](reports/tuning.md).
+
 ### Model and application status
 
 | Task                  | Current status                                                                |
@@ -330,6 +349,7 @@ on macOS. See [reports/xgboost.md](reports/xgboost.md).
 | Explore training data | Available: `python -m src.explore_training_data`                            |
 | Preprocess/save/reload | Available: `python -m src.check_preprocessing`; reusable factories in `src/preprocessing.py` |
 | Train models          | Logistic regression: `python -m src.train_logistic`; random forest: `python -m src.train_random_forest`; XGBoost: `python -m src.train_xgboost` |
+| Tune models           | All three families, both feature sets: `python -m src.tune_models`            |
 | PageValues dependence | Logistic regression: `python -m src.pagevalues_study`; random forest / XGBoost: part of `python -m src.train_random_forest` / `python -m src.train_xgboost` |
 | Evaluate models       | Common evaluation + dummy baselines: `python -m src.baselines`               |
 | Launch prediction app | Pending PIP-18; no Streamlit app yet                                          |

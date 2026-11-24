@@ -1,0 +1,390 @@
+{
+  "checks": {
+    "fit_rows_are_training_only": true,
+    "logistic_fits_converged": true,
+    "no_pv_models_ignore_pagevalues": true,
+    "oof_covers_every_training_row": true,
+    "reloaded_predictions_identical": true,
+    "same_grid_for_both_feature_sets": true,
+    "scored_rows_are_validation_only": true
+  },
+  "conventions": {
+    "average_precision": "sklearn average_precision_score (non-interpolated)",
+    "confusion_matrix_layout": "rows actual, columns predicted; [[tn, fp], [fn, tp]] ordered non_purchase, purchase",
+    "hard_class_rule": "purchase when score >= threshold",
+    "id_columns": [
+      "run_id",
+      "split_id",
+      "seed"
+    ],
+    "positive_label": "Revenue=True",
+    "score_metrics": [
+      "average_precision",
+      "roc_auc",
+      "brier"
+    ],
+    "zero_division": 0,
+    "zero_division_meaning": "undefined precision/recall/F1 reported as 0"
+  },
+  "metrics": [
+    {
+      "accuracy": 0.8945375878853434,
+      "average_precision": 0.7008986768722246,
+      "brier": 0.07491572068593767,
+      "f1": 0.6138613861386139,
+      "family": "logistic_regression",
+      "feature_set": "all_17",
+      "fn": 131,
+      "fp": 64,
+      "model": "logistic_regression_all_17",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.7077625570776256,
+      "predicted_purchases": 219,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.541958041958042,
+      "roc_auc": 0.9167237113494311,
+      "setting": "class_weight=none, log_skewed=True, C=0.1",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5",
+      "tn": 1499,
+      "tp": 155
+    },
+    {
+      "accuracy": 0.9053542455381287,
+      "average_precision": 0.7662746637346469,
+      "brier": 0.0662514487413175,
+      "f1": 0.656188605108055,
+      "family": "random_forest",
+      "feature_set": "all_17",
+      "fn": 119,
+      "fp": 56,
+      "model": "random_forest_all_17",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.7488789237668162,
+      "predicted_purchases": 223,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.583916083916084,
+      "roc_auc": 0.9385147801654519,
+      "setting": "class_weight=none, max_depth=none, max_features=0.5, min_samples_leaf=20",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5",
+      "tn": 1507,
+      "tp": 167
+    },
+    {
+      "accuracy": 0.9026500811249324,
+      "average_precision": 0.7575881930457254,
+      "brier": 0.0674644580626212,
+      "f1": 0.6564885496183206,
+      "family": "xgboost",
+      "feature_set": "all_17",
+      "fn": 114,
+      "fp": 66,
+      "model": "xgboost_all_17",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.7226890756302521,
+      "predicted_purchases": 238,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.6013986013986014,
+      "roc_auc": 0.9378615626216393,
+      "setting": "scale_pos_weight=1, max_depth=4, learning_rate=0.05, reg_lambda=10",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5",
+      "tn": 1497,
+      "tp": 172
+    },
+    {
+      "accuracy": 0.8436992969172525,
+      "average_precision": 0.3437081629922398,
+      "brier": 0.11638781274183177,
+      "f1": 0.05245901639344262,
+      "family": "logistic_regression",
+      "feature_set": "without_pagevalues_16",
+      "fn": 278,
+      "fp": 11,
+      "model": "logistic_regression_without_pagevalues_16",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.42105263157894735,
+      "predicted_purchases": 19,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.027972027972027972,
+      "roc_auc": 0.7576719505702231,
+      "setting": "class_weight=none, log_skewed=True, C=0.1",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5",
+      "tn": 1552,
+      "tp": 8
+    },
+    {
+      "accuracy": 0.8453217955651704,
+      "average_precision": 0.35160177695732503,
+      "brier": 0.11543301699230836,
+      "f1": 0.1781609195402299,
+      "family": "random_forest",
+      "feature_set": "without_pagevalues_16",
+      "fn": 255,
+      "fp": 31,
+      "model": "random_forest_without_pagevalues_16",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.5,
+      "predicted_purchases": 62,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.10839160839160839,
+      "roc_auc": 0.7698593792643698,
+      "setting": "class_weight=none, max_depth=10, max_features=0.5, min_samples_leaf=20",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5",
+      "tn": 1532,
+      "tp": 31
+    },
+    {
+      "accuracy": 0.8409951325040562,
+      "average_precision": 0.35887269927937354,
+      "brier": 0.1143809478466068,
+      "f1": 0.16,
+      "family": "xgboost",
+      "feature_set": "without_pagevalues_16",
+      "fn": 258,
+      "fp": 36,
+      "model": "xgboost_without_pagevalues_16",
+      "n": 1849,
+      "n_purchases": 286,
+      "partition": "validation",
+      "precision": 0.4375,
+      "predicted_purchases": 64,
+      "prevalence": 0.15467820443482963,
+      "recall": 0.0979020979020979,
+      "roc_auc": 0.7812056785185384,
+      "setting": "scale_pos_weight=1, max_depth=4, learning_rate=0.05, reg_lambda=1",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5",
+      "tn": 1527,
+      "tp": 28
+    }
+  ],
+  "notes": {
+    "random_baseline_summary": [
+      {
+        "average_precision_mean": 0.1554179363787784,
+        "average_precision_std": 0.001615868616267419,
+        "brier_mean": 0.26667070137499904,
+        "brier_std": 0.005001867087846696,
+        "f1_mean": 0.16034596010973257,
+        "f1_std": 0.011903078807286806,
+        "partition": "cv",
+        "precision_mean": 0.15637300108300958,
+        "precision_std": 0.010293443848183747,
+        "recall_mean": 0.16467018838392306,
+        "recall_std": 0.0145787001649964,
+        "roc_auc_mean": 0.5010644781761128,
+        "roc_auc_std": 0.006410389975010058
+      },
+      {
+        "average_precision_mean": 0.15397039054493972,
+        "average_precision_std": 0.002340522558186595,
+        "brier_mean": 0.2686316928069227,
+        "brier_std": 0.007242809338525899,
+        "f1_mean": 0.15187443765608297,
+        "f1_std": 0.01726389184566754,
+        "partition": "validation",
+        "precision_mean": 0.1484655696105895,
+        "precision_std": 0.016480325597693524,
+        "recall_mean": 0.15559440559440557,
+        "recall_std": 0.018955076884954077,
+        "roc_auc_mean": 0.4961593269174843,
+        "roc_auc_std": 0.010225464532807179
+      }
+    ],
+    "saved_pipelines": {
+      "logistic_regression_all_17": "models/tuning/logistic_regression_all_17.joblib",
+      "logistic_regression_without_pagevalues_16": "models/tuning/logistic_regression_without_pagevalues_16.joblib",
+      "random_forest_all_17": "models/tuning/random_forest_all_17.joblib",
+      "random_forest_without_pagevalues_16": "models/tuning/random_forest_without_pagevalues_16.joblib",
+      "xgboost_all_17": "models/tuning/xgboost_all_17.joblib",
+      "xgboost_without_pagevalues_16": "models/tuning/xgboost_without_pagevalues_16.joblib"
+    }
+  },
+  "run": {
+    "code_sha256": {
+      "evaluation.py": "011771a7a9cf91cd7ecc2256b38ef2ce952c5ae22c3937aeada8aa4048a4bd5f",
+      "feature_sets.py": "8211c03cee6ec14a6a6361ba9c81dc278cf1cc32ec4bbf5a414a479256e9cf08",
+      "pagevalues_study.py": "3ee1266f4767628be730a8901ed5077d400df3f158c33009cdbc4e77f32b52e7",
+      "preprocessing.py": "afa08cab0f1944f71199e9456db4b35570001a7decb967506708ee4bc3bf25fe",
+      "split_data.py": "78bb01bf6eb2b9da5cfad7379487ff4795961afc891d6b2b79af1bec912f196d",
+      "train_logistic.py": "732f452219da082f21d719dfa54ddc30155c0eb0d74d4cfe194269d6ca8e3e53",
+      "train_random_forest.py": "d30031c42f3b7549b520b20a4a81a1fc70fd7ab22499d2282670ede310f550db",
+      "train_xgboost.py": "560f358209196b839dc585b0cd191f6d1f74c794a8610b2496e2bb69265609ff",
+      "tune_models.py": "afd0a3f3997e2c65a905ae7cfbf8609fe30cfd503a8b60161a2cddc0ccaff117"
+    },
+    "evaluation_partition": "validation",
+    "families": [
+      "logistic_regression",
+      "random_forest",
+      "xgboost"
+    ],
+    "feature_sets": [
+      "all_17",
+      "without_pagevalues_16"
+    ],
+    "fit_partition": "train",
+    "fixed_params": {
+      "logistic_regression": {
+        "fit_intercept": true,
+        "l1_ratio": 0.0,
+        "max_iter": 2000,
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001
+      },
+      "random_forest": {
+        "bootstrap": true,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "random_state": 42
+      },
+      "xgboost": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "min_child_weight": 1.0,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "objective": "binary:logistic",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "tree_method": "hist"
+      }
+    },
+    "grid_sizes": {
+      "logistic_regression": 16,
+      "random_forest": 24,
+      "xgboost": 24
+    },
+    "grids": {
+      "logistic_regression": {
+        "C": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "class_weight": [
+          null,
+          "balanced"
+        ],
+        "log_skewed": [
+          false,
+          true
+        ]
+      },
+      "random_forest": {
+        "class_weight": [
+          null,
+          "balanced"
+        ],
+        "max_depth": [
+          null,
+          10
+        ],
+        "max_features": [
+          "sqrt",
+          0.5
+        ],
+        "min_samples_leaf": [
+          1,
+          5,
+          20
+        ]
+      },
+      "xgboost": {
+        "learning_rate": [
+          0.05,
+          0.1
+        ],
+        "max_depth": [
+          2,
+          4,
+          6
+        ],
+        "reg_lambda": [
+          1.0,
+          10.0
+        ],
+        "scale_pos_weight": [
+          1.0,
+          5.461077844311378
+        ]
+      }
+    },
+    "log_skewed_columns": [
+      "Administrative",
+      "Informational",
+      "ProductRelated",
+      "Administrative_Duration",
+      "Informational_Duration",
+      "ProductRelated_Duration",
+      "PageValues"
+    ],
+    "log_transform": "log1p inside the pipeline, before StandardScaler; logistic regression only",
+    "preprocessing": "src.preprocessing (scaled for logistic regression only)",
+    "random_baseline": {
+      "rule": "purchase with probability equal to the fit rows' purchase rate",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    "run_id": "tune-d12e5dcd4834",
+    "seed": 42,
+    "selected": {
+      "logistic_regression_all_17": "class_weight=none, log_skewed=True, C=0.1",
+      "logistic_regression_without_pagevalues_16": "class_weight=none, log_skewed=True, C=0.1",
+      "random_forest_all_17": "class_weight=none, max_depth=none, max_features=0.5, min_samples_leaf=20",
+      "random_forest_without_pagevalues_16": "class_weight=none, max_depth=10, max_features=0.5, min_samples_leaf=20",
+      "xgboost_all_17": "scale_pos_weight=1, max_depth=4, learning_rate=0.05, reg_lambda=10",
+      "xgboost_without_pagevalues_16": "scale_pos_weight=1, max_depth=4, learning_rate=0.05, reg_lambda=1"
+    },
+    "selection_rule": "per family and feature set, the highest mean AP over the five frozen training CV folds among unweighted settings, unless the best weighted setting's mean paired per-fold AP gain exceeds its SD; exact ties keep grid order",
+    "shortlist_rule": "families whose mean paired per-fold AP gap to the best family is no larger than the SD of that gap; recommend the first in simplicity order",
+    "simplicity_order": [
+      "logistic_regression",
+      "random_forest",
+      "xgboost"
+    ],
+    "source_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "split_id": "split-8b25e438ab683c89",
+    "task": "PIP-14 tuning per feature set",
+    "versions": {
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "python": "3.14.8",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1"
+    }
+  }
+}
