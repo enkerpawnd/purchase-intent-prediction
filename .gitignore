@@ -86,3 +86,6 @@ Thumbs.db
 # PIP-14: tuning evidence; OOF scores are large and rebuilt by the script
 !/results/tuning/
 /results/tuning/oof_predictions.csv
+
+# PIP-15: PageValues dependence across tuned families (refit models stay in models/, ignored)
+!/results/pagevalues_analysis/

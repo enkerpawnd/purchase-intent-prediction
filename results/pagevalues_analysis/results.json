@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "fit_rows_are_training_only": true,
+    "logistic_fits_converged": true,
+    "models_without_pagevalues_ignore_it": true,
+    "refits_match_pip14_validation_scores": true,
+    "reloaded_predictions_identical": true,
+    "scored_rows_are_validation_only": true
+  },
+  "cv_ap_loss_without_pagevalues": {
+    "logistic_regression": {
+      "max": 0.3779852291845763,
+      "mean": 0.3358937387834604,
+      "min": 0.2858365440066188,
+      "sd": 0.04473436507581927
+    },
+    "random_forest": {
+      "max": 0.4202878657828511,
+      "mean": 0.3713086230028248,
+      "min": 0.34017623987555967,
+      "sd": 0.03274459217527872
+    },
+    "xgboost": {
+      "max": 0.4143917929026034,
+      "mean": 0.37300401697002317,
+      "min": 0.3411612408842666,
+      "sd": 0.026770176055105354
+    }
+  },
+  "run": {
+    "code_sha256": {
+      "analyze_pagevalues.py": "9a4d119c140b1d24b04f74cc4bc75cfe7749066d934852886cfddaeb79fe86ac",
+      "evaluation.py": "011771a7a9cf91cd7ecc2256b38ef2ce952c5ae22c3937aeada8aa4048a4bd5f",
+      "feature_sets.py": "8211c03cee6ec14a6a6361ba9c81dc278cf1cc32ec4bbf5a414a479256e9cf08",
+      "pagevalues_study.py": "3ee1266f4767628be730a8901ed5077d400df3f158c33009cdbc4e77f32b52e7",
+      "preprocessing.py": "afa08cab0f1944f71199e9456db4b35570001a7decb967506708ee4bc3bf25fe",
+      "split_data.py": "78bb01bf6eb2b9da5cfad7379487ff4795961afc891d6b2b79af1bec912f196d",
+      "tune_models.py": "afd0a3f3997e2c65a905ae7cfbf8609fe30cfd503a8b60161a2cddc0ccaff117"
+    },
+    "evaluation_partition": "validation",
+    "exploratory_feature_set": "without_analytics_14",
+    "families": [
+      "logistic_regression",
+      "random_forest",
+      "xgboost"
+    ],
+    "feature_sets": [
+      "all_17",
+      "without_pagevalues_16",
+      "without_analytics_14"
+    ],
+    "permutation_importance": {
+      "n_repeats": 20,
+      "partition": "validation",
+      "scoring": "average_precision"
+    },
+    "published_inputs_sha256": {
+      "results/pagevalues/logistic_regression/cv_settings.csv": "b21cb8d8657c92e36d6ba7f1acb728dabcdc80e5dcc4e215b6517d41ae691295",
+      "results/pagevalues/logistic_regression/paired_cv.csv": "7518ad4628d6a3b14ee0d2030a4af6ef781777f1235d92b08292b0574eae2931",
+      "results/pagevalues/logistic_regression/validation_by_group.csv": "80ac344dd65406843c7fd1005a1aeb0383eed011a03beef777dd2946206e0705",
+      "results/pagevalues/random_forest/cv_settings.csv": "7f37526c85f4aef33dd7eff4891f93e9580a4cb2aea2cdb8d01a1deacf0ff72e",
+      "results/pagevalues/random_forest/paired_cv.csv": "20a40a1126712af09e1f1f179f176812b3452265eb6cda0ebab827e4e138f378",
+      "results/pagevalues/random_forest/validation_by_group.csv": "5f50c0ea73348f74692b900acb4a7438fa2681e6968b50d6d0e313b4299258cd",
+      "results/pagevalues/xgboost/cv_settings.csv": "2e4bef77c1ce891acb4c906f74e8c323e2d82d9235a87555edbc180d226a2edf",
+      "results/pagevalues/xgboost/paired_cv.csv": "7137a1cf4b410ff483c6f900bdb5777b44fa5f4b23485516d1f8fe6dfce3ac93",
+      "results/pagevalues/xgboost/validation_by_group.csv": "94829d934337fe86d4c30269bfea355f8481319d4dd11f2f208e0f2be9896e88",
+      "results/tuning/cv_folds.csv": "1c55ddcdc8ba622021c9366880e3ad30ba0d983be89e10465272fcdccec8235a",
+      "results/tuning/cv_summary.csv": "0fde346705244cc2ad0a1f2f2d3f7c2f5fef4bd68f047b2665f1f1e173a859e6",
+      "results/tuning/predictions.csv": "0bf066faef425497f5bf40b868c8624f4de11073a08cc5181ecd808fa7b95568"
+    },
+    "run_id": "pv-analysis-3a365199bbe9",
+    "seed": 42,
+    "selected": {
+      "logistic_regression_all_17": "class_weight=none, log_skewed=True, C=0.1",
+      "logistic_regression_without_analytics_14": "class_weight=none, log_skewed=True, C=0.1",
+      "logistic_regression_without_pagevalues_16": "class_weight=none, log_skewed=True, C=0.1",
+      "random_forest_all_17": "class_weight=none, max_depth=none, max_features=0.5, min_samples_leaf=20",
+      "random_forest_without_analytics_14": "class_weight=none, max_depth=10, max_features=sqrt, min_samples_leaf=1",
+      "random_forest_without_pagevalues_16": "class_weight=none, max_depth=10, max_features=0.5, min_samples_leaf=20",
+      "xgboost_all_17": "scale_pos_weight=1, max_depth=4, learning_rate=0.05, reg_lambda=10",
+      "xgboost_without_analytics_14": "scale_pos_weight=1, max_depth=4, learning_rate=0.05, reg_lambda=10",
+      "xgboost_without_pagevalues_16": "scale_pos_weight=1, max_depth=4, learning_rate=0.05, reg_lambda=1"
+    },
+    "source_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "split_id": "split-8b25e438ab683c89",
+    "task": "PIP-15 PageValues dependence across tuned families",
+    "threshold": 0.5,
+    "versions": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "python": "3.14.8",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1"
+    }
+  }
+}

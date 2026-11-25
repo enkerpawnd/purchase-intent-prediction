@@ -118,6 +118,7 @@ more than 0.03. This agrees with the paired drop above.
   (see [PIP-12](random_forest.md#pagevalues-dependence-pip-09-design)), and the
   XGBoost results in `results/pagevalues/xgboost/`
   (see [PIP-13](xgboost.md#pagevalues-dependence-pip-09-design)).
+  [PIP-15](pagevalues_analysis.md) compares all three tuned families.
 - Validation results are for comparing candidates, not final performance.
 - Five CV folds give a rough spread, not a confidence interval.
 

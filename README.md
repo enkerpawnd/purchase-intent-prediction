@@ -170,7 +170,7 @@ them with `data.loc[row_index]`. The [evaluation protocol](reports/evaluation_pr
 explains the split and CV choices, records actual class/fold counts, and defines
 the metrics, validation F1 threshold rule and one-time final-test boundary.
 Development EDA uses training rows only. Only the PIP-06 dummies, PIP-07/PIP-09
-logistic regression, the PIP-12 random forest, PIP-13 XGBoost and the PIP-14 tuned models have been evaluated, on validation; no test performance has
+logistic regression, the PIP-12 random forest, PIP-13 XGBoost, the PIP-14 tuned models and the PIP-15 exploratory 14-input models have been evaluated, on validation; no test performance has
 been evaluated.
 
 ### Locked test partition (PIP-24)
@@ -339,6 +339,24 @@ transform lifts logistic regression from 0.643 to 0.678. Writes `results/tuning/
 (OOF training scores for PIP-16 are git-ignored); takes about 1 min. See
 [reports/tuning.md](reports/tuning.md).
 
+### PageValues dependence across families (PIP-15)
+
+```bash
+python -m src.analyze_pagevalues
+python -m unittest tests.test_analyze_pagevalues
+```
+
+Builds one matched table from the PIP-14 tuned models (three families, all 17
+inputs vs 16 without PageValues), the PIP-09/12/13 PageValues-only references and
+the baselines. Adds paired per-fold AP drops, paired comparisons between
+families, validation results for PageValues = 0 / > 0, permutation importance for
+every model, and an exploratory 14-input set. Removing PageValues drops CV AP by
+0.336 (logistic regression), 0.371 (forest) and 0.373 (XGBoost); each keeps
+36-37% of its AP above no-skill. Without PageValues the trees beat logistic
+regression by only 0.03. This measures dependence, not leakage. Writes
+`results/pagevalues_analysis/`; takes about 90 s. See
+[reports/pagevalues_analysis.md](reports/pagevalues_analysis.md).
+
 ### Model and application status
 
 | Task                  | Current status                                                                |
@@ -350,7 +368,7 @@ transform lifts logistic regression from 0.643 to 0.678. Writes `results/tuning/
 | Preprocess/save/reload | Available: `python -m src.check_preprocessing`; reusable factories in `src/preprocessing.py` |
 | Train models          | Logistic regression: `python -m src.train_logistic`; random forest: `python -m src.train_random_forest`; XGBoost: `python -m src.train_xgboost` |
 | Tune models           | All three families, both feature sets: `python -m src.tune_models`            |
-| PageValues dependence | Logistic regression: `python -m src.pagevalues_study`; random forest / XGBoost: part of `python -m src.train_random_forest` / `python -m src.train_xgboost` |
+| PageValues dependence | Logistic regression: `python -m src.pagevalues_study`; random forest / XGBoost: part of `python -m src.train_random_forest` / `python -m src.train_xgboost`; all tuned families compared: `python -m src.analyze_pagevalues` |
 | Evaluate models       | Common evaluation + dummy baselines: `python -m src.baselines`               |
 | Launch prediction app | Pending PIP-18; no Streamlit app yet                                          |
 

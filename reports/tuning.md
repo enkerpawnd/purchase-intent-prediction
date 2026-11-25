@@ -105,7 +105,7 @@ With each feature set tuned on its own, removing PageValues drops CV AP by
 forest and **0.373** (SD 0.027) for XGBoost. These are close to the PIP-09/12/13
 numbers (0.315, 0.362, 0.369). Tuning did not change the picture: every model
 depends heavily on PageValues. This measures dependence, not leakage. PIP-15
-writes up the full study.
+writes up the full study ([PageValues analysis](pagevalues_analysis.md)).
 
 ## Class weighting
 
