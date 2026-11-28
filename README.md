@@ -170,7 +170,7 @@ them with `data.loc[row_index]`. The [evaluation protocol](reports/evaluation_pr
 explains the split and CV choices, records actual class/fold counts, and defines
 the metrics, validation F1 threshold rule and one-time final-test boundary.
 Development EDA uses training rows only. Only the PIP-06 dummies, PIP-07/PIP-09
-logistic regression, the PIP-12 random forest, PIP-13 XGBoost, the PIP-14 tuned models and the PIP-15 exploratory 14-input models have been evaluated, on validation; no test performance has
+logistic regression, the PIP-12 random forest, PIP-13 XGBoost, the PIP-14 tuned models, the PIP-15 exploratory 14-input models and the PIP-16 calibrated variants have been evaluated, on validation; no test performance has
 been evaluated.
 
 ### Locked test partition (PIP-24)
@@ -357,6 +357,25 @@ regression by only 0.03. This measures dependence, not leakage. Writes
 `results/pagevalues_analysis/`; takes about 90 s. See
 [reports/pagevalues_analysis.md](reports/pagevalues_analysis.md).
 
+### Probability calibration (PIP-16)
+
+```bash
+python -m src.calibrate_models
+python -m unittest tests.test_calibrate_models
+```
+
+For each family and feature set, compares the PIP-14 best unweighted and best
+weighted setting, each uncalibrated, with sigmoid and with isotonic calibration
+(36 variants). Calibrators are fitted only on out-of-fold scores from the frozen
+training CV folds; the pick is made on nested CV Brier, and validation is scored
+for comparison. The unweighted model with no calibrator is picked in all six
+cases. Weighting overestimates (mean validation probability 0.27 to 0.32 vs a
+0.155 purchase rate); sigmoid repairs it but never beats the unweighted model.
+Isotonic lowers AP by 0.011 to 0.022 through ties. Saves all 36 pipelines to
+`models/calibration/` for PIP-23 and writes `results/calibration/` (validation
+scores are git-ignored); takes about 50 s. See
+[reports/calibration.md](reports/calibration.md).
+
 ### Model and application status
 
 | Task                  | Current status                                                                |
@@ -368,6 +387,7 @@ regression by only 0.03. This measures dependence, not leakage. Writes
 | Preprocess/save/reload | Available: `python -m src.check_preprocessing`; reusable factories in `src/preprocessing.py` |
 | Train models          | Logistic regression: `python -m src.train_logistic`; random forest: `python -m src.train_random_forest`; XGBoost: `python -m src.train_xgboost` |
 | Tune models           | All three families, both feature sets: `python -m src.tune_models`            |
+| Calibration           | Weighting x sigmoid/isotonic, all families: `python -m src.calibrate_models` |
 | PageValues dependence | Logistic regression: `python -m src.pagevalues_study`; random forest / XGBoost: part of `python -m src.train_random_forest` / `python -m src.train_xgboost`; all tuned families compared: `python -m src.analyze_pagevalues` |
 | Evaluate models       | Common evaluation + dummy baselines: `python -m src.baselines`               |
 | Launch prediction app | Pending PIP-18; no Streamlit app yet                                          |

@@ -1,0 +1,1739 @@
+{
+  "run_id": "calibrate-39f75da6ff3d",
+  "n_jobs": -1,
+  "total_seconds": 50.222,
+  "fit_seconds": [
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 0,
+      "fit_seconds": 0.1206
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 1,
+      "fit_seconds": 0.1108
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 2,
+      "fit_seconds": 0.1157
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 3,
+      "fit_seconds": 0.1059
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 4,
+      "fit_seconds": 0.1148
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": -1,
+      "fit_seconds": 0.1288
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 0,
+      "fit_seconds": 0.4595
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 1,
+      "fit_seconds": 0.4608
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 2,
+      "fit_seconds": 0.4952
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 3,
+      "fit_seconds": 0.4833
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 4,
+      "fit_seconds": 0.4542
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": -1,
+      "fit_seconds": 0.6632
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 0,
+      "fit_seconds": 0.4358
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 1,
+      "fit_seconds": 0.4531
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 2,
+      "fit_seconds": 0.4578
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 3,
+      "fit_seconds": 0.4425
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 4,
+      "fit_seconds": 0.4376
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": -1,
+      "fit_seconds": 0.6311
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 0,
+      "fit_seconds": 0.0951
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 1,
+      "fit_seconds": 0.0979
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 2,
+      "fit_seconds": 0.1065
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 3,
+      "fit_seconds": 0.0945
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 4,
+      "fit_seconds": 0.0979
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": -1,
+      "fit_seconds": 0.1195
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 0,
+      "fit_seconds": 0.4431
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 1,
+      "fit_seconds": 0.421
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 2,
+      "fit_seconds": 0.4369
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 3,
+      "fit_seconds": 0.4371
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 4,
+      "fit_seconds": 0.4311
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": -1,
+      "fit_seconds": 0.6198
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 0,
+      "fit_seconds": 0.4301
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 1,
+      "fit_seconds": 0.4192
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 2,
+      "fit_seconds": 0.428
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 3,
+      "fit_seconds": 0.427
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 4,
+      "fit_seconds": 0.433
+    },
+    {
+      "feature_set": "all_17",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": -1,
+      "fit_seconds": 0.6122
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 0,
+      "fit_seconds": 2.1805
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 1,
+      "fit_seconds": 2.2103
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 2,
+      "fit_seconds": 2.2218
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 3,
+      "fit_seconds": 2.1496
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 4,
+      "fit_seconds": 2.2419
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": -1,
+      "fit_seconds": 2.8611
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 0,
+      "fit_seconds": 8.6477
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 1,
+      "fit_seconds": 8.725
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 2,
+      "fit_seconds": 8.826
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 3,
+      "fit_seconds": 8.5932
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 4,
+      "fit_seconds": 8.7383
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": -1,
+      "fit_seconds": 14.2053
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 0,
+      "fit_seconds": 8.658
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 1,
+      "fit_seconds": 8.7293
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 2,
+      "fit_seconds": 8.8847
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 3,
+      "fit_seconds": 8.6496
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 4,
+      "fit_seconds": 8.7961
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": -1,
+      "fit_seconds": 14.3045
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 0,
+      "fit_seconds": 1.8802
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 1,
+      "fit_seconds": 1.9728
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 2,
+      "fit_seconds": 1.9093
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 3,
+      "fit_seconds": 1.9054
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 4,
+      "fit_seconds": 1.9597
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": -1,
+      "fit_seconds": 2.4864
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 0,
+      "fit_seconds": 7.866
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 1,
+      "fit_seconds": 7.8725
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 2,
+      "fit_seconds": 8.0625
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 3,
+      "fit_seconds": 7.955
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 4,
+      "fit_seconds": 8.1188
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": -1,
+      "fit_seconds": 12.9955
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 0,
+      "fit_seconds": 8.0834
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 1,
+      "fit_seconds": 8.0895
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 2,
+      "fit_seconds": 8.0518
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 3,
+      "fit_seconds": 7.9889
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 4,
+      "fit_seconds": 8.1713
+    },
+    {
+      "feature_set": "all_17",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": -1,
+      "fit_seconds": 13.1026
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 0,
+      "fit_seconds": 0.3151
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 1,
+      "fit_seconds": 0.3087
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 2,
+      "fit_seconds": 0.3212
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 3,
+      "fit_seconds": 0.3108
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 4,
+      "fit_seconds": 0.3091
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": -1,
+      "fit_seconds": 0.3738
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 0,
+      "fit_seconds": 1.3432
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 1,
+      "fit_seconds": 1.3793
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 2,
+      "fit_seconds": 1.3601
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 3,
+      "fit_seconds": 1.3646
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 4,
+      "fit_seconds": 1.3866
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": -1,
+      "fit_seconds": 2.0137
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 0,
+      "fit_seconds": 1.3847
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 1,
+      "fit_seconds": 1.3921
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 2,
+      "fit_seconds": 1.3874
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 3,
+      "fit_seconds": 1.3923
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 4,
+      "fit_seconds": 1.4225
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": -1,
+      "fit_seconds": 2.1023
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 0,
+      "fit_seconds": 0.3196
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 1,
+      "fit_seconds": 0.3231
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 2,
+      "fit_seconds": 0.33
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 3,
+      "fit_seconds": 0.3241
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 4,
+      "fit_seconds": 0.3318
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": -1,
+      "fit_seconds": 0.3796
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 0,
+      "fit_seconds": 1.4103
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 1,
+      "fit_seconds": 1.4293
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 2,
+      "fit_seconds": 1.3841
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 3,
+      "fit_seconds": 1.4096
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 4,
+      "fit_seconds": 1.3829
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": -1,
+      "fit_seconds": 2.0418
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 0,
+      "fit_seconds": 1.4042
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 1,
+      "fit_seconds": 1.4201
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 2,
+      "fit_seconds": 1.3942
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 3,
+      "fit_seconds": 1.4078
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 4,
+      "fit_seconds": 1.4218
+    },
+    {
+      "feature_set": "all_17",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": -1,
+      "fit_seconds": 2.0322
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 0,
+      "fit_seconds": 0.1072
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 1,
+      "fit_seconds": 0.1124
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 2,
+      "fit_seconds": 0.1079
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 3,
+      "fit_seconds": 0.1078
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 4,
+      "fit_seconds": 0.1105
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": -1,
+      "fit_seconds": 0.1328
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 0,
+      "fit_seconds": 0.4892
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 1,
+      "fit_seconds": 0.4706
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 2,
+      "fit_seconds": 0.4722
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 3,
+      "fit_seconds": 0.4714
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 4,
+      "fit_seconds": 0.492
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": -1,
+      "fit_seconds": 0.7143
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 0,
+      "fit_seconds": 0.4794
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 1,
+      "fit_seconds": 0.4776
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 2,
+      "fit_seconds": 0.4848
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 3,
+      "fit_seconds": 0.49
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 4,
+      "fit_seconds": 0.4595
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": -1,
+      "fit_seconds": 0.6959
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 0,
+      "fit_seconds": 0.1029
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 1,
+      "fit_seconds": 0.1173
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 2,
+      "fit_seconds": 0.1108
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 3,
+      "fit_seconds": 0.108
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 4,
+      "fit_seconds": 0.1147
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": -1,
+      "fit_seconds": 0.1307
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 0,
+      "fit_seconds": 0.4593
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 1,
+      "fit_seconds": 0.4667
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 2,
+      "fit_seconds": 0.467
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 3,
+      "fit_seconds": 0.4663
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 4,
+      "fit_seconds": 0.4696
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": -1,
+      "fit_seconds": 0.6715
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 0,
+      "fit_seconds": 0.4769
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 1,
+      "fit_seconds": 0.4631
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 2,
+      "fit_seconds": 0.4638
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 3,
+      "fit_seconds": 0.4733
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 4,
+      "fit_seconds": 0.4642
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "logistic_regression",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": -1,
+      "fit_seconds": 0.6696
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 0,
+      "fit_seconds": 2.2825
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 1,
+      "fit_seconds": 2.2754
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 2,
+      "fit_seconds": 2.3118
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 3,
+      "fit_seconds": 2.271
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 4,
+      "fit_seconds": 2.3439
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": -1,
+      "fit_seconds": 2.9326
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 0,
+      "fit_seconds": 9.2099
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 1,
+      "fit_seconds": 9.0978
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 2,
+      "fit_seconds": 9.1995
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 3,
+      "fit_seconds": 9.1368
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 4,
+      "fit_seconds": 9.2497
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": -1,
+      "fit_seconds": 14.6998
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 0,
+      "fit_seconds": 9.1534
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 1,
+      "fit_seconds": 9.259
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 2,
+      "fit_seconds": 9.2454
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 3,
+      "fit_seconds": 9.1341
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 4,
+      "fit_seconds": 9.3588
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": -1,
+      "fit_seconds": 14.8131
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 0,
+      "fit_seconds": 2.2007
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 1,
+      "fit_seconds": 2.2037
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 2,
+      "fit_seconds": 2.223
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 3,
+      "fit_seconds": 2.1999
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 4,
+      "fit_seconds": 2.2514
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": -1,
+      "fit_seconds": 2.8375
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 0,
+      "fit_seconds": 8.8824
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 1,
+      "fit_seconds": 8.9383
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 2,
+      "fit_seconds": 9.0399
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 3,
+      "fit_seconds": 8.9143
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 4,
+      "fit_seconds": 9.1105
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": -1,
+      "fit_seconds": 13.9267
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 0,
+      "fit_seconds": 8.9645
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 1,
+      "fit_seconds": 9.0021
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 2,
+      "fit_seconds": 9.1233
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 3,
+      "fit_seconds": 9.1219
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 4,
+      "fit_seconds": 9.1823
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "random_forest",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": -1,
+      "fit_seconds": 13.3979
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 0,
+      "fit_seconds": 0.301
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 1,
+      "fit_seconds": 0.2921
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 2,
+      "fit_seconds": 0.3019
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 3,
+      "fit_seconds": 0.2934
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": 4,
+      "fit_seconds": 0.2959
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "none",
+      "fold": -1,
+      "fit_seconds": 0.3969
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 0,
+      "fit_seconds": 1.2782
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 1,
+      "fit_seconds": 1.2705
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 2,
+      "fit_seconds": 1.2856
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 3,
+      "fit_seconds": 1.3219
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": 4,
+      "fit_seconds": 1.2762
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "sigmoid",
+      "fold": -1,
+      "fit_seconds": 1.8492
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 0,
+      "fit_seconds": 1.3027
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 1,
+      "fit_seconds": 1.298
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 2,
+      "fit_seconds": 1.2853
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 3,
+      "fit_seconds": 1.3077
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": 4,
+      "fit_seconds": 1.3385
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "unweighted",
+      "calibration": "isotonic",
+      "fold": -1,
+      "fit_seconds": 1.9024
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 0,
+      "fit_seconds": 0.3121
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 1,
+      "fit_seconds": 0.3255
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 2,
+      "fit_seconds": 0.3301
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 3,
+      "fit_seconds": 0.3135
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": 4,
+      "fit_seconds": 0.3157
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "none",
+      "fold": -1,
+      "fit_seconds": 0.3853
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 0,
+      "fit_seconds": 1.3639
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 1,
+      "fit_seconds": 1.362
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 2,
+      "fit_seconds": 1.3718
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 3,
+      "fit_seconds": 1.3604
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": 4,
+      "fit_seconds": 1.336
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "sigmoid",
+      "fold": -1,
+      "fit_seconds": 1.8905
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 0,
+      "fit_seconds": 1.355
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 1,
+      "fit_seconds": 1.3572
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 2,
+      "fit_seconds": 1.3199
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 3,
+      "fit_seconds": 1.2785
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": 4,
+      "fit_seconds": 1.1875
+    },
+    {
+      "feature_set": "without_pagevalues_16",
+      "model": "xgboost",
+      "weighting": "weighted",
+      "calibration": "isotonic",
+      "fold": -1,
+      "fit_seconds": 1.6494
+    }
+  ],
+  "machine": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "processor": "arm64"
+  }
+}

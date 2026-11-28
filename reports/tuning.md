@@ -123,7 +123,8 @@ Best unweighted setting vs best weighted setting in each family (training CV).
 The weighted forest has the highest raw mean AP in both feature sets, by 0.002
 and 0.004. Both gains are smaller than their fold SD, and they cost 0.03 to 0.07
 in Brier, so rule 1 keeps the unweighted forest. No data was resampled; weighting
-only changes how much each training session counts in the loss.
+only changes how much each training session counts in the loss. PIP-16 checks
+whether calibration changes this; it does not ([calibration](calibration.md)).
 
 ## Log transform for logistic regression
 

@@ -89,3 +89,7 @@ Thumbs.db
 
 # PIP-15: PageValues dependence across tuned families (refit models stay in models/, ignored)
 !/results/pagevalues_analysis/
+
+# PIP-16: calibration evidence; validation scores for 36 variants are large and rebuilt by the script
+!/results/calibration/
+/results/calibration/predictions.csv
