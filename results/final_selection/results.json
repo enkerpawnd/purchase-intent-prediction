@@ -1,0 +1,151 @@
+{
+  "checks": {
+    "frozen_thresholds_are_probabilities": true,
+    "oof_folds_match_pip14_cv_average_precision": true,
+    "pip16_kept_unweighted_without_calibrator": true,
+    "refits_match_pip14_validation_scores": true,
+    "saved_models_reload_with_identical_scores": true,
+    "scored_rows_are_train_and_validation_only": true,
+    "selected_models_are_pip14_recommendations": true
+  },
+  "cv_fold_average_precision": {
+    "random_forest_all_17": [
+      0.7865967375698525,
+      0.747994734067147,
+      0.7143330370056606,
+      0.7459355000904418,
+      0.7407757503368344
+    ],
+    "random_forest_without_pagevalues_16": [
+      0.3663088717870014,
+      0.3674792001671588,
+      0.37187972557767357,
+      0.37282533606270374,
+      0.40059951046127473
+    ]
+  },
+  "decisions": {
+    "calibration": {
+      "choice": "none",
+      "reason": "PIP-16: calibration did not lower CV Brier beyond fold noise; isotonic lowered AP."
+    },
+    "comparators": [
+      "random_forest_without_pagevalues_16",
+      "majority_class",
+      "class_prior",
+      "random_baseline"
+    ],
+    "family": {
+      "choice": "random_forest",
+      "reason": "PIP-14 recommended the random forest for both feature sets; XGBoost was within one SD of it (tied) and logistic regression was clearly behind.",
+      "settings": {
+        "random_forest_all_17": "class_weight=none, max_depth=none, max_features=0.5, min_samples_leaf=20",
+        "random_forest_without_pagevalues_16": "class_weight=none, max_depth=10, max_features=0.5, min_samples_leaf=20"
+      }
+    },
+    "feature_set": {
+      "choice": "all_17",
+      "counterpart": "without_pagevalues_16",
+      "reason": "PIP-15: with PageValues the CV AP is about 0.75 vs 0.37 without it. Report the 17-input model as the main result and freeze the 16-input model next to it for use when PageValues cannot be supplied."
+    },
+    "threshold": {
+      "reason": "PIP-03 protocol: maximize purchase F1 on validation, ties to the larger threshold. 0.5 and the same rule on OOF training scores are reported for comparison.",
+      "rule": "validation_max_f1",
+      "values": {
+        "random_forest_all_17": 0.33014782102948703,
+        "random_forest_without_pagevalues_16": 0.21165912492206126
+      }
+    },
+    "weighting": {
+      "choice": "unweighted",
+      "reason": "PIP-14/PIP-16: weighting gave no AP gain and overestimated probabilities."
+    }
+  },
+  "frozen_models": {
+    "class_prior": {
+      "artifact": "models/final/class_prior.joblib",
+      "artifact_sha256": "b12f207bced41c5df8e789e8340039d95394facab6db7ac1012d6e43538a3457",
+      "feature_set": "none",
+      "role": "dummy baseline",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5"
+    },
+    "majority_class": {
+      "artifact": "models/final/majority_class.joblib",
+      "artifact_sha256": "11b47de4f34c3ca458ceb681b13920f58235601d440fbaeaa4e5c45e03e602c3",
+      "feature_set": "none",
+      "role": "dummy baseline",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5"
+    },
+    "random_baseline": {
+      "artifact": "models/final/random_baseline.json",
+      "artifact_sha256": "4cdb4b0aba03e4fded3658ff7e5ff23919efd1ed246cc8940f134b0e44672047",
+      "feature_set": "none",
+      "role": "random baseline",
+      "threshold": 0.5,
+      "threshold_rule": "reference_0.5"
+    },
+    "random_forest_all_17": {
+      "artifact": "models/final/random_forest_all_17.joblib",
+      "artifact_sha256": "be5915e5168342a57dc68b8e9c6302cbd9b016103d111283935a82d7fbdb5197",
+      "feature_set": "all_17",
+      "role": "selected",
+      "threshold": 0.33014782102948703,
+      "threshold_rule": "validation_max_f1"
+    },
+    "random_forest_without_pagevalues_16": {
+      "artifact": "models/final/random_forest_without_pagevalues_16.joblib",
+      "artifact_sha256": "92da89ff98786c6de4e92ee8f72f6c9a2f2f24381f63ff18a2945866b43b1817",
+      "feature_set": "without_pagevalues_16",
+      "role": "feature-set counterpart without PageValues",
+      "threshold": 0.21165912492206126,
+      "threshold_rule": "validation_max_f1"
+    }
+  },
+  "run": {
+    "code_sha256": {
+      "analyze_errors.py": "305543710792355fa98c024ec3dd34c88760da319c2ef4fb2fd82ac88c6a8c12",
+      "baselines.py": "c500571689f6e77ff5cf25a647c35b9bba1bae481d8a079081831976df3a9b4f",
+      "evaluation.py": "011771a7a9cf91cd7ecc2256b38ef2ce952c5ae22c3937aeada8aa4048a4bd5f",
+      "feature_sets.py": "8211c03cee6ec14a6a6361ba9c81dc278cf1cc32ec4bbf5a414a479256e9cf08",
+      "preprocessing.py": "afa08cab0f1944f71199e9456db4b35570001a7decb967506708ee4bc3bf25fe",
+      "select_final.py": "56962f24684c04106dd3e1e1464b59a2bce0420067c049a40fbcc86218596b36",
+      "split_data.py": "78bb01bf6eb2b9da5cfad7379487ff4795961afc891d6b2b79af1bec912f196d",
+      "train_random_forest.py": "d30031c42f3b7549b520b20a4a81a1fc70fd7ab22499d2282670ede310f550db"
+    },
+    "fit_partition": "train",
+    "published_inputs_sha256": {
+      "results/calibration/comparison.csv": "ead4d4cd0d241006a3c42c8fd8d6369fb07904592480efc55b19a9fbad140fbf",
+      "results/tuning/cv_folds.csv": "1c55ddcdc8ba622021c9366880e3ad30ba0d983be89e10465272fcdccec8235a",
+      "results/tuning/predictions.csv": "0bf066faef425497f5bf40b868c8624f4de11073a08cc5181ecd808fa7b95568",
+      "results/tuning/shortlist.csv": "b551dfea419f95c33057a1e2300b03306e7495503bc89eac65de55c515b43bea"
+    },
+    "run_id": "final-34f78ddb39ea",
+    "seed": 42,
+    "selected_model": "random_forest_all_17",
+    "source_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "split_id": "split-8b25e438ab683c89",
+    "task": "PIP-23 final model, feature set and threshold selection",
+    "threshold_partition": "validation",
+    "versions": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "python": "3.14.10",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "thresholds": {
+    "random_forest_all_17": {
+      "oof_max_f1": 0.34175867274084204,
+      "reference_0.5": 0.5,
+      "validation_max_f1": 0.33014782102948703
+    },
+    "random_forest_without_pagevalues_16": {
+      "oof_max_f1": 0.21920113234397534,
+      "reference_0.5": 0.5,
+      "validation_max_f1": 0.21165912492206126
+    }
+  }
+}

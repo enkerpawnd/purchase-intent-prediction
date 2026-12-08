@@ -1,0 +1,34 @@
+{
+  "issue": "PIP-23",
+  "run_id": "final-34f78ddb39ea",
+  "split_id": "split-8b25e438ab683c89",
+  "seed": 42,
+  "selected_model": "random_forest_all_17",
+  "models": {
+    "random_forest_all_17": {
+      "artifact": "models/final/random_forest_all_17.joblib",
+      "feature_set": "all_17",
+      "threshold": 0.33014782102948703
+    },
+    "random_forest_without_pagevalues_16": {
+      "artifact": "models/final/random_forest_without_pagevalues_16.joblib",
+      "feature_set": "without_pagevalues_16",
+      "threshold": 0.21165912492206126
+    },
+    "majority_class": {
+      "artifact": "models/final/majority_class.joblib",
+      "feature_set": "none",
+      "threshold": 0.5
+    },
+    "class_prior": {
+      "artifact": "models/final/class_prior.joblib",
+      "feature_set": "none",
+      "threshold": 0.5
+    },
+    "random_baseline": {
+      "artifact": "models/final/random_baseline.json",
+      "feature_set": "none",
+      "threshold": 0.5
+    }
+  }
+}

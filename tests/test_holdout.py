@@ -1,6 +1,8 @@
 # check that the test partition stays locked without a valid freeze manifest
 
 import json
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,12 +12,15 @@ import pandas as pd
 
 from src.holdout import (
     FREEZE_MANIFEST_PATH,
+    FROZEN_CODE,
     HoldoutLockedError,
     build_freeze_manifest,
     configuration_sha256,
+    freeze,
     load_test_partition,
+    verify_freeze_manifest,
 )
-from src.split_data import DEFAULT_DATA_PATH, DEFAULT_SPLIT_DIR
+from src.split_data import DEFAULT_DATA_PATH, DEFAULT_SPLIT_DIR, ROOT
 
 
 class HoldoutLockTests(unittest.TestCase):
@@ -146,6 +151,62 @@ class HoldoutLockTests(unittest.TestCase):
         changed = self.root / "changed.csv"
         changed.write_bytes(DEFAULT_DATA_PATH.read_bytes() + b"\n")
         self.assert_locked("source CSV", data_path=changed)
+
+
+class FreezeCommandTests(unittest.TestCase):
+    """`python -m src.holdout freeze`, run in a scratch git repository."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        (self.root / "src").mkdir()
+        for name in FROZEN_CODE:
+            shutil.copy(ROOT / "src" / name, self.root / "src" / name)
+        (self.root / "models").mkdir()
+        self.artifact = self.root / "models/model.joblib"
+        self.artifact.write_bytes(b"frozen pipeline")
+        self.candidate = self.root / "freeze_candidate.json"
+        self.candidate.write_text(json.dumps({
+            "selected_model": "model",
+            "models": {"model": {"artifact": "models/model.joblib",
+                                 "feature_set": "all_17", "threshold": 0.33}},
+        }), encoding="utf-8")
+        self.manifest_path = self.root / "freeze_manifest.json"
+        self.git("init", "-q")
+
+    def git(self, *args):
+        return subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args],
+            cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit_all(self):
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "freeze")
+
+    def run_freeze(self):
+        return freeze(self.candidate, self.manifest_path, root=self.root)
+
+    def test_refuses_until_the_selection_is_committed(self):
+        with self.assertRaisesRegex(SystemExit, "Commit"):
+            self.run_freeze()
+        self.assertFalse(self.manifest_path.exists())
+
+    def test_refuses_when_a_frozen_file_changed_after_the_commit(self):
+        self.commit_all()
+        self.artifact.write_bytes(b"retrained pipeline")
+        with self.assertRaisesRegex(SystemExit, "uncommitted"):
+            self.run_freeze()
+        self.assertFalse(self.manifest_path.exists())
+
+    def test_writes_a_manifest_that_unlocks_for_the_committed_head(self):
+        self.commit_all()
+        manifest = self.run_freeze()
+        configuration = manifest["configuration"]
+        self.assertEqual(configuration["commit"], self.git("rev-parse", "HEAD"))
+        self.assertEqual(configuration["selected_model"], "model")
+        self.assertEqual(verify_freeze_manifest(self.manifest_path, root=self.root),
+                         configuration)
 
 
 if __name__ == "__main__":

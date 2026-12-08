@@ -7,11 +7,17 @@ models on disk still match it. Only the PIP-19 final evaluation may call it.
 
 This stops accidental test use. It cannot stop someone from deliberately
 opening the raw CSV, so the rule in reports/evaluation_protocol.md still holds.
+
+PIP-23 writes the manifest with ``python -m src.holdout freeze`` after its
+selection (``python -m src.select_final``) is committed; ``python -m src.holdout
+check`` verifies it without reading any test row.
 """
 
+import argparse
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 import pandas as pd
@@ -198,3 +204,60 @@ def load_test_partition(
     data, assignments, _ = _load_bundle(data_path, split_dir)
     rows = assignments.loc[assignments["partition"].eq("test"), "row_index"]
     return data.loc[rows].copy(), configuration
+
+
+FREEZE_CANDIDATE_PATH = ROOT / "results/final_selection/freeze_candidate.json"
+
+
+def _git(*args: str, root: str | Path = ROOT) -> str:
+    return subprocess.run(["git", *args], cwd=root, check=True, capture_output=True,
+                          text=True).stdout.strip()
+
+
+def freeze(
+    candidate_path: str | Path = FREEZE_CANDIDATE_PATH,
+    manifest_path: str | Path = FREEZE_MANIFEST_PATH,
+    root: str | Path = ROOT,
+) -> dict:
+    """Write the freeze manifest for the committed PIP-23 selection and verify it.
+
+    Refuses unless every frozen model file and the selection are committed and
+    unchanged, so the recorded commit really contains what is frozen.
+    """
+    candidate_path = Path(candidate_path)
+    candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
+    tracked = [str(candidate_path.resolve().relative_to(Path(root).resolve()))]
+    tracked += [model["artifact"] for model in candidate["models"].values()]
+    tracked += [f"src/{name}" for name in FROZEN_CODE]
+    for path in tracked:
+        try:
+            _git("ls-files", "--error-unmatch", path, root=root)
+        except subprocess.CalledProcessError as exc:
+            raise SystemExit(f"Commit {path} before freezing.") from exc
+    if _git("status", "--porcelain", "--", *tracked, root=root):
+        raise SystemExit("Frozen files have uncommitted changes; commit them first.")
+    manifest = build_freeze_manifest(
+        _git("rev-parse", "HEAD", root=root), candidate["selected_model"],
+        candidate["models"], root=root)
+    Path(manifest_path).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    verify_freeze_manifest(manifest_path, root=root)
+    return manifest
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("command", choices=("freeze", "check"),
+                        help="freeze: write the manifest (PIP-23); check: verify it")
+    args = parser.parse_args()
+    if args.command == "freeze":
+        manifest = freeze()
+        configuration = manifest["configuration"]
+        print(f"Wrote {FREEZE_MANIFEST_PATH.relative_to(ROOT)} for commit "
+              f"{configuration['commit'][:12]}; selected {configuration['selected_model']}.")
+    else:
+        configuration = verify_freeze_manifest()
+        print(f"Freeze manifest is valid; selected {configuration['selected_model']}.")
+
+
+if __name__ == "__main__":
+    main()

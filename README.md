@@ -175,8 +175,10 @@ been evaluated.
 
 ### Locked test partition (PIP-24)
 
-Test sessions load only through `src/holdout.py`, which refuses until PIP-23
-commits `reports/freeze_manifest.json`. Only PIP-19 may unlock it. See
+Test sessions load only through `src/holdout.py`. PIP-23 committed
+`reports/freeze_manifest.json`; the loader refuses unless it still matches the
+data, split, core code and frozen models. Only PIP-19 may unlock it
+(`python -m src.holdout check` verifies the freeze without reading test rows). See
 [test access is locked](reports/evaluation_protocol.md#test-access-is-locked).
 
 ```bash
@@ -394,13 +396,32 @@ correlated pairs; no local explanations are claimed. Writes
 `results/error_analysis/`, including `display_contract.json` for PIP-18; takes
 about 40 s. See [reports/error_analysis.md](reports/error_analysis.md).
 
+### Final selection and freeze (PIP-23)
+
+```bash
+python -m src.select_final
+python -m unittest tests.test_select_final tests.test_holdout
+python -m src.holdout check
+```
+
+Selects the PIP-14 random forest on all 17 inputs, unweighted with no calibrator
+(PIP-16), with threshold 0.330 from the PIP-03 rule (max purchase F1 on
+validation; 0.342 on out-of-fold training scores). Validation precision 0.668,
+recall 0.759, F1 0.710 (0.749 / 0.584 / 0.656 at 0.5). Freezes it with the
+16-input counterpart without PageValues (threshold 0.212), the two dummy
+baselines and the random baseline. The five models are saved to the committed
+`models/final/`; `python -m src.holdout freeze` wrote
+`reports/freeze_manifest.json` from `results/final_selection/freeze_candidate.json`
+once they were committed. Writes `results/final_selection/`; takes about 65 s. See
+[reports/final_selection.md](reports/final_selection.md).
+
 ### Model and application status
 
 | Task                  | Current status                                                                |
 | --------------------- | ----------------------------------------------------------------------------- |
 | Load source CSV       | Available: `python src/load_data.py`                                          |
 | Freeze/check split    | Available: `python src/split_data.py` / `python src/split_data.py --check`    |
-| Load test data        | Locked until PIP-23 freezes the final choices; PIP-19 only (`src/holdout.py`) |
+| Load test data        | Frozen by PIP-23 (`reports/freeze_manifest.json`); PIP-19 only (`src/holdout.py`); verify with `python -m src.holdout check` |
 | Explore training data | Available: `python -m src.explore_training_data`                            |
 | Preprocess/save/reload | Available: `python -m src.check_preprocessing`; reusable factories in `src/preprocessing.py` |
 | Train models          | Logistic regression: `python -m src.train_logistic`; random forest: `python -m src.train_random_forest`; XGBoost: `python -m src.train_xgboost` |
@@ -408,6 +429,7 @@ about 40 s. See [reports/error_analysis.md](reports/error_analysis.md).
 | Calibration           | Weighting x sigmoid/isotonic, all families: `python -m src.calibrate_models` |
 | PageValues dependence | Logistic regression: `python -m src.pagevalues_study`; random forest / XGBoost: part of `python -m src.train_random_forest` / `python -m src.train_xgboost`; all tuned families compared: `python -m src.analyze_pagevalues` |
 | Error analysis        | Validation subgroups, error examples, global influence, PIP-18 display contract: `python -m src.analyze_errors` |
+| Final selection       | Model, feature set, threshold and frozen comparators: `python -m src.select_final`; freeze manifest: `python -m src.holdout freeze` |
 | Evaluate models       | Common evaluation + dummy baselines: `python -m src.baselines`               |
 | Launch prediction app | Pending PIP-18; no Streamlit app yet                                          |
 

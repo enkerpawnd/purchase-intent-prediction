@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "configuration": {
+    "commit": "295df8fc6138dc1ce08bf314dfa9e1a7d405b5e5",
+    "source_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "split_id": "split-8b25e438ab683c89",
+    "code_sha256": {
+      "evaluation.py": "011771a7a9cf91cd7ecc2256b38ef2ce952c5ae22c3937aeada8aa4048a4bd5f",
+      "feature_sets.py": "8211c03cee6ec14a6a6361ba9c81dc278cf1cc32ec4bbf5a414a479256e9cf08",
+      "preprocessing.py": "afa08cab0f1944f71199e9456db4b35570001a7decb967506708ee4bc3bf25fe",
+      "split_data.py": "78bb01bf6eb2b9da5cfad7379487ff4795961afc891d6b2b79af1bec912f196d"
+    },
+    "selected_model": "random_forest_all_17",
+    "models": {
+      "random_forest_all_17": {
+        "artifact": "models/final/random_forest_all_17.joblib",
+        "artifact_sha256": "be5915e5168342a57dc68b8e9c6302cbd9b016103d111283935a82d7fbdb5197",
+        "feature_set": "all_17",
+        "threshold": 0.33014782102948703
+      },
+      "random_forest_without_pagevalues_16": {
+        "artifact": "models/final/random_forest_without_pagevalues_16.joblib",
+        "artifact_sha256": "92da89ff98786c6de4e92ee8f72f6c9a2f2f24381f63ff18a2945866b43b1817",
+        "feature_set": "without_pagevalues_16",
+        "threshold": 0.21165912492206126
+      },
+      "majority_class": {
+        "artifact": "models/final/majority_class.joblib",
+        "artifact_sha256": "11b47de4f34c3ca458ceb681b13920f58235601d440fbaeaa4e5c45e03e602c3",
+        "feature_set": "none",
+        "threshold": 0.5
+      },
+      "class_prior": {
+        "artifact": "models/final/class_prior.joblib",
+        "artifact_sha256": "b12f207bced41c5df8e789e8340039d95394facab6db7ac1012d6e43538a3457",
+        "feature_set": "none",
+        "threshold": 0.5
+      },
+      "random_baseline": {
+        "artifact": "models/final/random_baseline.json",
+        "artifact_sha256": "4cdb4b0aba03e4fded3658ff7e5ff23919efd1ed246cc8940f134b0e44672047",
+        "feature_set": "none",
+        "threshold": 0.5
+      }
+    }
+  },
+  "configuration_sha256": "da33b23d3c7e68ef52ba613fca5e2b4f64c7c7bf243a0b4b7be458d249c406d6"
+}
