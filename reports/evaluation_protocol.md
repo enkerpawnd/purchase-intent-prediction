@@ -115,7 +115,9 @@ unless `reports/freeze_manifest.json` exists and all of these are true:
 
 PIP-23 creates that file from the output of `build_freeze_manifest` in
 `src/holdout.py`. List every model that will be scored on test, including the
-baselines, each saved as a file. The file does not exist yet, so test is locked.
+baselines, each saved as a file. PIP-23 wrote it with `python -m src.holdout freeze`
+after committing the frozen models in `models/final/`; see
+[final_selection.md](final_selection.md).
 
 PIP-19 checks two things by hand, because the code cannot: the manifest is
 committed, and the sign-offs are in the PIP-23 issue.
