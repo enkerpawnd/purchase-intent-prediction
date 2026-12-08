@@ -96,3 +96,7 @@ Thumbs.db
 
 # PIP-17: error analysis, global influence and the PIP-18 display contract
 !/results/error_analysis/
+
+# PIP-23: final selection evidence and the frozen models PIP-19 loads (hashed in the freeze manifest)
+!/results/final_selection/
+!/models/final/

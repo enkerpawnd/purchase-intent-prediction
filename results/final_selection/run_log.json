@@ -1,0 +1,11 @@
+{
+  "run_id": "final-34f78ddb39ea",
+  "seconds": 65.5,
+  "artifacts_rewritten": {
+    "random_forest_all_17": false,
+    "random_forest_without_pagevalues_16": false,
+    "majority_class": false,
+    "class_prior": false,
+    "random_baseline": false
+  }
+}

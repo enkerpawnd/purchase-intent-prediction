@@ -1,0 +1,7 @@
+{
+  "rule": "Score 1 (purchase) for each session independently with probability purchase_rate, else 0, drawn in source row order with numpy.random.default_rng(seed).random(n) < purchase_rate.",
+  "purchase_rate": 0.15477293790546803,
+  "seed": 42,
+  "fit_partition": "train",
+  "source": "same rule as src.tune_models.random_baseline (PIP-14)"
+}
