@@ -1,0 +1,349 @@
+{
+  "run_id": "errors-6017c727c20f",
+  "split_id": "split-8b25e438ab683c89",
+  "seed": 42,
+  "schema_version": 1,
+  "issue": "PIP-17",
+  "consumer": "PIP-18 Streamlit app",
+  "probability": {
+    "field": "purchase_probability",
+    "source": "predict_proba of the saved unweighted pipeline; PIP-16 kept no calibrator because calibration did not improve CV Brier",
+    "label": "Estimated purchase probability",
+    "caveat": "An estimate from a session summary on one website, not a guarantee. Validation reliability is reported in PIP-16."
+  },
+  "predicted_class": {
+    "rule": "purchase when purchase_probability >= threshold",
+    "threshold_source": "reports/freeze_manifest.json written by PIP-23; until then show the 0.5 reference threshold and say so"
+  },
+  "influence": {
+    "type": "global",
+    "local_explanations_supported": false,
+    "method": "Permutation importance on validation (PIP-15): mean drop in AP over 20 shuffles of one original input, seed 42",
+    "required_label": "Global influence: how much the model relies on each input across all validation sessions. It does not explain this particular prediction.",
+    "forbidden_wording": [
+      "because",
+      "this session's top reasons",
+      "drove this prediction",
+      "contribution to this score"
+    ],
+    "by_feature_set": {
+      "all_17": {
+        "model": "random_forest_all_17",
+        "inputs": [
+          {
+            "input": "PageValues",
+            "ap_drop": 0.5644,
+            "ap_drop_sd": 0.011
+          },
+          {
+            "input": "Month",
+            "ap_drop": 0.0447,
+            "ap_drop_sd": 0.0051
+          },
+          {
+            "input": "BounceRates",
+            "ap_drop": 0.0289,
+            "ap_drop_sd": 0.0068
+          },
+          {
+            "input": "ExitRates",
+            "ap_drop": 0.0246,
+            "ap_drop_sd": 0.009
+          },
+          {
+            "input": "ProductRelated",
+            "ap_drop": 0.0196,
+            "ap_drop_sd": 0.0049
+          },
+          {
+            "input": "ProductRelated_Duration",
+            "ap_drop": 0.0094,
+            "ap_drop_sd": 0.003
+          },
+          {
+            "input": "Administrative",
+            "ap_drop": 0.0085,
+            "ap_drop_sd": 0.0046
+          },
+          {
+            "input": "Administrative_Duration",
+            "ap_drop": 0.0051,
+            "ap_drop_sd": 0.003
+          },
+          {
+            "input": "OperatingSystems",
+            "ap_drop": 0.0017,
+            "ap_drop_sd": 0.0011
+          },
+          {
+            "input": "VisitorType",
+            "ap_drop": 0.0015,
+            "ap_drop_sd": 0.0014
+          },
+          {
+            "input": "Weekend",
+            "ap_drop": 0.0009,
+            "ap_drop_sd": 0.0006
+          },
+          {
+            "input": "TrafficType",
+            "ap_drop": 0.0004,
+            "ap_drop_sd": 0.0011
+          },
+          {
+            "input": "Region",
+            "ap_drop": 0.0002,
+            "ap_drop_sd": 0.0005
+          },
+          {
+            "input": "Browser",
+            "ap_drop": 0.0001,
+            "ap_drop_sd": 0.0005
+          },
+          {
+            "input": "SpecialDay",
+            "ap_drop": -0.0,
+            "ap_drop_sd": 0.0
+          },
+          {
+            "input": "Informational",
+            "ap_drop": -0.0002,
+            "ap_drop_sd": 0.0005
+          },
+          {
+            "input": "Informational_Duration",
+            "ap_drop": -0.0011,
+            "ap_drop_sd": 0.0008
+          }
+        ]
+      },
+      "without_pagevalues_16": {
+        "model": "random_forest_without_pagevalues_16",
+        "inputs": [
+          {
+            "input": "Month",
+            "ap_drop": 0.0674,
+            "ap_drop_sd": 0.0148
+          },
+          {
+            "input": "ProductRelated_Duration",
+            "ap_drop": 0.0552,
+            "ap_drop_sd": 0.0123
+          },
+          {
+            "input": "ExitRates",
+            "ap_drop": 0.0402,
+            "ap_drop_sd": 0.0142
+          },
+          {
+            "input": "ProductRelated",
+            "ap_drop": 0.0201,
+            "ap_drop_sd": 0.0071
+          },
+          {
+            "input": "Administrative",
+            "ap_drop": 0.0129,
+            "ap_drop_sd": 0.0053
+          },
+          {
+            "input": "VisitorType",
+            "ap_drop": 0.0129,
+            "ap_drop_sd": 0.0048
+          },
+          {
+            "input": "BounceRates",
+            "ap_drop": 0.0084,
+            "ap_drop_sd": 0.0067
+          },
+          {
+            "input": "Weekend",
+            "ap_drop": 0.0063,
+            "ap_drop_sd": 0.0024
+          },
+          {
+            "input": "Region",
+            "ap_drop": 0.004,
+            "ap_drop_sd": 0.0019
+          },
+          {
+            "input": "OperatingSystems",
+            "ap_drop": 0.0031,
+            "ap_drop_sd": 0.0037
+          },
+          {
+            "input": "TrafficType",
+            "ap_drop": 0.0024,
+            "ap_drop_sd": 0.002
+          },
+          {
+            "input": "Informational",
+            "ap_drop": 0.0005,
+            "ap_drop_sd": 0.0006
+          },
+          {
+            "input": "SpecialDay",
+            "ap_drop": 0.0001,
+            "ap_drop_sd": 0.0002
+          },
+          {
+            "input": "Browser",
+            "ap_drop": 0.0001,
+            "ap_drop_sd": 0.0009
+          },
+          {
+            "input": "Informational_Duration",
+            "ap_drop": -0.0015,
+            "ap_drop_sd": 0.0024
+          },
+          {
+            "input": "Administrative_Duration",
+            "ap_drop": -0.0018,
+            "ap_drop_sd": 0.0075
+          }
+        ]
+      }
+    },
+    "correlated_inputs_note": "Page counts and their durations, and BounceRates and ExitRates, carry overlapping information. Credit for them is split unreliably between members; show pairs together or add this note."
+  },
+  "input_warnings": {
+    "unseen_category": "A category level not seen in training gets no learned effect (all-zero one-hot block); warn the user.",
+    "outside_training_range": "Warn when a numeric input is above the training 99th percentile; values are still accepted.",
+    "pagevalues_zero": "With PageValues = 0 the recommended model flagged 0 of 1453 validation sessions at 0.5 and found 0 of 53 purchases. Show that purchases are rarely predicted in this case.",
+    "pagevalues_availability": "PageValues comes from past transaction history; if it is unavailable, use the 16-input model, never a zero placeholder.",
+    "training_support": {
+      "numeric": {
+        "Administrative": {
+          "min": 0.0,
+          "p99": 14.0,
+          "max": 24.0
+        },
+        "Administrative_Duration": {
+          "min": 0.0,
+          "p99": 873.1916666770029,
+          "max": 3398.75
+        },
+        "Informational": {
+          "min": 0.0,
+          "p99": 6.0,
+          "max": 24.0
+        },
+        "Informational_Duration": {
+          "min": 0.0,
+          "p99": 725.0350000000008,
+          "max": 2549.375
+        },
+        "ProductRelated": {
+          "min": 0.0,
+          "p99": 218.6900000000005,
+          "max": 705.0
+        },
+        "ProductRelated_Duration": {
+          "min": 0.0,
+          "p99": 8626.140627110006,
+          "max": 63973.52223
+        },
+        "BounceRates": {
+          "min": 0.0,
+          "p99": 0.2,
+          "max": 0.2
+        },
+        "ExitRates": {
+          "min": 0.0,
+          "p99": 0.2,
+          "max": 0.2
+        },
+        "PageValues": {
+          "min": 0.0,
+          "p99": 88.24019436020025,
+          "max": 287.9537928
+        },
+        "SpecialDay": {
+          "min": 0.0,
+          "p99": 1.0,
+          "max": 1.0
+        }
+      },
+      "categories": {
+        "Month": [
+          "Aug",
+          "Dec",
+          "Feb",
+          "Jul",
+          "June",
+          "Mar",
+          "May",
+          "Nov",
+          "Oct",
+          "Sep"
+        ],
+        "OperatingSystems": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0
+        ],
+        "Browser": [
+          1.0,
+          10.0,
+          11.0,
+          12.0,
+          13.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0
+        ],
+        "Region": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0
+        ],
+        "TrafficType": [
+          1.0,
+          10.0,
+          11.0,
+          12.0,
+          13.0,
+          14.0,
+          15.0,
+          16.0,
+          17.0,
+          18.0,
+          19.0,
+          2.0,
+          20.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0
+        ],
+        "VisitorType": [
+          "New_Visitor",
+          "Other",
+          "Returning_Visitor"
+        ]
+      },
+      "boolean": [
+        "Weekend"
+      ]
+    }
+  },
+  "scope_statement": "Trained and evaluated on session summaries from one website over one year, with no timestamps or user IDs. Results do not establish performance in later periods, on other sites, or at an earlier point in a session."
+}

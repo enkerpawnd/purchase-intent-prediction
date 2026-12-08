@@ -1,0 +1,108 @@
+{
+  "checks": {
+    "every_encoded_column_mapped": true,
+    "models_without_pagevalues_ignore_it": true,
+    "published_labels_match_source": true,
+    "refits_match_pip14_validation_scores": true,
+    "scored_rows_are_validation_only": true,
+    "shortlisted_models_are_uncalibrated_unweighted": true,
+    "single_class_groups_have_no_ap": true,
+    "subgroups_sum_to_overall": true
+  },
+  "run": {
+    "code_sha256": {
+      "analyze_errors.py": "305543710792355fa98c024ec3dd34c88760da319c2ef4fb2fd82ac88c6a8c12",
+      "evaluation.py": "011771a7a9cf91cd7ecc2256b38ef2ce952c5ae22c3937aeada8aa4048a4bd5f",
+      "feature_sets.py": "8211c03cee6ec14a6a6361ba9c81dc278cf1cc32ec4bbf5a414a479256e9cf08",
+      "preprocessing.py": "afa08cab0f1944f71199e9456db4b35570001a7decb967506708ee4bc3bf25fe",
+      "split_data.py": "78bb01bf6eb2b9da5cfad7379487ff4795961afc891d6b2b79af1bec912f196d",
+      "train_random_forest.py": "d30031c42f3b7549b520b20a4a81a1fc70fd7ab22499d2282670ede310f550db"
+    },
+    "correlated_check": {
+      "groups": {
+        "Administrative + duration": [
+          "Administrative",
+          "Administrative_Duration"
+        ],
+        "BounceRates + ExitRates": [
+          "BounceRates",
+          "ExitRates"
+        ],
+        "Informational + duration": [
+          "Informational",
+          "Informational_Duration"
+        ],
+        "ProductRelated + duration": [
+          "ProductRelated",
+          "ProductRelated_Duration"
+        ]
+      },
+      "model": "recommended random forest per feature set",
+      "n_repeats": 20
+    },
+    "evaluation_partition": "validation",
+    "groupings": [
+      "Month",
+      "VisitorType",
+      "PageValues = 0 vs > 0"
+    ],
+    "influence_method": "PIP-15 permutation importance (validation AP drop, 20 repeats, seed 42) on original inputs",
+    "models": [
+      "random_forest_all_17",
+      "xgboost_all_17",
+      "random_forest_without_pagevalues_16",
+      "xgboost_without_pagevalues_16"
+    ],
+    "published_inputs_sha256": {
+      "results/calibration/comparison.csv": "ead4d4cd0d241006a3c42c8fd8d6369fb07904592480efc55b19a9fbad140fbf",
+      "results/pagevalues_analysis/permutation_importance.csv": "82cbff9143b62f2f81a70057feed8bd92f58b71391f090e2989cbd1302d25eaa",
+      "results/tuning/predictions.csv": "0bf066faef425497f5bf40b868c8624f4de11073a08cc5181ecd808fa7b95568",
+      "results/tuning/shortlist.csv": "b551dfea419f95c33057a1e2300b03306e7495503bc89eac65de55c515b43bea"
+    },
+    "recommended": {
+      "all_17": "random_forest_all_17",
+      "without_pagevalues_16": "random_forest_without_pagevalues_16"
+    },
+    "run_id": "errors-6017c727c20f",
+    "seed": 42,
+    "settings": {
+      "random_forest_all_17": "class_weight=none, max_depth=none, max_features=0.5, min_samples_leaf=20",
+      "random_forest_without_pagevalues_16": "class_weight=none, max_depth=10, max_features=0.5, min_samples_leaf=20",
+      "xgboost_all_17": "scale_pos_weight=1, max_depth=4, learning_rate=0.05, reg_lambda=10",
+      "xgboost_without_pagevalues_16": "scale_pos_weight=1, max_depth=4, learning_rate=0.05, reg_lambda=1"
+    },
+    "source_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "split_id": "split-8b25e438ab683c89",
+    "stability_rule": {
+      "min_per_class": 10,
+      "min_sessions": 50,
+      "single_class": "AP and ROC-AUC not defined"
+    },
+    "task": "PIP-17 error analysis and global influence",
+    "threshold_rules": {
+      "random_forest_all_17": {
+        "reference_0.5": 0.5,
+        "validation_max_f1": 0.33014782102948703
+      },
+      "random_forest_without_pagevalues_16": {
+        "reference_0.5": 0.5,
+        "validation_max_f1": 0.21165912492206126
+      },
+      "xgboost_all_17": {
+        "reference_0.5": 0.5,
+        "validation_max_f1": 0.3138565719127655
+      },
+      "xgboost_without_pagevalues_16": {
+        "reference_0.5": 0.5,
+        "validation_max_f1": 0.20358066260814667
+      }
+    },
+    "versions": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "python": "3.14.10",
+      "scikit-learn": "1.9.1"
+    }
+  }
+}

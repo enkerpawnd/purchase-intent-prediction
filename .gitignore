@@ -93,3 +93,6 @@ Thumbs.db
 # PIP-16: calibration evidence; validation scores for 36 variants are large and rebuilt by the script
 !/results/calibration/
 /results/calibration/predictions.csv
+
+# PIP-17: error analysis, global influence and the PIP-18 display contract
+!/results/error_analysis/
