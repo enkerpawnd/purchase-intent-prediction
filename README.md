@@ -170,7 +170,7 @@ them with `data.loc[row_index]`. The [evaluation protocol](reports/evaluation_pr
 explains the split and CV choices, records actual class/fold counts, and defines
 the metrics, validation F1 threshold rule and one-time final-test boundary.
 Development EDA uses training rows only. Only the PIP-06 dummies, PIP-07/PIP-09
-logistic regression, the PIP-12 random forest, PIP-13 XGBoost, the PIP-14 tuned models, the PIP-15 exploratory 14-input models and the PIP-16 calibrated variants have been evaluated, on validation; no test performance has
+logistic regression, the PIP-12 random forest, PIP-13 XGBoost, the PIP-14 tuned models, the PIP-15 exploratory 14-input models, the PIP-16 calibrated variants and the models in the PIP-17 error analysis have been evaluated, on validation; no test performance has
 been evaluated.
 
 ### Locked test partition (PIP-24)
@@ -376,6 +376,24 @@ Isotonic lowers AP by 0.011 to 0.022 through ties. Saves all 36 pipelines to
 scores are git-ignored); takes about 50 s. See
 [reports/calibration.md](reports/calibration.md).
 
+### Error analysis and global influence (PIP-17)
+
+```bash
+python -m src.analyze_errors
+python -m unittest tests.test_analyze_errors
+```
+
+Breaks down validation false positives and false negatives of the four PIP-14
+shortlisted models by Month, VisitorType and PageValues = 0 / > 0, at 0.5 and at
+the validation max-F1 threshold. Groups with fewer than 50 sessions or 10 of a
+class are flagged `unstable` (single-class groups get no AP) instead of ranked.
+At 0.5 the recommended 17-input forest misses all 53 PV = 0 purchases; returning
+visitors and November hold most errors. Global influence reuses the PIP-15
+permutation importance on original inputs, with a joint-shuffle check for
+correlated pairs; no local explanations are claimed. Writes
+`results/error_analysis/`, including `display_contract.json` for PIP-18; takes
+about 40 s. See [reports/error_analysis.md](reports/error_analysis.md).
+
 ### Model and application status
 
 | Task                  | Current status                                                                |
@@ -389,6 +407,7 @@ scores are git-ignored); takes about 50 s. See
 | Tune models           | All three families, both feature sets: `python -m src.tune_models`            |
 | Calibration           | Weighting x sigmoid/isotonic, all families: `python -m src.calibrate_models` |
 | PageValues dependence | Logistic regression: `python -m src.pagevalues_study`; random forest / XGBoost: part of `python -m src.train_random_forest` / `python -m src.train_xgboost`; all tuned families compared: `python -m src.analyze_pagevalues` |
+| Error analysis        | Validation subgroups, error examples, global influence, PIP-18 display contract: `python -m src.analyze_errors` |
 | Evaluate models       | Common evaluation + dummy baselines: `python -m src.baselines`               |
 | Launch prediction app | Pending PIP-18; no Streamlit app yet                                          |
 
