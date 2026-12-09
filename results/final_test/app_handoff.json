@@ -1,0 +1,18 @@
+{
+  "issue": "PIP-19",
+  "for": "PIP-18 Streamlit app",
+  "selected_model": "random_forest_all_17",
+  "artifact": "models/final/random_forest_all_17.joblib",
+  "artifact_sha256": "be5915e5168342a57dc68b8e9c6302cbd9b016103d111283935a82d7fbdb5197",
+  "feature_set": "all_17",
+  "threshold": 0.33014782102948703,
+  "fallback_without_pagevalues": {
+    "artifact": "models/final/random_forest_without_pagevalues_16.joblib",
+    "artifact_sha256": "92da89ff98786c6de4e92ee8f72f6c9a2f2f24381f63ff18a2945866b43b1817",
+    "feature_set": "without_pagevalues_16",
+    "threshold": 0.21165912492206126
+  },
+  "freeze_manifest_sha256": "da33b23d3c7e68ef52ba613fca5e2b4f64c7c7bf243a0b4b7be458d249c406d6",
+  "frozen_commit": "295df8fc6138dc1ce08bf314dfa9e1a7d405b5e5",
+  "rule": "Load these exact files with joblib and predict purchase when predict_proba >= threshold. Do not refit, recalibrate or change the threshold; check the artifact hash at startup."
+}
