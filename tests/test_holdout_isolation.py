@@ -16,8 +16,8 @@ from src.train_logistic import train_and_evaluate
 
 # Modules that may use the complete split. Do not add to this list.
 SPLIT_INTERNALS = {"split_data.py", "holdout.py"}
-# Modules that may unlock the test partition. PIP-19 adds its evaluation script here.
-TEST_USERS = {"holdout.py"}
+# Modules that may unlock the test partition: the lock and the PIP-19 evaluation.
+TEST_USERS = {"holdout.py", "evaluate_final.py"}
 # load_data.py only prints the raw CSV for setup checks; nothing may import it.
 RAW_CSV_READERS = {"split_data.py", "load_data.py"}
 

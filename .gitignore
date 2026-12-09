@@ -100,3 +100,6 @@ Thumbs.db
 # PIP-23: final selection evidence and the frozen models PIP-19 loads (hashed in the freeze manifest)
 !/results/final_selection/
 !/models/final/
+
+# PIP-19: the one final test evaluation (the validation dry run stays ignored)
+!/results/final_test/
