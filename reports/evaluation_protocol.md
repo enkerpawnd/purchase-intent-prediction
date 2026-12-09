@@ -120,7 +120,8 @@ after committing the frozen models in `models/final/`; see
 [final_selection.md](final_selection.md).
 
 PIP-19 checks two things by hand, because the code cannot: the manifest is
-committed, and the sign-offs are in the PIP-23 issue.
+committed, and the sign-offs are in the PIP-23 issue. PIP-19 has run its one test
+evaluation (`src/evaluate_final.py`); see [final_test.md](final_test.md).
 
 Two steps still touch `test.csv` without scoring it. `python src/split_data.py
 --check` reads it to confirm the split is intact, and `split_id` hashes its bytes
