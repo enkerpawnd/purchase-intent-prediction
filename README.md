@@ -170,8 +170,9 @@ them with `data.loc[row_index]`. The [evaluation protocol](reports/evaluation_pr
 explains the split and CV choices, records actual class/fold counts, and defines
 the metrics, validation F1 threshold rule and one-time final-test boundary.
 Development EDA uses training rows only. Only the PIP-06 dummies, PIP-07/PIP-09
-logistic regression, the PIP-12 random forest, PIP-13 XGBoost, the PIP-14 tuned models, the PIP-15 exploratory 14-input models, the PIP-16 calibrated variants and the models in the PIP-17 error analysis have been evaluated, on validation; no test performance has
-been evaluated.
+logistic regression, the PIP-12 random forest, PIP-13 XGBoost, the PIP-14 tuned models, the PIP-15 exploratory 14-input models, the PIP-16 calibrated variants and the models in the PIP-17 error analysis have been evaluated, on validation. The test partition
+has been evaluated **once**, by PIP-19, for the five models frozen in PIP-23; see
+[reports/final_test.md](reports/final_test.md).
 
 ### Locked test partition (PIP-24)
 
@@ -415,6 +416,25 @@ baselines and the random baseline. The five models are saved to the committed
 once they were committed. Writes `results/final_selection/`; takes about 65 s. See
 [reports/final_selection.md](reports/final_selection.md).
 
+### Final test evaluation (PIP-19)
+
+```bash
+python -m src.evaluate_final --dry-run
+python -m unittest tests.test_evaluate_final
+```
+
+Scores the five PIP-23 frozen models once on the test partition, unlocked by the
+freeze manifest, at their frozen thresholds with nothing refit. Selected random
+forest (17 inputs, threshold 0.330): test AP 0.766 [0.718, 0.810], ROC-AUC 0.935,
+precision 0.659, recall 0.745, F1 0.700 [0.658, 0.739], matching validation; the
+16-input model without PageValues reaches AP 0.400 and the baselines about 0.155.
+Intervals come from a bootstrap that resamples duplicate predictor groups
+together. `--dry-run` runs the same code on validation without unlocking test.
+**Do not run it without `--dry-run` again:** a second test run is refused unless
+`--rerun-reason` documents a genuine bug. Writes `results/final_test/`, including
+`app_handoff.json` (model file, hash and threshold for PIP-18). See
+[reports/final_test.md](reports/final_test.md).
+
 ### Model and application status
 
 | Task                  | Current status                                                                |
@@ -430,6 +450,7 @@ once they were committed. Writes `results/final_selection/`; takes about 65 s. S
 | PageValues dependence | Logistic regression: `python -m src.pagevalues_study`; random forest / XGBoost: part of `python -m src.train_random_forest` / `python -m src.train_xgboost`; all tuned families compared: `python -m src.analyze_pagevalues` |
 | Error analysis        | Validation subgroups, error examples, global influence, PIP-18 display contract: `python -m src.analyze_errors` |
 | Final selection       | Model, feature set, threshold and frozen comparators: `python -m src.select_final`; freeze manifest: `python -m src.holdout freeze` |
+| Final test            | Done once (PIP-19); results in `results/final_test/`; validation dry run: `python -m src.evaluate_final --dry-run` |
 | Evaluate models       | Common evaluation + dummy baselines: `python -m src.baselines`               |
 | Launch prediction app | Pending PIP-18; no Streamlit app yet                                          |
 

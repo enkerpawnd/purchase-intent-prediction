@@ -1,0 +1,12 @@
+{
+  "runs": [
+    {
+      "utc": "2026-12-09T00:17:07+00:00",
+      "partition": "test",
+      "git_head": "a4d627d1811f17c2ee44c453f59e5656e055f364",
+      "freeze_manifest_sha256": "da33b23d3c7e68ef52ba613fca5e2b4f64c7c7bf243a0b4b7be458d249c406d6",
+      "rerun_reason": null,
+      "seconds": 39.2
+    }
+  ]
+}
