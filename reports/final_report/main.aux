@@ -1,0 +1,186 @@
+\relax 
+\bibstyle{acl_natbib}
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{sakar2018dataset}
+\citation{sakar2019realtime}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{moe2004dynamic}
+\citation{montgomery2004clickstream}
+\citation{breiman2001random}
+\citation{chen2016xgboost}
+\citation{shwartzziv2022tabular}
+\citation{grinsztajn2022tree}
+\citation{he2009imbalanced}
+\citation{saito2015precision}
+\citation{kaufman2012leakage}
+\citation{cawley2010overfitting}
+\citation{niculescu2005predicting}
+\citation{platt1999probabilistic}
+\citation{zadrozny2002transforming}
+\citation{breiman2001random}
+\citation{strobl2008conditional}
+\citation{hooker2021unrestricted}
+\citation{sakar2018dataset}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Related work}{2}{subsection.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Purchase intent on this dataset.}{2}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Clickstream models of conversion.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Models for tabular data.}{2}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Imbalance, evaluation and model selection.}{2}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Calibration and influence.}{2}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What changed after the progress report.}{2}{section*.6}\protected@file@percent }
+\citation{pedregosa2011scikit}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces  The 17 session-level inputs. Category codes have no documented meaning or order.\relax }}{3}{table.caption.7}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:features}{{1}{3}{The 17 session-level inputs. Category codes have no documented meaning or order.\relax }{table.caption.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Dataset}{3}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Source and structure}{3}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Properties of the data}{3}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Class imbalance.}{3}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Skewed activity and meaningful zeros.}{3}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Correlated inputs.}{3}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Uneven categories.}{3}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Identical sessions.}{3}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Preprocessing}{3}{subsection.2.3}\protected@file@percent }
+\newlabel{sec:preprocessing}{{2.3}{3}{Preprocessing}{subsection.2.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Splitting.}{3}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Input checks and encoding.}{3}{section*.15}\protected@file@percent }
+\citation{sakar2019realtime}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces  Training split ($n = 8{,}632$). Left, class balance. Centre and right, share of sessions ending in a purchase by month and by visitor type, with sample sizes. The dashed line marks the overall purchase rate (15.5\%).\relax }}{4}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:context}{{1}{4}{Training split ($n = 8{,}632$). Left, class balance. Centre and right, share of sessions ending in a purchase by month and by visitor type, with sample sizes. The dashed line marks the overall purchase rate (15.5\%).\relax }{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {paragraph}{Test lock.}{4}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Limitations.}{4}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Features and Inputs}{4}{section.3}\protected@file@percent }
+\newlabel{sec:features}{{3}{4}{Features and Inputs}{section.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Encoded inputs.}{4}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Feature sets as the main experiment.}{4}{section*.19}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces  Feature sets compared in every model family. Columns are counted after one-hot encoding on the training split.\relax }}{4}{table.caption.20}\protected@file@percent }
+\newlabel{tab:featuresets}{{2}{4}{Feature sets compared in every model family. Columns are counted after one-hot encoding on the training split.\relax }{table.caption.20}{}}
+\@writefile{toc}{\contentsline {paragraph}{Feature engineering.}{4}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Augmentation.}{4}{section*.22}\protected@file@percent }
+\citation{breiman2001random}
+\citation{chen2016xgboost}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Implementation}{5}{section.4}\protected@file@percent }
+\newlabel{sec:implementation}{{4}{5}{Implementation}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Baselines}{5}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Logistic regression}{5}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Random forest}{5}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}XGBoost}{5}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Tuning}{5}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:tuning}{{4.5}{5}{Tuning}{subsection.4.5}{}}
+\citation{niculescu2005predicting}
+\citation{efron1993bootstrap}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces  Tuning grids with the number of settings in brackets. Without PageValues the choices are the same except for a forest depth limit of 10 and XGBoost $\lambda = 1$.\relax }}{6}{table.caption.23}\protected@file@percent }
+\newlabel{tab:grids}{{3}{6}{Tuning grids with the number of settings in brackets. Without PageValues the choices are the same except for a forest depth limit of 10 and XGBoost $\lambda = 1$.\relax }{table.caption.23}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Calibration}{6}{subsection.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Threshold, freeze and demo}{6}{subsection.4.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results and Evaluation}{6}{section.5}\protected@file@percent }
+\newlabel{sec:evaluation}{{5}{6}{Results and Evaluation}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Evaluation strategy}{6}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Metrics.}{6}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Were the progress-report metrics adequate?}{6}{section*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Model comparison}{7}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:results}{{5.2}{7}{Model comparison}{subsection.5.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Trees beat logistic regression.}{7}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The forest and XGBoost are tied.}{7}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The log transform helps the linear model.}{7}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Class weighting never earns its place.}{7}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}How much the models depend on PageValues}{7}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{About half the AP depends on PageValues.}{7}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The families depend on it to the same degree.}{7}{section*.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The trees use the other inputs around PageValues, not instead of it.}{7}{section*.35}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Zero PageValues is a hard group for every model.}{7}{section*.36}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces  Tuned models and baselines. The paired gap is the mean per-fold AP difference to the best family on the same feature set. All models are unweighted with no calibrator. Validation is shown for reference and chose nothing. Lower Brier is better.\relax }}{8}{table.caption.26}\protected@file@percent }
+\newlabel{tab:main}{{4}{8}{Tuned models and baselines. The paired gap is the mean per-fold AP difference to the best family on the same feature set. All models are unweighted with no calibrator. Validation is shown for reference and chose nothing. Lower Brier is better.\relax }{table.caption.26}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces  PageValues dependence across the tuned families. Left, training CV AP for each feature set, with one dot per fold. Middle, AP lost when PageValues is removed, with lines joining the same fold. Right, validation AP on the 1,453 sessions where PageValues is zero (no-skill level 0.036).\relax }}{8}{figure.caption.31}\protected@file@percent }
+\newlabel{fig:pv}{{2}{8}{PageValues dependence across the tuned families. Left, training CV AP for each feature set, with one dot per fold. Middle, AP lost when PageValues is removed, with lines joining the same fold. Right, validation AP on the 1,453 sessions where PageValues is zero (no-skill level 0.036).\relax }{figure.caption.31}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces  PageValues study for logistic regression (LR), random forest (RF) and XGBoost (XGB). The subgroup and permutation rows use validation and the full 17-input models.\relax }}{8}{table.caption.32}\protected@file@percent }
+\newlabel{tab:pv}{{5}{8}{PageValues study for logistic regression (LR), random forest (RF) and XGBoost (XGB). The subgroup and permutation rows use validation and the full 17-input models.\relax }{table.caption.32}{}}
+\@writefile{toc}{\contentsline {paragraph}{The 14-input set.}{8}{section*.37}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces  Selected calibration variants with all 17 inputs, nested training CV. The picked variant, in bold, is the unweighted model with no calibrator in every family. Full results for all 36 variants are in the repository.\relax }}{8}{table.caption.38}\protected@file@percent }
+\newlabel{tab:calib}{{6}{8}{Selected calibration variants with all 17 inputs, nested training CV. The picked variant, in bold, is the unweighted model with no calibrator in every family. Full results for all 36 variants are in the repository.\relax }{table.caption.38}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Calibration}{8}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The unweighted models are already well calibrated.}{8}{section*.40}\protected@file@percent }
+\citation{zadrozny2002transforming}
+\citation{niculescu2005predicting}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces  Validation reliability with all 17 inputs. Top row unweighted, bottom row weighted, each with no calibrator, sigmoid and isotonic. Points below the dotted diagonal are overestimates. The bars count sessions per bin on a log scale.\relax }}{9}{figure.caption.39}\protected@file@percent }
+\newlabel{fig:calib}{{3}{9}{Validation reliability with all 17 inputs. Top row unweighted, bottom row weighted, each with no calibrator, sigmoid and isotonic. Points below the dotted diagonal are overestimates. The bars count sessions per bin on a log scale.\relax }{figure.caption.39}{}}
+\@writefile{toc}{\contentsline {paragraph}{Weighting shifts the probabilities and calibration only undoes it.}{9}{section*.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Isotonic calibration overfits here.}{9}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Threshold selection}{9}{subsection.5.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces  Precision, recall and F1 against the threshold on validation for the selected forest (left) and its counterpart without PageValues (right). The dashed line is the frozen threshold and the dotted line the 0.5 reference.\relax }}{10}{figure.caption.43}\protected@file@percent }
+\newlabel{fig:threshold}{{4}{10}{Precision, recall and F1 against the threshold on validation for the selected forest (left) and its counterpart without PageValues (right). The dashed line is the frozen threshold and the dotted line the 0.5 reference.\relax }{figure.caption.43}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Final test results}{10}{subsection.5.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Test agrees with validation.}{10}{section*.46}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Accuracy hides the real gain.}{10}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The probabilities can be used as they are.}{10}{section*.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Without PageValues the model is usable but weak.}{10}{section*.49}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Progress}{10}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What we planned.}{10}{section*.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What we followed through on.}{10}{section*.51}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{How the plan changed and why.}{10}{section*.52}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces  Single test evaluation of the five frozen models (1,849 sessions, 286 purchases). Thr. is the threshold and AUC the ROC-AUC. Each frozen threshold is the predeclared result, and the 0.5 rows are references only. Intervals come from 2,000 grouped bootstrap resamples.\relax }}{11}{table.caption.44}\protected@file@percent }
+\newlabel{tab:test}{{7}{11}{Single test evaluation of the five frozen models (1,849 sessions, 286 purchases). Thr. is the threshold and AUC the ROC-AUC. Each frozen threshold is the predeclared result, and the 0.5 rows are references only. Intervals come from 2,000 grouped bootstrap resamples.\relax }{table.caption.44}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces  Test precision-recall curves with the frozen thresholds marked (left), and test reliability with bin counts (right).\relax }}{11}{figure.caption.45}\protected@file@percent }
+\newlabel{fig:test}{{5}{11}{Test precision-recall curves with the frozen thresholds marked (left), and test reliability with bin counts (right).\relax }{figure.caption.45}{}}
+\@writefile{toc}{\contentsline {paragraph}{Timeline.}{11}{section*.53}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Error Analysis}{11}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}How we examined the errors}{11}{subsection.7.1}\protected@file@percent }
+\citation{moe2004dynamic}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces  Validation errors of the selected 17-input forest by subgroup. Months with too few sessions or purchases to compare are omitted here but kept in the repository output.\relax }}{12}{table.caption.54}\protected@file@percent }
+\newlabel{tab:subgroups}{{8}{12}{Validation errors of the selected 17-input forest by subgroup. Months with too few sessions or purchases to compare are omitted here but kept in the repository output.\relax }{table.caption.54}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}What the model is good and bad at}{12}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Good at sessions with a page value.}{12}{section*.55}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Bad at buyers with no page value.}{12}{section*.56}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Bad at returning visitors.}{12}{section*.57}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces  The most confident validation errors of the selected forest. PV is PageValues, BR bounce rate, and PR the product-related page count and time in seconds. ``New'' and ``ret.'' are the visitor type.\relax }}{12}{table.caption.59}\protected@file@percent }
+\newlabel{tab:examples}{{9}{12}{The most confident validation errors of the selected forest. PV is PageValues, BR bounce rate, and PR the product-related page count and time in seconds. ``New'' and ``ret.'' are the visitor type.\relax }{table.caption.59}{}}
+\@writefile{toc}{\contentsline {paragraph}{November holds the most errors.}{12}{section*.58}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Patterns in the errors}{12}{subsection.7.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Confident false alarms look exactly like buyers.}{12}{section*.60}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Confident misses come in two kinds.}{12}{section*.61}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Different models make the same mistakes.}{12}{section*.62}\protected@file@percent }
+\citation{strobl2008conditional}
+\citation{sakar2019realtime}
+\citation{montgomery2004clickstream}
+\@writefile{toc}{\contentsline {paragraph}{The threshold moves errors rather than removing them.}{13}{section*.63}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Without PageValues the errors spread out.}{13}{section*.64}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Which inputs the models rely on.}{13}{section*.66}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}What we would do next}{13}{subsection.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{13}{section.8}\protected@file@percent }
+\bibdata{custom}
+\bibcite{breiman2001random}{{1}{2001}{{Breiman}}{{}}}
+\bibcite{cawley2010overfitting}{{2}{2010}{{Cawley and Talbot}}{{}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces  Global permutation influence on validation for the forest and XGBoost, with all 17 inputs (left) and without PageValues (right). Bars show the mean drop in AP over 20 shuffles, and the PageValues bars are cut at 0.08 so the smaller inputs stay visible.\relax }}{14}{figure.caption.65}\protected@file@percent }
+\newlabel{fig:influence}{{6}{14}{Global permutation influence on validation for the forest and XGBoost, with all 17 inputs (left) and without PageValues (right). Bars show the mean drop in AP over 20 shuffles, and the PageValues bars are cut at 0.08 so the smaller inputs stay visible.\relax }{figure.caption.65}{}}
+\@writefile{toc}{\contentsline {paragraph}{Carbon footprint.}{14}{section*.69}\protected@file@percent }
+\bibcite{chen2016xgboost}{{3}{2016}{{Chen and Guestrin}}{{}}}
+\bibcite{efron1993bootstrap}{{4}{1993}{{Efron and Tibshirani}}{{}}}
+\bibcite{grinsztajn2022tree}{{5}{2022}{{Grinsztajn et~al.}}{{Grinsztajn, Oyallon, and Varoquaux}}}
+\bibcite{he2009imbalanced}{{6}{2009}{{He and Garcia}}{{}}}
+\bibcite{hooker2021unrestricted}{{7}{2021}{{Hooker et~al.}}{{Hooker, Mentch, and Zhou}}}
+\bibcite{kaufman2012leakage}{{8}{2012}{{Kaufman et~al.}}{{Kaufman, Rosset, Perlich, and Stitelman}}}
+\bibcite{moe2004dynamic}{{9}{2004}{{Moe and Fader}}{{}}}
+\bibcite{montgomery2004clickstream}{{10}{2004}{{Montgomery et~al.}}{{Montgomery, Li, Srinivasan, and Liechty}}}
+\bibcite{niculescu2005predicting}{{11}{2005}{{Niculescu-Mizil and Caruana}}{{}}}
+\bibcite{pedregosa2011scikit}{{12}{2011}{{Pedregosa et~al.}}{{Pedregosa, Varoquaux, Gramfort, Michel, Thirion, Grisel, Blondel, Prettenhofer, Weiss, Dubourg, Vanderplas, Passos, Cournapeau, Brucher, Perrot, and Duchesnay}}}
+\bibcite{platt1999probabilistic}{{13}{1999}{{Platt}}{{}}}
+\bibcite{saito2015precision}{{14}{2015}{{Saito and Rehmsmeier}}{{}}}
+\bibcite{sakar2018dataset}{{15}{2018}{{Sakar and Kastro}}{{}}}
+\bibcite{sakar2019realtime}{{16}{2019}{{Sakar et~al.}}{{Sakar, Polat, Katircioglu, and Kastro}}}
+\bibcite{shwartzziv2022tabular}{{17}{2022}{{Shwartz-Ziv and Armon}}{{}}}
+\bibcite{strobl2008conditional}{{18}{2008}{{Strobl et~al.}}{{Strobl, Boulesteix, Kneib, Augustin, and Zeileis}}}
+\bibcite{zadrozny2002transforming}{{19}{2002}{{Zadrozny and Elkan}}{{}}}
+\gdef \@abspage@last{15}

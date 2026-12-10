@@ -1,0 +1,1141 @@
+% Build from this directory with: latexmk -pdf main.tex
+% A single pdflatex pass does not resolve the bibliography or cross-references.
+\documentclass[11pt]{article}
+
+\usepackage[]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\IfFileExists{inconsolata.sty}{\usepackage{inconsolata}}{}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{multirow}
+
+\title{Group 32 Final Report:\\Predicting Purchase Outcomes from Online Shopping Session Behavior}
+
+\author{Ankur Pandey, Allen Tong, Krish Haryani \\
+  \texttt{\{pandea23,tonga17,haryanik\}@mcmaster.ca} \\
+  Code and results: \url{https://github.com/enkerpawnd/purchase-intent-prediction}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We predict whether an online shopping session ends in a purchase from a
+summary of how the session went. Using the UCI Online Shoppers Purchasing
+Intention Dataset, we compare majority-class, class-prior and random
+baselines with logistic regression, random forest and XGBoost under one
+fixed, grouped and stratified evaluation protocol. Following the feedback
+on our progress report, the centre of the project is a study of how much
+each model depends on PageValues, an analytics feature that carries most
+of the signal but may not be available on another website. We also study
+class weighting and probability calibration, select a decision threshold
+before touching the test set, and analyze the errors the models make. The
+selected random forest reaches a test average precision of 0.766 and a
+purchase F1 of 0.700, against 0.155 and at most 0.166 for the baselines.
+Without PageValues, the best model reaches only 0.400 average precision,
+so roughly half of the useful signal comes from that one input.
+\end{abstract}
+
+\section{Introduction}
+
+Most visits to an online store end without a purchase. If a retailer could
+estimate, from the way a session unfolds, how likely it is to end in a
+purchase, it could learn which browsing patterns go with buying and where
+its website loses people. Our project builds and evaluates a machine
+learning model that makes this estimate for individual e-commerce sessions,
+together with a small demo application that serves the final model.
+
+We frame the task as supervised, single-label binary classification on
+tabular data. Each record in the UCI Online Shoppers Purchasing Intention
+Dataset \citep{sakar2018dataset} summarizes one session with 17 inputs. These
+cover page counts and time spent on administrative, informational and
+product pages, bounce and exit rates, the PageValues analytics measure,
+calendar context, and device, region, traffic-source and visitor-type
+categories. The target, \texttt{Revenue}, records whether the session ended
+in a purchase. Each model outputs a purchase probability, and a session is
+predicted to buy when that probability reaches a threshold chosen on
+validation data.
+
+Three properties make the problem harder than it first looks. First,
+purchases are rare. Only 15.5\% of the 12,330 sessions end in a purchase, so
+a model that always predicts ``no purchase'' is 84.5\% accurate while being
+useless. Second, shopper behaviour varies a lot, and the activity measures
+have very long tails. Third, one analytics feature, PageValues, carries most
+of the signal. In our training split, 55.6\% of sessions with a positive
+PageValues end in a purchase, against 3.9\% of sessions where it is zero.
+PageValues is built from the value of pages that previously led to
+transactions. Not every website records it, sites may compute it
+differently, and the data does not say whether it is known before the
+purchase happens. A model that leans on it may look strong here and still
+be hard to use elsewhere.
+
+Our contribution is therefore not a new leaderboard number. It is a careful
+answer to three practical questions. How much better than simple baselines
+are standard tabular models when they are compared fairly? How much of that
+gain disappears without PageValues? And can the resulting probabilities be
+read as purchase chances, or only used for ranking? To answer them we
+compare three model families under one leakage-aware protocol, run a
+matched study with and without PageValues for every family, test class
+weighting together with two calibration methods, and lock the test set in
+code until every choice was frozen. All results describe session-summary
+classification on one website over one year, and we do not claim that they
+carry over to later periods or other stores.
+
+\subsection{Related work}
+
+\paragraph{Purchase intent on this dataset.}
+The dataset was introduced by \citet{sakar2019realtime}, who proposed a
+real-time system with two parts. The first predicts purchasing intention
+from session-level aggregate features like ours. It compares a multilayer
+perceptron with other classifiers such as random forests and support vector
+machines, and uses oversampling and feature selection to deal with class
+imbalance. The second part uses an LSTM network on page-by-page clickstream
+data to estimate whether a visitor will leave the site. We extend the
+session-level part in two directions. We measure directly how much each
+model depends on PageValues and the other analytics inputs, and we judge
+probability quality as well as classification quality. Unlike that work, we
+do not oversample, because we wanted the predicted probabilities to keep the
+real purchase rate.
+
+\paragraph{Clickstream models of conversion.}
+Earlier marketing research modelled conversion from browsing behaviour.
+\citet{moe2004dynamic} modelled how each visitor's probability of buying
+changes across repeated visits, allowing for differences between shoppers.
+\citet{montgomery2004clickstream} modelled the sequence of pages a user
+views and showed that the browsing path improves predictions of conversion.
+Our data has only per-session summaries, with no page sequences and no user
+identifiers, so we cannot use these path or visitor models. They do explain
+two patterns we later found in our errors. Returning visitors are harder to
+predict than new ones, and some buyers have very short sessions, which fits
+a shopper who decided to buy during an earlier visit.
+
+\paragraph{Models for tabular data.}
+Random forests \citep{breiman2001random} average many decorrelated decision
+trees, and XGBoost \citep{chen2016xgboost} is a regularized, scalable
+implementation of gradient-boosted trees. \citet{shwartzziv2022tabular}
+found that XGBoost generally matched or beat recent deep learning models on
+tabular benchmarks while needing less tuning, and
+\citet{grinsztajn2022tree} reached the same conclusion on 45 medium-sized
+datasets of around 10,000 rows, which is close to our size. They point to
+the long-tailed, irregular inputs that trees handle well and neural networks
+handle poorly. This is why the progress-report feedback to try stronger
+models led us to tree ensembles rather than a neural network.
+
+\paragraph{Imbalance, evaluation and model selection.}
+\citet{he2009imbalanced} survey learning from imbalanced data, including
+resampling and cost-sensitive methods, and note that accuracy is misleading
+when one class dominates. Following \citet{saito2015precision}, who show that
+precision-recall analysis is more informative than ROC analysis when
+positives are rare, purchase average precision is our main metric.
+\citet{kaufman2012leakage} describe how inputs that would not exist at
+prediction time can inflate reported results, which is the concern behind
+our PageValues study. \citet{cawley2010overfitting} show that choosing among
+many settings on noisy validation estimates can overfit the selection
+itself, with effects as large as the differences between learning methods.
+This is why our selection rules only prefer a more complex option when it
+wins by more than the fold-to-fold spread, and why the test set stayed
+locked until all choices were frozen.
+
+\paragraph{Calibration and influence.}
+\citet{niculescu2005predicting} showed that random forests and boosted trees
+can produce distorted probabilities and that calibration can repair them.
+The two standard repairs are Platt scaling \citep{platt1999probabilistic},
+which fits a two-parameter sigmoid to the model's scores, and isotonic
+regression \citep{zadrozny2002transforming}, which fits any non-decreasing
+step function and so needs more data. For global influence we use
+permutation importance, introduced with random forests by
+\citet{breiman2001random}. \citet{strobl2008conditional} and
+\citet{hooker2021unrestricted} show that permuting one of two correlated
+inputs creates unrealistic rows and splits credit between them in arbitrary
+ways.
+
+\paragraph{What changed after the progress report.}
+Two pieces of reading shaped the second half of the project. The
+calibration literature made it clear that our weighted logistic regression
+was not a broken model but a model whose probabilities were shifted, and
+that the fix should be tested with both sigmoid and isotonic methods fitted
+on out-of-fold scores. The work on permutation importance with correlated
+inputs led us to add a joint-shuffle check for our correlated input pairs
+and to describe influence as global only, without claiming to explain
+single predictions.
+
+\section{Dataset}
+
+\subsection{Source and structure}
+
+We use the complete UCI Online Shoppers Purchasing Intention Dataset
+\citep{sakar2018dataset}, distributed as a single CSV file under a CC BY 4.0
+licence. It contains 12,330 sessions over a one-year period, with 17 input
+features and the Boolean target \texttt{Revenue}, which records whether the
+session ended in a purchase but not the amount spent. No scraping, API
+access or manual annotation was needed, since every session already carries
+its recorded outcome. Table~\ref{tab:features} summarizes the inputs. The
+dataset did not change after the progress report.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.52\columnwidth}>{\raggedright\arraybackslash}p{0.36\columnwidth}}
+    \hline
+    \textbf{Inputs} & \textbf{Type} \\
+    \hline
+    Administrative, Informational, ProductRelated (pages visited) & Count \\
+    The three matching \texttt{\_Duration} fields (total time on each page type) & Continuous, units unspecified \\
+    BounceRates, ExitRates & Fraction in $[0,1]$ \\
+    PageValues (average value of pages visited before a transaction) & Continuous, currency unspecified \\
+    SpecialDay (closeness to a holiday) & Score in $\{0, 0.2, \dots, 1\}$ \\
+    Month, VisitorType & Nominal label \\
+    OperatingSystems, Browser, Region, TrafficType & Nominal integer code \\
+    Weekend & Boolean \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:features}
+    The 17 session-level inputs. Category codes have no documented meaning
+    or order.}
+\end{table}
+
+\subsection{Properties of the data}
+
+We audited the whole file before splitting it. Every numeric field is
+non-negative and there are no missing or blank values. Five properties of
+the data shaped our design.
+
+\paragraph{Class imbalance.} Only 1,908 sessions (15.5\%) end in a purchase,
+against 10,422 non-purchases. This is why accuracy is not our main metric
+(Section~\ref{sec:evaluation}).
+
+\paragraph{Skewed activity and meaningful zeros.} All ten numeric inputs are
+positively skewed. Product-page time has a median of 598.9 but a maximum of
+63,974. Zeros are common and informative rather than missing. PageValues is
+zero for 77.9\% of sessions and SpecialDay for 89.9\%. Bounce and exit rates
+both stop at 0.2, with about 700 sessions each at exactly that value, which
+suggests a boundary in how the source computed them.
+
+\paragraph{Correlated inputs.} On the training split, each page count is
+strongly rank-correlated with its duration (Spearman $\rho$ from 0.88 to
+0.95), and bounce and exit rates are moderately correlated ($\rho = 0.60$).
+PageValues has by far the strongest association with purchase
+($\rho = 0.62$).
+
+\paragraph{Uneven categories.} January and April never occur, and sessions
+per month range from 184 in February to 3,364 in May. Purchase rates also
+vary by group (Figure~\ref{fig:context}). In training, 25.5\% of November
+sessions end in a purchase against 2.1\% in February, and new visitors buy
+more often than returning visitors (23.9\% against 14.1\%). Several browser,
+operating system and traffic-type codes occur fewer than 20 times.
+
+\paragraph{Identical sessions.} 201 sessions fall into 76 groups whose 17
+inputs are identical, and no group has conflicting labels. With no user
+identifiers we cannot tell whether these are true duplicates, so we keep
+them all but never let a group cross a split boundary.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/purchase_context.png}
+  \caption{\label{fig:context}
+    Training split ($n = 8{,}632$). Left, class balance. Centre and right,
+    share of sessions ending in a purchase by month and by visitor type,
+    with sample sizes. The dashed line marks the overall purchase rate
+    (15.5\%).}
+\end{figure*}
+
+\subsection{Preprocessing}
+\label{sec:preprocessing}
+
+We left the source file unchanged and removed no sessions, outliers or
+repeated rows, since we found no evidence that the extreme values are
+errors. Every preprocessing decision was made on training data only.
+
+\paragraph{Splitting.} We divided the sessions into training, validation and
+test sets of 8,632, 1,849 and 1,849 sessions (about 70/15/15) with a fixed
+seed of 42. The split is stratified, so each set keeps the 15.5\% purchase
+rate, and grouped, so identical sessions always land in the same set. The
+training set is further divided into five fixed cross-validation folds under
+the same rules. The assignments are saved to versioned files and checked on
+every load, so all three of us used exactly the same rows.
+
+\paragraph{Input checks and encoding.} Every session first passes an input
+check that rejects missing values, negative counts, rates outside $[0,1]$
+and invalid category codes, rather than silently filling or clipping them.
+The six nominal fields are one-hot encoded and \texttt{Weekend} becomes a
+0/1 indicator. Numeric inputs are standardized for logistic regression and
+left unscaled for the tree models. These steps and the classifier form one
+scikit-learn pipeline \citep{pedregosa2011scikit}, so the encoder's
+categories and the scaler's statistics are learned only from the fit rows of
+each fold. A category not seen in training is encoded as all zeros.
+
+\paragraph{Test lock.} After the progress report we added a code-level lock
+on the test partition. Development code can only load training and
+validation rows. The test loader refuses to read a single test row unless a
+committed freeze manifest exists and the data, split, core code and every
+frozen model file still match the checksums recorded in it. A unit test
+fails if any other source file tries to reach the test rows.
+
+\paragraph{Limitations.} The data has no timestamps, year, user identifiers
+or page-by-page clicks. We therefore cannot build a time-ordered split or
+show that a model would work on later periods or other websites.
+
+\section{Features and Inputs}
+\label{sec:features}
+
+\paragraph{Encoded inputs.} Our models receive the 17 inputs in
+Table~\ref{tab:features}. Fitting the encoder on the training split gives 74
+model columns, made up of the 10 numeric inputs, one indicator per observed
+level of the six nominal fields, and the Weekend flag. Each nominal field is
+represented by indicators rather than its integer code, since the codes
+have no order.
+
+\paragraph{Feature sets as the main experiment.} We did not use automatic
+feature selection. Instead, the main way we varied the inputs was through
+feature sets defined in advance, each one a question about input
+availability rather than an attempt to squeeze out more accuracy
+(Table~\ref{tab:featuresets}). The full set uses all 17 inputs. The second
+removes PageValues, because it summarizes past page values and may not
+exist before a purchase or on another site. The third, which we treat as
+exploratory, also removes BounceRates and ExitRates, which depend on
+page-level analytics definitions. Finally, a PageValues-only set tells us
+how far that single input goes on its own. Each set is fitted as its own
+pipeline and tuned on its own, so a removed input is truly absent, not
+filled with zero.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lrr}
+    \hline
+    \textbf{Feature set} & \textbf{Inputs} & \textbf{Columns} \\
+    \hline
+    All inputs & 17 & 74 \\
+    Without PageValues & 16 & 73 \\
+    Without analytics (exploratory) & 14 & 71 \\
+    PageValues only (reference) & 1 & 1 \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:featuresets}
+    Feature sets compared in every model family. Columns are counted after
+    one-hot encoding on the training split.}
+\end{table}
+
+\paragraph{Feature engineering.} The one engineered transform is a
+zero-preserving log, $\log(1+x)$, applied to the six page counts and
+durations and to PageValues before scaling, for logistic regression only.
+We planned it in the progress report because these inputs are extremely
+skewed, so a linear model on the raw scale is dominated by a few very large
+sessions. The transform keeps zeros at zero, has no fitted parameters and
+pulls in the long right tails. Rates and SpecialDay are left alone because
+they already lie in $[0,1]$. Tree models do not get it, because a monotone
+transform does not change which splits a tree can make. We tested the
+transform as an on or off switch inside the tuning grid
+(Section~\ref{sec:tuning}). We did not add interaction terms, ratios or
+learned embeddings. The trees can form interactions on their own, and the
+gap between logistic regression and the trees (Section~\ref{sec:results})
+gives a direct measure of how much those interactions are worth.
+
+\paragraph{Augmentation.} We did not augment the data. No sessions were
+duplicated or synthesized, and unlike \citet{sakar2019realtime} we did not
+oversample purchases. Class imbalance was instead handled, where we tried
+it, through class weights in the loss (Section~\ref{sec:implementation}).
+
+\section{Implementation}
+\label{sec:implementation}
+
+The code is written in Python with pandas, NumPy, scikit-learn 1.9.1,
+XGBoost 3.4.1 and matplotlib. Each stage of the project is a script in
+\texttt{src/} that reads the frozen split, writes its outputs with the run,
+split and seed identifiers, and is covered by unit tests. The repository
+holds 17 test files with 176 tests in total. Every fitted pipeline is saved,
+reloaded and checked to give identical scores before its results are
+written, and all fits use a single thread so that reruns give byte-identical
+files.
+
+\subsection{Baselines}
+
+We use three baselines that ignore the session inputs. The majority-class
+baseline always predicts no purchase. The class-prior baseline gives every
+session the same purchase probability, the training purchase rate (0.1548).
+At the TA's suggestion during the progress-report consultation, we added a
+random baseline that predicts a purchase for each session with probability
+0.155, which we ran with ten seeds to see how much it varies. Together these
+show what can be achieved without learning anything from the inputs.
+
+\subsection{Logistic regression}
+
+Our linear model is L2-regularized logistic regression. For a session with
+encoded features $\mathbf{x}_i$ and label $y_i \in \{0, 1\}$, the model
+predicts $p_i = \sigma(\mathbf{w}^\top \mathbf{x}_i + b)$, and training
+minimizes
+\begin{equation*}
+  \frac{1}{2}\lVert \mathbf{w} \rVert^2
+  + C \sum_{i=1}^{n} s_i \, \ell_i ,
+\end{equation*}
+where $\ell_i = -y_i \log p_i - (1 - y_i) \log (1 - p_i)$ is the log loss,
+$C$ is the inverse regularization strength and $s_i$ is a class weight. In
+an unweighted fit every $s_i = 1$. With balanced weights a purchase counts
+about 5.5 times as much as a non-purchase. We minimize this convex objective
+with L-BFGS, a quasi-Newton method that follows the gradient but also
+estimates curvature from its recent steps, so it converges in far fewer
+iterations than plain gradient descent. The training set is small, so we
+use the full batch and did not need stochastic gradient descent.
+
+\subsection{Random forest}
+
+The random forest \citep{breiman2001random} grows 300 classification trees.
+Each tree is fitted to a bootstrap sample of the training rows. At every
+node it looks at a random subset of the columns and picks the split that
+most reduces the weighted Gini impurity of the two children, where a node
+whose sessions buy at rate $q$ has impurity $G = 1 - q^2 - (1-q)^2$. Trees
+grow until a leaf would hold fewer than a set number of sessions or a depth
+limit is reached. The forest's purchase probability is the average of the
+purchase fractions in the leaves each tree sends the session to. There is no
+single global loss being minimized. Each tree is built greedily, and the
+averaging over many decorrelated trees is what reduces variance.
+
+\subsection{XGBoost}
+
+XGBoost \citep{chen2016xgboost} builds trees one after another, each one
+correcting the current ensemble. With raw score $\hat{y}_i$ and
+$p_i = \sigma(\hat{y}_i)$, it minimizes
+\begin{equation*}
+  \sum_{i=1}^{n} s_i \, \ell(y_i, p_i) + \sum_{k} \Big( \gamma T_k
+  + \frac{\lambda}{2} \lVert \mathbf{v}_k \rVert^2 \Big),
+\end{equation*}
+where $\ell$ is the same log loss, $T_k$ is the number of leaves of tree $k$
+and $\mathbf{v}_k$ its leaf values. At each round the loss is approximated
+with its first and second derivatives for every session, and each leaf gets
+the value $-\sum g_i / (\sum h_i + \lambda)$, which is a Newton step shrunk
+by $\lambda$. The step is then scaled by a learning rate. We used 300 trees,
+80\% row and column sampling per tree, and no early stopping, so validation
+data never influenced training. Class weighting is set through
+\texttt{scale\_pos\_weight}, which we tried at 1 and at the training ratio
+of 5.46 non-purchases per purchase.
+
+\subsection{Tuning}
+\label{sec:tuning}
+
+Each family has one small grid, applied separately to the 17-input and
+16-input sets on the same five training folds (Table~\ref{tab:grids}). Every
+grid contains the settings from earlier runs, and those reproduce their
+published fold results exactly. In total the search ran 640 fits in about
+one minute. Two rules, fixed before the search, turn the fold results into
+choices. Within a family we take the best unweighted setting by mean CV
+average precision and only switch to a weighted one if its paired per-fold
+gain is larger than the standard deviation of that gain. Across families we
+shortlist every family whose paired gap to the best is within one standard
+deviation, and recommend the simplest shortlisted family, in the order
+logistic regression, random forest, XGBoost. We count the forest as simpler
+than XGBoost because it has fewer interacting settings and no sequential
+fitting, which is a judgement call.
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.17\columnwidth}>{\raggedright\arraybackslash}p{0.40\columnwidth}>{\raggedright\arraybackslash}p{0.30\columnwidth}}
+    \hline
+    \textbf{Family} & \textbf{Grid} & \textbf{Chosen, 17 inputs} \\
+    \hline
+    Logistic regr. &$C \in \{0.01, 0.1, 1, 10\}$ $\times$ log on/off $\times$ weighting (16) & $C = 0.1$, log on, unweighted \\
+    Random forest & depth none/10 $\times$ features sqrt/0.5 $\times$ leaf 1/5/20 $\times$ weighting (24) & depth none, features 0.5, leaf 20, unweighted \\
+    XGBoost & depth 2/4/6 $\times$ rate 0.05/0.1 $\times$ $\lambda$ 1/10 $\times$ weighting (24) & depth 4, rate 0.05, $\lambda = 10$, unweighted \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:grids}
+    Tuning grids with the number of settings in brackets. Without
+    PageValues the choices are the same except for a forest depth limit of 10
+    and XGBoost $\lambda = 1$.}
+\end{table}
+
+\subsection{Calibration}
+
+After the TA asked us to look at calibration, we took, for each family and
+feature set, the best unweighted and the best weighted setting and built
+three versions of each, uncalibrated, with sigmoid (Platt) calibration and
+with isotonic calibration, giving 36 variants. Calibrators are fitted only on
+out-of-fold scores from the training folds, so they never see in-sample
+scores, validation labels or test data. For logistic regression the
+calibrator receives the log-odds, and for the trees it receives the
+predicted probability. To choose on training data alone, we wrapped this in
+nested cross-validation, where each outer fold is scored by variants whose
+calibrators were fitted on the other four folds. The rule takes the variant
+with the lowest mean Brier score and then prefers the simplest variant whose
+paired Brier excess over it is within one standard deviation.
+
+\subsection{Threshold, freeze and demo}
+
+Once the family, feature set, weighting and calibration were fixed, the
+decision threshold was set by the rule from our protocol, the maximum
+purchase F1 on validation, with ties broken toward the larger threshold. We
+then saved the selected model, its 16-input counterpart and the three
+baselines, recorded their file hashes and thresholds in the freeze manifest,
+and only then ran a single scoring pass on test. The test script refuses a
+second run unless a documented bug justifies it, and none was needed.
+
+Finally, we built a local Streamlit demo that loads the frozen model through
+a small inference module. It checks the model's SHA-256 hash and the freeze
+manifest before loading, scores single sessions from a form or many sessions
+from an uploaded CSV, and validates every input against what the model saw
+in training. Values above the training 99th percentile are scored with a
+warning, and unseen category levels such as January are rejected. If the
+user says PageValues is not available, the app switches to the 16-input
+model with its own threshold, rather than feeding the full model a zero. The
+app shows global permutation influence, clearly labelled as not explaining
+the individual prediction. A test checks that its scores match the offline
+pipeline exactly on all 1,849 validation sessions.
+
+\section{Results and Evaluation}
+\label{sec:evaluation}
+
+\subsection{Evaluation strategy}
+
+We use the fixed grouped and stratified split from
+Section~\ref{sec:preprocessing}. The training set has 8,632 sessions with
+1,336 purchases, and validation and test each have 1,849 sessions with 286
+purchases, so all three keep a purchase rate of 15.5\%. Five-fold
+cross-validation on the training set, with about 267 purchases per held-out
+fold, makes every model, feature and calibration choice. Validation is used
+for comparisons across stages and to set the threshold. Test was scored
+exactly once, after the freeze. We keep these three kinds of numbers
+apart in every table.
+
+\paragraph{Metrics.} Our main metric is purchase average precision (AP),
+the area under the precision-recall curve, computed as
+$\sum_n (R_n - R_{n-1}) P_n$ over the ranked scores. A model with no
+information scores the purchase rate, about 0.155. We also report ROC-AUC,
+purchase precision, recall and F1 at a stated threshold, confusion matrices,
+and two measures of probability quality. The Brier score
+\citep{niculescu2005predicting} is the mean squared error
+$\frac{1}{N}\sum_i (p_i - y_i)^2$ of the probabilities, and reliability plots
+compare predicted and observed purchase rates in ten equal-width bins.
+
+\paragraph{Were the progress-report metrics adequate?} Mostly yes, but they
+needed three additions. First, the differences between the best models
+turned out to be smaller than the variation across folds, so a mean CV score
+alone was not enough to rank them. We now report paired per-fold differences
+with their standard deviation and the number of folds each model wins.
+Second, AP is not comparable across subgroups, because its no-skill level is
+the group's own purchase rate, which is 0.036 when PageValues is zero and
+0.588 when it is positive. Every subgroup result is therefore read against
+its own floor, and for the PageValues study we also report the share of the
+lift over no-skill that a model keeps. Third, for calibration we added log
+loss and expected calibration error alongside Brier, and for the final test
+we added 95\% bootstrap intervals \citep{efron1993bootstrap} from 2,000
+resamples that keep identical sessions together. Accuracy is never used to
+choose anything.
+
+\subsection{Model comparison}
+\label{sec:results}
+
+\begin{table*}[t]
+  \centering
+  \small
+  \begin{tabular}{llrrrrrr}
+    \hline
+    & & \multicolumn{3}{c}{\textbf{Training CV (5 folds)}} & \multicolumn{3}{c}{\textbf{Validation}} \\
+    \textbf{Inputs} & \textbf{Model} & \textbf{AP (SD)} & \textbf{Paired gap to best (SD)} & \textbf{Brier} & \textbf{AP} & \textbf{Brier} & \textbf{F1 at 0.5} \\
+    \hline
+    None & Class prior & 0.155 (0.000) & & 0.131 & 0.155 & 0.131 & 0.000 \\
+    None & Random, 10 seeds & 0.155 (0.002) & & 0.267 & 0.154 & 0.269 & 0.152 \\
+    \hline
+    All 17 & Logistic regression & 0.678 (0.025) & $-$0.069 (0.015) & 0.077 & 0.701 & 0.075 & 0.614 \\
+    All 17 & Random forest & \textbf{0.747} (0.026) & best & 0.070 & \textbf{0.766} & \textbf{0.066} & 0.656 \\
+    All 17 & XGBoost & 0.745 (0.023) & $-$0.002 (0.008) & 0.070 & 0.758 & 0.068 & 0.657 \\
+    \hline
+    16, no PV & Logistic regression & 0.342 (0.028) & $-$0.034 (0.018) & 0.117 & 0.344 & 0.116 & 0.053 \\
+    16, no PV & Random forest & \textbf{0.376} (0.014) & best & 0.113 & 0.352 & 0.115 & 0.178 \\
+    16, no PV & XGBoost & 0.372 (0.021) & $-$0.004 (0.011) & 0.114 & \textbf{0.359} & \textbf{0.114} & 0.160 \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:main}
+    Tuned models and baselines. The paired gap is the mean per-fold AP
+    difference to the best family on the same feature set. All models are
+    unweighted with no calibrator. Validation is shown for reference and
+    chose nothing. Lower Brier is better.}
+\end{table*}
+
+Table~\ref{tab:main} shows the tuned models next to the baselines. Every
+trained model is far above the baselines. The weakest one, logistic
+regression without PageValues, has more than twice the AP of the random
+baseline. Over ten seeds the random baseline averages exactly the purchase
+rate, with a standard deviation of only 0.002 and a ROC-AUC of 0.50, so it
+is a stable floor rather than a lucky one.
+
+\paragraph{Trees beat logistic regression.} With all 17 inputs the random
+forest beats logistic regression by 0.069 CV AP and XGBoost by 0.067, both
+on every one of the five folds. This answers the TA's suggestion to try
+stronger models. The trees win because they can combine PageValues with the
+other inputs, which the linear model cannot do without hand-made
+interactions. We return to this in the PageValues study below.
+
+\paragraph{The forest and XGBoost are tied.} The paired gap between them is
+0.002 with a standard deviation of 0.008, and each wins on some folds. On
+validation XGBoost is slightly behind with all 17 inputs and slightly ahead
+without PageValues, which is what a tie looks like. Our rule therefore
+recommends the random forest on both feature sets as the simpler of the two.
+We report this honestly as a tie, not a win.
+
+\paragraph{The log transform helps the linear model.} Turning on the log
+transform raised logistic regression's CV AP from 0.643 to 0.678, a paired
+gain of 0.035 (SD 0.007) that holds on all five folds, and lowered its CV
+Brier from 0.087 to 0.077. Without PageValues the gain is only 0.010. Most
+of the benefit therefore comes from PageValues itself, whose raw scale is
+dominated by a few very large values. Even with the transform, logistic
+regression stays clearly behind the trees.
+
+\paragraph{Class weighting never earns its place.} Across all six family and
+feature-set pairs, weighting changed CV AP by between $-0.019$ and $+0.004$,
+never by more than its fold spread, and made the Brier score worse in every
+case, by 0.027 to 0.091. Every chosen model is unweighted. This confirms
+what we saw in the progress report, where balanced weights in logistic
+regression gave no clear ranking gain but overestimated every probability.
+
+\subsection{How much the models depend on PageValues}
+
+The TA's main advice was to prioritize the experiments with and without
+PageValues. We ran the same matched study for every family, tuning each
+feature set on its own, and Figure~\ref{fig:pv} and Table~\ref{tab:pv}
+summarize it.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/pagevalues_analysis.png}
+  \caption{\label{fig:pv}
+    PageValues dependence across the tuned families. Left, training CV AP
+    for each feature set, with one dot per fold. Middle, AP lost when
+    PageValues is removed, with lines joining the same fold. Right,
+    validation AP on the 1,453 sessions where PageValues is zero (no-skill
+    level 0.036).}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lrrr}
+    \hline
+    & \textbf{LR} & \textbf{RF} & \textbf{XGB} \\
+    \hline
+    CV AP, all 17 & 0.678 & 0.747 & 0.745 \\
+    CV AP, without PV & 0.342 & 0.376 & 0.372 \\
+    Paired drop & 0.336 & 0.371 & 0.373 \\
+    Share of lift kept & 0.360 & 0.374 & 0.368 \\
+    CV AP, PV only & 0.617 & 0.611 & 0.614 \\
+    Val AP, PV $= 0$ (floor 0.036) & 0.126 & 0.170 & 0.163 \\
+    Val AP, PV $> 0$ (floor 0.588) & 0.769 & 0.838 & 0.828 \\
+    PV permutation drop & 0.479 & 0.564 & 0.548 \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:pv}
+    PageValues study for logistic regression (LR), random forest (RF) and
+    XGBoost (XGB). The subgroup and permutation rows use validation and the
+    full 17-input models.}
+\end{table}
+
+\paragraph{About half the AP depends on PageValues.} Removing it drops CV AP
+by 0.336 for logistic regression, 0.371 for the forest and 0.373 for
+XGBoost, and every fold of every family loses at least 0.286. Without it,
+all three families land between 0.34 and 0.38. That is still more than
+twice the no-skill level, so the other 16 inputs carry real signal, but it
+is a much weaker model.
+
+\paragraph{The families depend on it to the same degree.} The trees lose a
+little more in absolute terms, but only because they start higher. As a
+share of their lift over no-skill, all three keep 36 to 37\% without
+PageValues, and the differences between families are smaller than their
+fold spread. Permutation importance agrees. Shuffling PageValues costs 68\%
+of logistic regression's validation AP, 74\% of the forest's and 72\% of
+XGBoost's, and no other input costs more than 0.05.
+
+\paragraph{The trees use the other inputs around PageValues, not instead of
+it.} PageValues alone reaches 0.61 to 0.62 CV AP in every family. On top of
+it, the other 16 inputs add about 0.13 AP for the trees but only 0.06 for
+logistic regression. The subgroups show where. Among sessions with a
+positive PageValues, the trees reach 0.83 to 0.84 AP against 0.77 for
+logistic regression. Without PageValues, however, the trees beat logistic
+regression by only 0.030 to 0.034, about half their lead with it. So most of
+the tree advantage comes from sorting sessions that already have a page
+value, and very little from replacing PageValues when it is missing.
+
+\paragraph{Zero PageValues is a hard group for every model.} When
+PageValues is zero, which is 79\% of validation sessions with a 3.6\%
+purchase rate, the full models still rank better than chance, with AP of
+0.13 to 0.17 against a floor of 0.036. At the 0.5 threshold, however, none
+of them flags a single one of these sessions. Interestingly, the models
+without PageValues rank this group worse (0.09 to 0.10), even though
+PageValues is constant inside it. A likely reason is that those models
+spend their capacity imitating PageValues across all sessions, while the
+full models are free to learn what separates buyers among sessions with no
+page value.
+
+\paragraph{The 14-input set.} Also removing bounce and exit rates costs a
+further 0.016 to 0.023 CV AP. That is a small price, and it would matter if
+a site could not supply those rates either. We kept this set exploratory and
+did not freeze it.
+
+\subsection{Calibration}
+
+Table~\ref{tab:calib} and Figure~\ref{fig:calib} summarize the 36 calibration
+variants for the 17-input models.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{llrr}
+    \hline
+    \textbf{Family} & \textbf{Variant} & \textbf{CV Brier} & \textbf{CV AP} \\
+    \hline
+    \multirow{4}{*}{LR} & unweighted, none & \textbf{0.0765} & \textbf{0.678} \\
+    & unweighted, isotonic & 0.0762 & 0.658 \\
+    & weighted, none & 0.1114 & 0.659 \\
+    & weighted, sigmoid & 0.0779 & 0.659 \\
+    \hline
+    \multirow{4}{*}{RF} & unweighted, none & \textbf{0.0699} & \textbf{0.747} \\
+    & unweighted, isotonic & 0.0703 & 0.728 \\
+    & weighted, none & 0.1021 & 0.749 \\
+    & weighted, sigmoid & 0.0713 & 0.749 \\
+    \hline
+    \multirow{4}{*}{XGB} & unweighted, none & \textbf{0.0703} & \textbf{0.745} \\
+    & unweighted, isotonic & 0.0704 & 0.732 \\
+    & weighted, none & 0.0977 & 0.742 \\
+    & weighted, sigmoid & 0.0723 & 0.742 \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:calib}
+    Selected calibration variants with all 17 inputs, nested training CV.
+    The picked variant, in bold, is the unweighted model with no calibrator
+    in every family. Full results for all 36 variants are in the
+    repository.}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.74\linewidth]{figures/reliability_all_17.png}
+  \caption{\label{fig:calib}
+    Validation reliability with all 17 inputs. Top row unweighted, bottom
+    row weighted, each with no calibrator, sigmoid and isotonic. Points
+    below the dotted diagonal are overestimates. The bars count sessions per
+    bin on a log scale.}
+\end{figure*}
+
+\paragraph{The unweighted models are already well calibrated.} For every
+family and both feature sets the rule kept the plain unweighted model.
+Calibration lowered its CV Brier by at most 0.0005, which is within fold
+noise. For logistic regression the fitted sigmoid was almost exactly the
+identity, which is itself a sign that the model needed no repair.
+
+\paragraph{Weighting shifts the probabilities and calibration only undoes
+it.} With all 17 inputs, the weighted models predict a mean purchase
+probability of 0.27 to 0.32 on validation against a true rate of 0.155, and
+they overestimate in every bin (Figure~\ref{fig:calib}, bottom row). Sigmoid
+calibration repairs this, taking the weighted forest's CV Brier from 0.102
+to 0.071, but it never makes the weighted model better than the unweighted
+one, and weighting brings no AP gain to pay for the extra step. This is the
+direct answer to the TA's question, and it confirms our progress-report plan
+to make unweighted models the default.
+
+\paragraph{Isotonic calibration overfits here.} It lowers AP on every CV
+fold, by 0.011 to 0.022 on average, because it merges about 1,800 distinct
+validation scores into 32 to 104 steps, and sessions in the same step can no
+longer be ranked. It also outputs exactly 0 or 1 for between 107 and 676
+validation sessions per model, which makes log loss jump whenever one of
+those is wrong. With about 1,070 purchases in each nested fit, there is not
+enough data for a free-form curve, which matches the warning in
+\citet{zadrozny2002transforming} and \citet{niculescu2005predicting}.
+
+\subsection{Threshold selection}
+
+The selected model is the unweighted random forest on all 17 inputs with no
+calibrator. On validation, maximizing purchase F1 gives a threshold of 0.330
+(Figure~\ref{fig:threshold}). Compared with 0.5, it finds 50 more purchases
+for 52 more false alarms, raising recall from 0.584 to 0.759 and lowering
+precision from 0.749 to 0.668. F1 is flat between about 0.30 and 0.40, so
+the exact value matters little. As a check, the same rule applied to
+out-of-fold training scores gives 0.342, almost the same, so the threshold
+is not a quirk of the validation set. The 16-input counterpart needs a much
+lower threshold of 0.212, because at 0.5 it finds only 31 of 286 validation
+purchases. We did not invent business costs for the two kinds of error. A
+site that cares more about missed buyers or about false alarms would simply
+pick a different point on this curve.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.82\linewidth]{figures/threshold_tradeoff.png}
+  \caption{\label{fig:threshold}
+    Precision, recall and F1 against the threshold on validation for the
+    selected forest (left) and its counterpart without PageValues (right).
+    The dashed line is the frozen threshold and the dotted line the 0.5
+    reference.}
+\end{figure*}
+
+\subsection{Final test results}
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lrlrrrrlrrrr}
+    \hline
+    \textbf{Model} & \textbf{Thr.} & \textbf{AP [95\% CI]} & \textbf{AUC} & \textbf{Brier} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1 [95\% CI]} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{TN} \\
+    \hline
+    \textbf{RF, 17 (selected)} & 0.330 & \textbf{0.766} [0.718, 0.810] & 0.935 & 0.067 & 0.659 & 0.745 & \textbf{0.700} [0.658, 0.739] & 213 & 110 & 73 & 1,453 \\
+    \quad same, at 0.5 & 0.5 & 0.766 & 0.935 & 0.067 & 0.769 & 0.570 & 0.655 & 163 & 49 & 123 & 1,514 \\
+    RF, 16 (no PV) & 0.212 & 0.400 [0.342, 0.463] & 0.786 & 0.111 & 0.337 & 0.626 & 0.438 [0.396, 0.480] & 179 & 352 & 107 & 1,211 \\
+    \quad same, at 0.5 & 0.5 & 0.400 & 0.786 & 0.111 & 0.600 & 0.105 & 0.179 & 30 & 20 & 256 & 1,543 \\
+    Majority class & 0.5 & 0.155 & 0.500 & 0.155 & 0 & 0 & 0 & 0 & 0 & 286 & 1,563 \\
+    Class prior & 0.5 & 0.155 & 0.500 & 0.131 & 0 & 0 & 0 & 0 & 0 & 286 & 1,563 \\
+    Random baseline & 0.5 & 0.156 & 0.505 & 0.262 & 0.163 & 0.168 & 0.166 [0.125, 0.208] & 48 & 246 & 238 & 1,317 \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:test}
+    Single test evaluation of the five frozen models (1,849 sessions, 286
+    purchases). Thr. is the threshold and AUC the ROC-AUC. Each frozen
+    threshold is the predeclared result, and the 0.5 rows are references
+    only. Intervals come from 2,000 grouped bootstrap resamples.}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/final_test.png}
+  \caption{\label{fig:test}
+    Test precision-recall curves with the frozen thresholds marked (left),
+    and test reliability with bin counts (right).}
+\end{figure*}
+
+Table~\ref{tab:test} and Figure~\ref{fig:test} give the single test run.
+The selected forest reaches AP 0.766 (95\% CI 0.718 to 0.810), ROC-AUC 0.935
+and, at its frozen threshold, precision 0.659, recall 0.745 and F1 0.700. It
+finds 213 of the 286 buyers with 110 false alarms. On the same bootstrap
+resamples it beats every comparator in every draw, by 0.612 AP over the
+dummy baselines, 0.610 over the random baseline and 0.366 (CI 0.306 to
+0.420) over its own counterpart without PageValues.
+
+\paragraph{Test agrees with validation.} AP is 0.766 on both, F1 is 0.700
+against 0.710, and recall 0.745 against 0.759. Every test value falls inside
+the validation interval. The small drop in F1 is what we expected after
+choosing the threshold on validation, and it means our development results
+were not overfit to the validation set.
+
+\paragraph{Accuracy hides the real gain.} Always predicting no purchase is
+already 84.5\% accurate on test. The selected model reaches 90.1\%, which
+sounds like a modest gain. The real difference shows in AP and F1. It finds
+three quarters of the buyers, and about two in three sessions it flags
+really do buy.
+
+\paragraph{The probabilities can be used as they are.} The test Brier score
+is 0.067, and the reliability points stay close to the diagonal. In the
+largest bin, 1,267 sessions scored below 0.1, the model predicts 2.3\% and
+2.2\% buy. The worst gaps are in middle bins of 46 to 66 sessions, for
+example 0.35 predicted against 0.26 observed between 0.3 and 0.4, and bins
+that small move by about 0.1 by chance alone.
+
+\paragraph{Without PageValues the model is usable but weak.} The 16-input
+forest reaches AP 0.400 and F1 0.438 at its threshold of 0.212. To find 179
+buyers it raises 352 false alarms, about two for every purchase it finds. It
+is the honest result for a site that cannot supply PageValues, and it is far
+below the selected model.
+
+\section{Progress}
+
+\paragraph{What we planned.} At the progress report we had baselines and a
+weighted logistic regression. We planned to add a random baseline over
+several seeds, train random forest and XGBoost on the same folds, make
+unweighted models the default and compare them with models calibrated on
+out-of-fold scores, test a zero-preserving log transform for logistic
+regression, run the feature-set study with and without PageValues, and
+break the errors down by month and visitor type. After that we would freeze
+the selected model and threshold, run the single test evaluation and
+connect the saved model to a Streamlit demo.
+
+\paragraph{What we followed through on.} Every one of those items was
+completed. The random baseline ran with ten seeds, both tree families were
+trained on both feature sets from the start, the log transform was tested
+inside the tuning grid, the calibration study crossed weighting with two
+calibration methods for all three families, the errors were broken down by
+month, visitor type and PageValues, and the frozen model was tested once and
+served by the demo.
+
+\paragraph{How the plan changed and why.} The TA's written feedback asked us
+to prioritize the experiments with and without PageValues, continue with
+random forest and XGBoost, investigate calibration because weighting had
+not helped, and keep the test set untouched until all selections were
+final. We rescoped our issue tracker around this. The PageValues study moved
+to the top and grew from a single ablation into a matched study with a
+PageValues-only reference model and separate results for sessions with zero
+and positive PageValues. Each feature set was tuned on its own instead of
+reusing the 17-input settings. Calibration became its own task across all
+three families, and threshold selection moved into a separate gate that
+also chose the model and feature set. To make the ``test untouched'' rule
+hard to break by accident, we added the code-level test lock before running
+any new experiments.
+
+Other changes came from the results themselves. The forest and XGBoost were
+too close to separate, so we wrote the simplicity rule down before choosing
+between them. The PageValues study showed that the full model cannot simply
+be given a zero when PageValues is missing, so we froze the 16-input
+counterpart next to the selected model and made the demo switch to it. Some
+things were cut. XGBoost kept a fixed 300 trees without tuning early
+stopping, the 14-input set stayed exploratory, and the demo was reduced to a
+local app with no public hosting and no per-prediction explanations.
+
+\paragraph{Timeline.} We planned to finish the experiments by November 28
+and freeze and test by December 3. After the rescope, the experiment window
+moved to December 3. The tree models, tuning, PageValues study and
+calibration were finished close to plan, but the error analysis, the freeze
+and the test run took longer than expected and were completed in the final
+week, which left less time for the demo and the report.
+
+\section{Error Analysis}
+
+\subsection{How we examined the errors}
+
+We analyzed errors on validation, the same partition used to set the
+thresholds, so that the test set stayed a clean final estimate. We looked
+at the four shortlisted models, the forest and XGBoost on each feature set,
+at two thresholds, the 0.5 reference and each model's validation max-F1
+threshold. The analysis has four parts. First, we broke down the confusion
+counts, recall, false positive rate and AP by month, visitor type and
+PageValues zero or positive, always listing groups in a fixed order rather
+than sorting by a metric. A group with fewer than 50 sessions or fewer than
+10 of either class is flagged as unstable and not compared, and a group with
+only one class gets no AP. Second, for each model we pulled the eight most
+confident false positives and the eight most confident misses with all their
+raw inputs. Third, we compared which sessions the different models get
+wrong. Fourth, we measured global influence with permutation importance and,
+for the four correlated input pairs, shuffled both members together to see
+how much one-at-a-time importance understates them.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lrrrrrr}
+    \hline
+    & & & \multicolumn{2}{c}{\textbf{At 0.5}} & \multicolumn{2}{c}{\textbf{At 0.330}} \\
+    \textbf{Group} & \textbf{$n$} & \textbf{Buy} & \textbf{FN} & \textbf{FP} & \textbf{FN} & \textbf{FP} \\
+    \hline
+    All & 1,849 & 286 & 119 & 56 & 69 & 108 \\
+    PV $= 0$ & 1,453 & 53 & 53 & 0 & 51 & 4 \\
+    PV $> 0$ & 396 & 233 & 66 & 56 & 18 & 104 \\
+    New visitor & 264 & 72 & 12 & 6 & 11 & 9 \\
+    Returning & 1,576 & 212 & 107 & 50 & 58 & 99 \\
+    November & 468 & 113 & 53 & 26 & 34 & 40 \\
+    May & 512 & 59 & 20 & 7 & 5 & 23 \\
+    March & 288 & 28 & 12 & 5 & 3 & 10 \\
+    December & 263 & 32 & 12 & 8 & 8 & 19 \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:subgroups}
+    Validation errors of the selected 17-input forest by subgroup. Months
+    with too few sessions or purchases to compare are omitted here but kept
+    in the repository output.}
+\end{table}
+
+\subsection{What the model is good and bad at}
+
+\paragraph{Good at sessions with a page value.} Among the 396 validation
+sessions with positive PageValues, the selected forest reaches AP 0.838, and
+at its frozen threshold it finds 215 of their 233 purchases. It is also good
+at the bulk of clear non-buyers. The 1,267 test sessions it scores below 0.1
+buy at 2.2\%, almost exactly what it predicts.
+
+\paragraph{Bad at buyers with no page value.} This is the main blind spot
+(Table~\ref{tab:subgroups}). At 0.5 the forest flags none of the 1,453
+sessions with zero PageValues, so it misses all 53 purchases among them,
+45\% of all its misses. Even at the lower frozen threshold it finds only 2
+of those 53, so they make up 51 of its 69 misses, or 74\%. XGBoost behaves
+the same way, with no flagged zero-PageValues session at 0.5. This is not a
+bug in one model. A zero PageValues pulls every score down, because in
+training only 3.9\% of such sessions buy.
+
+\paragraph{Bad at returning visitors.} Returning visitors are 85\% of
+validation sessions but 90\% of misses at 0.5. Their recall is 0.495 against
+0.833 for new visitors, and their AP is 0.684 against 0.898. A likely reason
+is that a returning visitor may have done the browsing that signals intent
+in an earlier session, which the session summary cannot see.
+
+\paragraph{November holds the most errors.} November has 468 sessions and
+113 purchases. At 0.5 it accounts for 45\% of the forest's misses and 46\%
+of its false alarms, and its AP of 0.703 is the lowest among the months
+large enough to compare. It is the busiest buying month, so some of this is
+volume, but its lower AP suggests that holiday-season browsing is also
+harder to read. February has no purchases at all in validation, and June,
+July, August and the ``Other'' visitor type are too small to judge.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrlrrrr}
+    \hline
+    \textbf{Type} & \textbf{Score} & \textbf{Month} & \textbf{PV} & \textbf{BR} & \textbf{PR pg.} & \textbf{PR sec.} \\
+    \hline
+    FP, new & 0.926 & Nov & 29.5 & 0.000 & 16 & 687 \\
+    FP, new & 0.837 & Nov & 62.3 & 0.000 & 32 & 2,289 \\
+    FP, new & 0.797 & May & 16.5 & 0.000 & 21 & 1,633 \\
+    FP, ret. & 0.790 & Dec & 65.7 & 0.000 & 22 & 1,275 \\
+    FN, ret. & 0.009 & Oct & 0.0 & 0.200 & 1 & 0 \\
+    FN, ret. & 0.016 & Dec & 0.0 & 0.000 & 31 & 3,117 \\
+    FN, ret. & 0.024 & Dec & 0.0 & 0.006 & 37 & 1,303 \\
+    FN, ret. & 0.031 & Nov & 0.0 & 0.200 & 3 & 0 \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:examples}
+    The most confident validation errors of the selected forest. PV is
+    PageValues, BR bounce rate, and PR the product-related page count and
+    time in seconds. ``New'' and ``ret.'' are the visitor type.}
+\end{table}
+
+\subsection{Patterns in the errors}
+
+\paragraph{Confident false alarms look exactly like buyers.}
+Table~\ref{tab:examples} shows the most confident mistakes. Every top false
+positive has a positive PageValues between 16 and 66, a bounce rate of zero
+and long product browsing, often with a new visitor in November. Nothing in
+the 17 inputs separates these sessions from real purchases. They may be
+shoppers who filled a cart and left at checkout, which the data does not
+record.
+
+\paragraph{Confident misses come in two kinds.} All of the most confident
+misses have zero PageValues. Some are single-page sessions with a bounce and
+exit rate of 0.2 and no product time, yet they bought. These fit a shopper
+who chose the item in an earlier visit and came back only to pay, the kind
+of cross-visit behaviour modelled by \citet{moe2004dynamic}. Others browse a
+lot, 31 to 37 product pages over 20 to 50 minutes, but still have zero
+PageValues. The model scores this pattern low because most such sessions in
+training do not buy.
+
+\paragraph{Different models make the same mistakes.} The forest and XGBoost
+share 7 of their 8 most confident misses and 5 of their 8 most confident
+false alarms. Their subgroup results are nearly the same as well, with
+recall of 0.495 and 0.518 for returning visitors at 0.5. This tells us the
+remaining errors come from what the inputs can express, not from the choice
+of tree model, and it explains why the two families tie. Logistic regression
+differs mainly where PageValues is positive, where it ranks sessions worse
+(AP 0.769 against 0.838) because it cannot combine PageValues with the other
+inputs.
+
+\paragraph{The threshold moves errors rather than removing them.} Lowering
+the threshold from 0.5 to 0.330 cuts misses from 119 to 69 but raises false
+alarms from 56 to 108, and almost all of the new alarms are returning
+visitors with positive PageValues. On test the same move turns 123 misses
+and 49 false alarms into 73 and 110.
+
+\paragraph{Without PageValues the errors spread out.} The 16-input forest
+does not have a single blind spot. At its threshold of 0.212 it finds 172
+validation purchases but raises 349 false alarms, 281 of them in sessions
+with zero PageValues and 157 in November alone. It flags busy sessions in
+busy months because those are the strongest signals it has left.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/global_influence.png}
+  \caption{\label{fig:influence}
+    Global permutation influence on validation for the forest and XGBoost,
+    with all 17 inputs (left) and without PageValues (right). Bars show the
+    mean drop in AP over 20 shuffles, and the PageValues bars are cut at
+    0.08 so the smaller inputs stay visible.}
+\end{figure*}
+
+\paragraph{Which inputs the models rely on.} Figure~\ref{fig:influence}
+shows global influence. With all 17 inputs, PageValues dominates (AP drop
+0.564 for the forest), followed by Month (0.045), bounce rate (0.029) and
+exit rate (0.025). Without PageValues, Month, product-page time and exit
+rate lead with drops of 0.04 to 0.07, so no single input takes over its role
+and the signal is spread thin. SpecialDay, Browser and Region are close to
+zero for every model. Shuffling bounce and exit rates together costs 0.074
+AP, more than the 0.056 from shuffling each alone, so one-at-a-time
+importance understates correlated pairs, as \citet{strobl2008conditional}
+warn. We report this influence as global only. It describes how much the
+model relies on each input across all sessions and does not explain any
+single prediction, and the demo app says so next to the chart.
+
+\subsection{What we would do next}
+
+The biggest gain would come from better information about the sessions the
+model gets wrong, not from a different classifier, since two quite
+different tree models already make the same mistakes. With page-by-page
+clickstream data we could use sequence models like the LSTM of
+\citet{sakar2019realtime} or the path models of
+\citet{montgomery2004clickstream}, which could tell a checkout abandonment
+from a purchase. With user identifiers we could link a short paying session
+to the earlier visit where the shopper browsed, which should help both the
+returning visitors and the zero-PageValues buyers. Within the current data,
+we would try a separate model or threshold for the zero-PageValues segment,
+where the full model ranks better than chance but never reaches the
+threshold, and choose thresholds from real business costs if a retailer
+could supply them. We would also add local explanations such as SHAP for
+the demo, with care around correlated inputs, and, if timestamped data were
+available, test on a later period to see whether the November pattern holds
+in other years. Finally, the most important open question is outside the
+data. Before using the 17-input model on a real site, someone would need to
+confirm that PageValues is known at the moment of prediction and computed
+the same way.
+
+\section{Conclusion}
+
+Under a fixed protocol, tree ensembles clearly beat logistic regression and
+all baselines at predicting purchases from session summaries, and the
+selected random forest held up on a single, locked test evaluation with AP
+0.766 and F1 0.700. Its probabilities are usable without calibration, and
+class weighting added nothing but distortion. The central finding, however,
+is how much of this rests on PageValues. Every model loses about half of its
+AP without it, and the remaining errors concentrate on buyers with no page
+value and on returning visitors, which the session summaries cannot fully
+describe.
+
+\section*{Team Contributions}
+
+Ankur set up the reproducible repository and environment, audited the
+source dataset, froze the grouped and stratified split with its evaluation
+protocol, ran the training-data exploration, and built the reusable
+preprocessing pipeline. After the progress report he added the test lock,
+ran the PageValues study for logistic regression, implemented the random
+forest and XGBoost comparisons, tuned all three families for each feature
+set, wrote the cross-family PageValues analysis and ran the calibration
+study. He also reviewed and merged the later pull requests and wrote the
+implementation, results, feedback and disclosure sections of the progress
+report.
+
+\medskip\noindent Allen implemented the shared evaluation output, the dummy
+baselines and the first logistic regression model. In the final stage he
+carried out the error analysis and global influence study, ran the final
+model and threshold selection with the freeze manifest, and performed the
+single test evaluation with grouped bootstrap intervals and the handoff file
+for the demo.
+
+\medskip\noindent Krish set up the LaTeX template for our reports and wrote
+the introduction, related work, dataset and features sections of the
+progress report. In the final stage he built the Streamlit demo, including
+the inference interface, input validation, the switch to the model without
+PageValues, and the tests that check the app against the offline pipeline.
+
+\medskip\noindent The team collectively worked on the final report. Each team
+member added information for the sections they worked on.
+
+\section*{Generative AI Disclosure}
+
+We used generative AI in this project by following the course policy.
+As a team, we first discussed the goals and split the work into tasks, then
+used AI to turn our rough notes into the written GitHub issues we tracked the
+work with, including the rescoped issues after the progress-report
+feedback. The decisions in that plan, such as the dataset, the models to
+compare, the PageValues study and the evaluation protocol, came from our own
+discussions and from the TA's feedback.
+
+Within tasks, we used AI for background reading, for building intuition
+about methods such as calibration and permutation importance, and for
+looking up parts of the code where we did not know a library's
+syntax. We asked it to explain the code it produced so we could understand
+each step and remove anything the task did not need, and we checked the
+results with our unit tests and by rerunning the pipeline. We also used AI
+to correct some grammatical errors in this report and improve the overall flow,
+but the substance of writing is our own. All reported numbers come from the saved
+result files in the repository. We reviewed all AI-generated code and text and take
+full responsibility for this submission.
+
+\paragraph{Carbon footprint.} We did not track every prompt, so these figures are estimates. We mainly used Claude Opus 5.5 and GPT-6 sol on high settings. Neither provider publishes the hardware or region, so we used the course estimate of 4.32 g of CO$_2$ per query. In the progress report we estimated 35 to 40 queries, or about 151 to 173 g. For the final stage we estimate a further 50 to 60 queries, or about 216 to 259 g, which brings the project total to roughly 85 to 100 queries and 367 to 432 g of CO$_2$. This per-query figure likely understates longer coding sessions.
+
+\bibliography{custom}
+
+\end{document}

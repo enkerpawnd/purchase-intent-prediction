@@ -103,3 +103,4 @@ Thumbs.db
 
 # PIP-19: the one final test evaluation (the validation dry run stays ignored)
 !/results/final_test/
+AGENTS.md
