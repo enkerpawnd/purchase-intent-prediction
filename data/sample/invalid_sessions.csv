@@ -1,0 +1,10 @@
+session_id,Administrative,Administrative_Duration,Informational,Informational_Duration,ProductRelated,ProductRelated_Duration,BounceRates,ExitRates,PageValues,SpecialDay,Month,OperatingSystems,Browser,Region,TrafficType,VisitorType,Weekend,Revenue
+bad-month,0,0,0,0,7,176.3,0,0.011,0,0,Jan,2,2,2,13,Returning_Visitor,FALSE,FALSE
+bad-fraction,0,0,0,0,7,176.3,1.4,0.011,0,0,May,2,2,2,13,Returning_Visitor,FALSE,FALSE
+negative-count,-2,0,0,0,7,176.3,0,0.011,0,0,May,2,2,2,13,Returning_Visitor,FALSE,FALSE
+fractional-count,0,0,0,0,7.5,176.3,0,0.011,0,0,May,2,2,2,13,Returning_Visitor,FALSE,FALSE
+unseen-browser,0,0,0,0,7,176.3,0,0.011,0,0,May,2,99,2,13,Returning_Visitor,FALSE,FALSE
+text-number,0,0,0,0,7,three minutes,0,0.011,0,0,May,2,2,2,13,Returning_Visitor,FALSE,FALSE
+blank-pagevalues,0,0,0,0,7,176.3,0,0.011,,0,May,2,2,2,13,Returning_Visitor,FALSE,FALSE
+bad-weekend,0,0,0,0,7,176.3,0,0.011,0,0,May,2,2,2,13,Returning_Visitor,maybe,FALSE
+bad-visitor,0,0,0,0,7,176.3,0,0.011,0,0,May,2,2,2,13,returning,FALSE,FALSE
