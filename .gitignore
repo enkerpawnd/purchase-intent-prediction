@@ -104,3 +104,14 @@ Thumbs.db
 # PIP-19: the one final test evaluation (the validation dry run stays ignored)
 !/results/final_test/
 AGENTS.md
+
+# LaTeX build outputs (keep main.tex, main.bbl, main.pdf and figures)
+reports/*/*.aux
+reports/*/*.blg
+reports/*/*.fdb_latexmk
+reports/*/*.fls
+reports/*/*.out
+reports/*/*.synctex.gz
+reports/*/*.tmp
+reports/*/build.txt
+reports/*/out.txt
