@@ -1,0 +1,9 @@
+session_id,source_row,actual_revenue,probability__random_forest_all_17,predicted__random_forest_all_17,probability__random_forest_without_pagevalues_16,predicted__random_forest_without_pagevalues_16
+val-1950,1950,False,0.000745718100303162,no purchase,0.0007051803661502668,no purchase
+val-2806,2806,False,0.0024639069582678605,no purchase,0.05057135729283286,no purchase
+val-7181,7181,True,0.4572380452857526,purchase,0.21856218728732082,purchase
+val-8078,8078,True,0.8464266641326952,purchase,0.23997889638441303,purchase
+val-8575,8575,False,0.021751977460560522,no purchase,0.15027601795240966,no purchase
+val-9548,9548,True,0.7498785288541573,purchase,0.5281258392482975,purchase
+val-9627,9627,True,0.21076598201965985,no purchase,0.26570243252143555,purchase
+val-11945,11945,False,0.553648704869255,purchase,0.21690436576582456,purchase

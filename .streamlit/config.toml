@@ -1,0 +1,6 @@
+# PIP-18: keep the demo local and send no usage statistics
+[server]
+address = "localhost"
+
+[browser]
+gatherUsageStats = false

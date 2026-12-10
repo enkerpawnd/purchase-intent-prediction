@@ -435,6 +435,65 @@ together. `--dry-run` runs the same code on validation without unlocking test.
 `app_handoff.json` (model file, hash and threshold for PIP-18). See
 [reports/final_test.md](reports/final_test.md).
 
+### Demo app (PIP-18)
+
+```bash
+python -m streamlit run app.py          # opens http://localhost:8501
+python -m unittest tests.test_inference
+```
+
+A local Streamlit demo of the frozen PIP-19 model. It needs only the committed
+files: `models/final/`, `results/final_test/app_handoff.json`,
+`reports/freeze_manifest.json` and `results/error_analysis/display_contract.json`.
+It never reads the dataset, refits or re-thresholds.
+
+- **Single session:** a form with one field per model input, prefilled from a
+  sample session. It shows the estimated purchase probability, the predicted
+  class, the frozen threshold, and the model and feature set in use.
+- **Batch CSV:** upload a feature-only CSV and download the predictions.
+  Revenue is never required and is ignored if present; extra columns such as
+  an ID are kept in the download. Every problem is listed by row and column
+  before anything is scored.
+- **Global influence:** PIP-17 permutation importance, labeled as global.
+  The app gives no per-session explanations.
+- **Without PageValues:** answering "No" in the sidebar switches to the
+  16-input model (threshold 0.212). The form then has no PageValues field, and
+  no placeholder value is filled in.
+
+The app talks only to `src/inference.py`, the stable interface. It
+checks the model file's SHA-256 before loading it, refuses a handoff that
+disagrees with the freeze manifest, and scores with `predict_proba >= threshold`.
+To ship a different frozen model, update `app_handoff.json`. The app code does
+not change.
+
+Inputs are validated against the fitted pipeline: whole-number counts,
+nonnegative values, rates and SpecialDay in [0, 1], true/false Weekend, and
+only the category levels learned in training. January and April never occur
+in the data, so they are rejected. Values above the training 99th percentile
+are scored with a warning, as the PIP-17 display contract requires.
+
+Sample files in `data/sample/`:
+
+| File | Contents |
+| --- | --- |
+| `sample_sessions.csv` | 8 validation sessions (source rows 1950, 2806, 7181, 8078, 8575, 9548, 9627, 11945), copied from the raw CSV without Revenue, with a `session_id` column. Includes a missed purchase (`val-9627`) and a false alarm (`val-11945`) |
+| `sample_sessions_expected.csv` | The offline PIP-19 scores for those rows, from `src.evaluate_final.load_frozen_model`, plus the actual Revenue |
+| `invalid_sessions.csv` | One deliberate error per row, to show the validation messages |
+
+`tests/test_inference.py` checks the app against the offline pipeline on all
+1,849 validation sessions. For both frozen models, the scores equal those from
+`load_frozen_model` exactly. The predicted classes reproduce PIP-23's frozen
+validation confusion matrices, a CSV round trip gives identical scores, and
+the sample CSV matches its expected file. The check uses validation, not test.
+The holdout isolation rules keep app code away from test rows, and PIP-19 has
+already compared the same files on test. The tests also cover the hash and
+manifest refusals, every validation message, the PageValues rule, and the
+running app through Streamlit's `AppTest`.
+
+`.streamlit/config.toml` binds the server to localhost and turns off
+Streamlit's usage statistics. Public hosting and local explanations are out
+of scope.
+
 ### Model and application status
 
 | Task                  | Current status                                                                |
@@ -452,13 +511,10 @@ together. `--dry-run` runs the same code on validation without unlocking test.
 | Final selection       | Model, feature set, threshold and frozen comparators: `python -m src.select_final`; freeze manifest: `python -m src.holdout freeze` |
 | Final test            | Done once (PIP-19); results in `results/final_test/`; validation dry run: `python -m src.evaluate_final --dry-run` |
 | Evaluate models       | Common evaluation + dummy baselines: `python -m src.baselines`               |
-| Launch prediction app | Pending PIP-18; no Streamlit app yet                                          |
+| Launch prediction app | Available (PIP-18): `python -m streamlit run app.py`                          |
 
-When the app exists, launch its documented source file with
-`python -m streamlit run <app-entry-point.py>` from the repository root; the
-placeholder is not a runnable command. Replace this guidance with the actual
-file and model requirements in PIP-18. Add training/evaluation commands, their
-inputs and output paths when those entry points are implemented.
+Add training/evaluation commands, their inputs and output paths when those
+entry points are implemented.
 
 ## Manual reproduction handoff
 
